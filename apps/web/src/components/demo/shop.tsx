@@ -134,8 +134,8 @@ export function DemoShop() {
           <div className="mt-8 rounded-card border border-line bg-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-medium">Own Tesla stock? You pay 10% less.</p>
-                <p className="mt-1 text-sm text-ink-2">Hold a tenth of a share for 30 days. Checked privately, in seconds.</p>
+                <p className="font-medium">Hold TSLA on Base? You pay 10% less.</p>
+                <p className="mt-1 text-sm text-ink-2">Hold 0.1 TSLAc, the tokenized stock, for 30 days. Checked privately, in seconds.</p>
               </div>
               <div ref={slot} />
             </div>
