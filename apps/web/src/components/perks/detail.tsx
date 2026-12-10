@@ -17,6 +17,7 @@ import { evaluate } from "@/lib/eligibility";
 import { formatDays, formatShares } from "@/lib/format";
 import type { Perk, Stock } from "@/lib/types";
 import { OnchainStamp } from "./onchain-stamp";
+import { OwnerBar } from "./owner-bar";
 import { StaffMode } from "./staff-mode";
 import { Ticket } from "./ticket";
 
@@ -84,7 +85,11 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
         <ArrowLeft className="size-4" /> All perks
       </Link>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+      <div className="mt-6">
+        <OwnerBar perk={perk} stock={stock} />
+      </div>
+
+      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
         {/* ───── Left: the perk ───── */}
         <div>
           <div className="flex flex-wrap items-center gap-2">
