@@ -39,5 +39,6 @@ export function sharesBucket(shares: number) {
   if (shares >= 100) return "100+";
   if (shares >= 10) return "10+";
   if (shares >= 1) return "1+";
-  return "<1";
+  if (shares >= 0.1) return "0.1+";
+  return "<0.1";
 }

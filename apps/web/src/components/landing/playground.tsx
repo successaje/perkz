@@ -50,7 +50,7 @@ function Slider({
  * drag shares to zero and watch them lock again.
  */
 export function Playground({ stocks, perks }: { stocks: Stock[]; perks: Perk[] }) {
-  const [shares, setShares] = useState(1.5);
+  const [shares, setShares] = useState(0.3);
   const [days, setDays] = useState(20);
   const bySymbol = new Map(stocks.map((s) => [s.symbol, s]));
   const card = bySymbol.get("TSLAc") ?? stocks[0];
@@ -81,8 +81,8 @@ export function Playground({ stocks, perks }: { stocks: Stock[]; perks: Perk[] }
             value={shares}
             display={formatShares(shares)}
             min={0}
-            max={3}
-            step={0.25}
+            max={1}
+            step={0.05}
             onChange={setShares}
           />
           <Slider

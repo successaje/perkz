@@ -6,7 +6,7 @@ const positions: Array<{ symbol: string; shares: number; days: number }> = [
   { symbol: "NVDAc", shares: 3.2, days: 96 },
   { symbol: "TSLAc", shares: 1.5, days: 41 },
   { symbol: "AAPLc", shares: 2, days: 62 },
-  { symbol: "MSFTc", shares: 0.4, days: 12 },
+  { symbol: "MSFTc", shares: 0.04, days: 12 },
   { symbol: "SPCXc", shares: 0.5, days: 5 },
 ];
 

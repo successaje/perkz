@@ -162,7 +162,7 @@ export default async function Home() {
               icon: FileSignature,
               h: "Prove",
               p: "Sign one message. No transaction, no approval. The proof says what you hold, not who you are.",
-              foot: "holds ≥ 1 · held ≥ 30d · ✓",
+              foot: "holds ≥ 0.1 · held ≥ 30d · ✓",
             },
             {
               icon: TicketIcon,
@@ -235,7 +235,7 @@ export default async function Home() {
               <div className="bg-surface p-6">
                 <p className="eyebrow">The issuer sees</p>
                 <ul className="mt-5 space-y-3.5 text-[15px]">
-                  {["Holds at least 1 TSLA", "Held for 30+ days", "A reference unique to them"].map((t) => (
+                  {["Holds at least 0.1 TSLA", "Held for 30+ days", "A reference unique to them"].map((t) => (
                     <li key={t} className="flex items-start gap-2.5">
                       <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
                         <Check className="size-3" strokeWidth={3} />

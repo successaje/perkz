@@ -75,7 +75,7 @@ export function PerkBuilder() {
   const [summary, setSummary] = useState("");
   const [value, setValue] = useState("10%");
   const [valueLabel, setValueLabel] = useState("off");
-  const [minShares, setMinShares] = useState("1");
+  const [minShares, setMinShares] = useState("0.1");
   const [minHoldDays, setMinHoldDays] = useState(30);
   const [supply, setSupply] = useState("");
   const [benefitType, setBenefitType] = useState<BenefitType>("code");
