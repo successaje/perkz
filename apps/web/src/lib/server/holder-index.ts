@@ -40,6 +40,8 @@ export interface Reach {
   holders: number;
   transfers: number;
   asOf: number | null;
+  /** Indexed balances as a share of the token's reported supply. Close to 1 when the index is sound. */
+  coverage?: number;
 }
 
 // ───────────── Storage ─────────────
@@ -229,7 +231,9 @@ function count(state: IndexState, stock: Stock, minShares: number, minHoldDays: 
   const unit = 10 ** stock.decimals;
   let holders = 0;
   let qualifying = 0;
+  let total = 0;
   for (const [raw, since, txs] of Object.values(state.holders)) {
+    total += Number(raw) / unit;
     if (txs > BUSY) continue;
     const shares = (Number(raw) / unit) * stock.multiplier;
     if (shares <= 0) continue;
@@ -237,7 +241,8 @@ function count(state: IndexState, stock: Stock, minShares: number, minHoldDays: 
     const days = since ? (now - since) / 86400 : 0;
     if (shares >= minShares && shares > 0 && days >= minHoldDays) qualifying++;
   }
-  return { holders, qualifying };
+  const coverage = stock.totalSupply ? Math.round((total / stock.totalSupply) * 1000) / 1000 : undefined;
+  return { holders, qualifying, coverage };
 }
 
 /**
@@ -270,11 +275,12 @@ export async function getReach(stock: Stock, minShares: number, minHoldDays: num
   }
 
   if (!state || !state.holders) return { status: "indexing", qualifying: 0, holders: 0, transfers: 0, asOf: null };
-  const { holders, qualifying } = count(state, stock, minShares, minHoldDays);
+  const { holders, qualifying, coverage } = count(state, stock, minShares, minHoldDays);
   return {
     status: state.complete ? "ready" : "indexing",
     qualifying,
     holders,
+    coverage,
     transfers: state.transfers,
     asOf: state.updatedAt || null,
   };
