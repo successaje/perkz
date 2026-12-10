@@ -79,7 +79,8 @@ export function Band({
       ) : null}
       <div
         className={cn(
-          state !== "static" && "transition-[opacity,transform] delay-300 duration-700 ease-perks",
+          // Wait for the ink to arrive before the words appear on it.
+          state !== "static" && "transition-[opacity,transform] delay-[600ms] duration-700 ease-perks",
           state === "hidden" && "translate-y-5 opacity-0",
         )}
       >
