@@ -40,6 +40,45 @@ const columns = [
   },
 ];
 
+/**
+ * Inner pages get a quiet one-band footer: people there are working, not being
+ * introduced to the product. The full footer below is for the landing page.
+ */
+export function CompactFooter() {
+  const links = [
+    { href: "/perks", label: "Perks" },
+    { href: "/developers", label: "Developers" },
+    { href: "/get-started", label: "Don't own any yet?" },
+    { href: "/legal/disclosures", label: "Disclosures" },
+    { href: "/legal/privacy", label: "Privacy" },
+    { href: "/legal/terms", label: "Terms" },
+  ];
+  return (
+    <footer className="mt-24 border-t border-line">
+      <div className="container-page py-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <Link href="/" aria-label="Perkz home" className="rounded-md">
+            <Logo />
+          </Link>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="text-[13px] text-ink-2 transition-colors hover:text-ink">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <BuiltOnBase />
+        </div>
+        <p className="mt-6 text-xs leading-relaxed text-ink-3">
+          © 2026 Perkz. Not affiliated with Coinbase, Base, or any company whose stock is shown. Perks are offered by
+          their issuers and are never shareholder or voting rights. Tokenized stocks are available only in eligible
+          jurisdictions outside the US. Not investment advice.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="mt-32 border-t border-line">

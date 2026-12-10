@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Footer } from "@/components/site/footer";
+import { CompactFooter } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Button } from "@/components/ui/button";
 
@@ -24,7 +24,7 @@ export default function NotFound() {
       </div>
     </div>
       </main>
-      <Footer />
+      <CompactFooter />
     </>
   );
 }

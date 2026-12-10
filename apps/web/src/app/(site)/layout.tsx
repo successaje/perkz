@@ -1,4 +1,5 @@
-import { Footer } from "@/components/site/footer";
+import { CompactFooter, Footer } from "@/components/site/footer";
+import { SiteFooter } from "@/components/site/site-footer";
 import { Header } from "@/components/site/header";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -6,7 +7,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <SiteFooter full={<Footer />} compact={<CompactFooter />} />
     </>
   );
 }
