@@ -59,46 +59,8 @@ shops are real businesses; the perks are labelled "Sample" on screen.
 
 ## X posts
 
-### Submission post (attach the video)
-
-```
-You own a piece of the company. Has anyone ever said thanks?
-
-Perkz turns tokenized shares on Base into a membership card. Prove you hold with one free signature, get the perk, lose it when you sell.
-
-Built for Stocks Maxxing @buildonbase
-
-perkz.fun
-```
-
-### Three build-in-public posts
-
-The form asks for your top three progress posts. If you have not posted any yet, these are true
-and can go out before you submit, a few hours apart. Tag @buildonbase on each.
-
-```
-We replayed every transfer of Tesla's tokenized stock on Base. 1,143,521 of them.
-
-8,475 wallets hold it. Only 67 hold a full share for 30 days. 207 hold a tenth.
-
-So Perkz perks start at 0.1 share. Most owners are small, and they count. @buildonbase
-```
-
-```
-A shop pastes one script tag. A shareholder clicks "I'm a shareholder", signs once, and the total drops.
-
-The shop's server learns "holds 0.1+ TSLA for 30+ days". Never the address. Never the balance.
-
-Try the demo checkout: perkz.fun/demo/shop @buildonbase
-```
-
-```
-PerkzRegistry is live and verified on Base.
-
-isMember(perk, wallet) reads your share balance at call time. Sell your shares and it turns false on its own. No keeper, no revocation transaction.
-
-basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E @buildonbase
-```
+The profile details, banner, profile picture, post text and an image for each post are in
+[docs/social](social/README.md).
 
 ---
 
@@ -112,7 +74,7 @@ basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E @buildonbase
 | Twitter handle | `[your handle]` |
 | Project name | Perkz |
 | One liner | Shareholder perks for tokenized stocks on Base: prove you hold with one signature, get the perk, lose it when you sell. |
-| Project socials | `[Perkz X account, if you make one; otherwise your own]` · https://perkz.fun |
+| Project socials | `[the Perkz X account, once created]` · https://perkz.fun |
 | Builder Code | `[the value of NEXT_PUBLIC_BUILDER_CODE in apps/web/.env.local]` |
 | Entry type | Build New |
 | Primary Base track | Meme and Community Economies |
