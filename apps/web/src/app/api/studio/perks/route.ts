@@ -26,12 +26,28 @@ const input = z.object({
   ]),
 });
 
-const slugify = (s: string) =>
-  s
+/** URL-safe, cut at a word boundary so a slug never ends mid-word. */
+const slugify = (s: string, max = 44) => {
+  const words = s
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 48);
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(" ");
+  let out = "";
+  for (const w of words) {
+    if ((out ? out.length + 1 : 0) + w.length > max) break;
+    out = out ? `${out}-${w}` : w;
+  }
+  return out || "perk";
+};
+
+/** The headline usually repeats the issuer's name; say it once in the link. */
+function withoutName(title: string, name: string) {
+  const i = title.toLowerCase().indexOf(name.toLowerCase());
+  if (i === -1) return title;
+  // Drop the name and a dangling "at" or "from" before it.
+  return (title.slice(0, i).replace(/\b(at|from|by|with)\s*$/i, "") + title.slice(i + name.length)).trim();
+}
 
 export async function GET() {
   const session = await getSession();
@@ -53,11 +69,11 @@ export async function POST(req: NextRequest) {
   const stock = await getStockBySymbol(v.symbol);
   if (!stock) return NextResponse.json({ error: "unknown_stock" }, { status: 400 });
 
-  const id = `perk_${randomUUID().slice(0, 10)}`;
+  const id = `perk_${randomUUID().replace(/-/g, "").slice(0, 10)}`;
   const issuerId = `iss_${session.address.slice(2, 12).toLowerCase()}`;
   const perk: Perk = {
     id,
-    slug: `${slugify(`${v.issuerName} ${v.title}`)}-${id.slice(-4)}`,
+    slug: `${slugify(`${v.issuerName} ${withoutName(v.title, v.issuerName)}`)}-${id.slice(-4)}`,
     issuer: { id: issuerId, name: v.issuerName, tagline: v.issuerTagline },
     symbol: stock.symbol,
     kind: v.kind,
