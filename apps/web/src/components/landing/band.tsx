@@ -19,12 +19,15 @@ export function Band({
   children,
   className,
   pattern,
+  from = "left",
 }: {
   id?: string;
   children: React.ReactNode;
   className?: string;
   /** Seed for a faint drifting engraving behind the content. */
   pattern?: string;
+  /** Which edge the ink sweeps in from. Bands down the page alternate. */
+  from?: "left" | "right";
 }) {
   const ref = useRef<HTMLElement>(null);
   const [state, setState] = useState<"static" | "hidden" | "shown">("static");
@@ -53,7 +56,8 @@ export function Band({
       <div
         aria-hidden
         className={cn(
-          "band-ink-fill absolute inset-0 -z-20 origin-left",
+          "band-ink-fill absolute inset-0 -z-20",
+          from === "left" ? "origin-left" : "origin-right",
           state !== "static" && "transition-transform duration-[900ms] ease-perks",
           state === "hidden" && "scale-x-0",
         )}
