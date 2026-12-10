@@ -65,8 +65,8 @@ export function Logo({ className }: { className?: string }) {
 }
 
 /**
- * "Built on Base", using the official lockup from brand.base.org. The lockup
- * is never recoloured or redrawn; the white version is swapped in on dark.
+ * "Built on Base", using Base's own blue wordmark from its brand kit. It is
+ * never recoloured or redrawn.
  */
 export function BuiltOnBase({ className }: { className?: string }) {
   return (
