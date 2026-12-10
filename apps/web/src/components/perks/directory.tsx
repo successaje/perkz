@@ -107,10 +107,11 @@ export function PerkDirectory() {
   };
 
   return (
-    <div className="container-page pt-6 md:pt-8">
+    <>
+      {/* The banner runs edge to edge; everything below sits in the page column. */}
       <ExploreHero query={query} onQuery={setQuery} total={live.length} perks={live} />
-
-      <div className="sticky top-16 z-30 -mx-5 mt-6 bg-bg/85 px-5 py-3 backdrop-blur-xl md:-mx-8 md:px-8">
+    <div className="container-page">
+      <div className="sticky top-16 z-30 -mx-5 bg-bg/85 px-5 py-3 backdrop-blur-xl md:-mx-8 md:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <Segmented
@@ -192,5 +193,6 @@ export function PerkDirectory() {
         companies whose stock they reward.
       </p>
     </div>
+    </>
   );
 }

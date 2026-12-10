@@ -71,7 +71,7 @@ export function ExploreHero({
   const [a, b, c] = perks;
 
   return (
-    <section className="relative isolate overflow-hidden rounded-hero border border-transparent bg-[#0a0b0d] text-[#f5f5f2] dark:border-line dark:bg-surface">
+    <section className="relative isolate overflow-hidden border-b border-transparent bg-[#0a0b0d] text-[#f5f5f2] dark:border-line dark:bg-surface">
       {/* Drifting engraving: the pattern is tiled twice and slides by half its width. */}
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.16]" aria-hidden>
         <div className="absolute inset-y-0 left-0 flex w-[200%]" style={{ animation: "drift 70s linear infinite" }}>
@@ -88,7 +88,7 @@ export function ExploreHero({
         aria-hidden
       />
 
-      <div className="grid items-center gap-8 px-6 py-10 md:px-10 md:py-14 lg:grid-cols-[1.15fr_1fr]">
+      <div className="container-page grid items-center gap-8 py-12 md:py-16 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/50 [font-stretch:80%]">
             {total} live · read from Base
@@ -117,7 +117,7 @@ export function ExploreHero({
         </div>
 
         {a && b && c ? (
-          <div className="relative mx-auto hidden h-[230px] w-full max-w-[360px] lg:block" aria-hidden>
+          <div className="relative ml-auto hidden h-[230px] w-full max-w-[380px] lg:block" aria-hidden>
             <MiniTicket perk={c} tone="ghost" delay={-2} className="left-0 top-2 -rotate-[7deg]" />
             <MiniTicket perk={b} tone="paper" delay={-4} className="right-0 top-[72px] rotate-[5deg]" />
             <MiniTicket perk={a} tone="lime" delay={0} className="bottom-0 left-8 -rotate-[3deg]" />
