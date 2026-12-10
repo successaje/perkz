@@ -245,6 +245,13 @@ function count(state: IndexState, stock: Stock, minShares: number, minHoldDays: 
   return { holders, qualifying, coverage };
 }
 
+/** The same count, read from whatever is already indexed. Never advances the index. Null until a stock is fully indexed. */
+export async function peekReach(stock: Stock, minShares: number, minHoldDays: number) {
+  const state = await load(stock.address.toLowerCase()).catch(() => null);
+  if (!state?.complete || !state.holders) return null;
+  return { ...count(state, stock, minShares, minHoldDays), asOf: state.updatedAt };
+}
+
 /**
  * How many wallets satisfy a rule right now. Advances the index if it is
  * incomplete or stale, within `budgetMs`.
