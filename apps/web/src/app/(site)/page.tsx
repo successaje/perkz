@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, EyeOff, FileSignature, Minus, Ticket as TicketIcon, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, EyeOff, Minus, ScanLine } from "lucide-react";
+import { Stamp } from "@/components/brand/stamp";
 import { StockIcon } from "@/components/brand/stock-icon";
 import { Faq } from "@/components/landing/faq";
 import { HeroCta } from "@/components/landing/hero-cta";
@@ -10,6 +11,7 @@ import { Reveal } from "@/components/landing/reveal";
 import { Ticket } from "@/components/perks/ticket";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
+import { peekReach } from "@/lib/server/holder-index";
 import { getStocks } from "@/lib/server/stocks";
 import { listPerks } from "@/lib/server/store";
 import type { Stock } from "@/lib/types";
@@ -29,6 +31,18 @@ export default async function Home() {
   const [stocks, perks] = await Promise.all([getStocks().catch(() => [] as Stock[]), listPerks()]);
   const bySymbol = new Map(stocks.map((s) => [s.symbol, s]));
   const marquee = stocks.slice(0, 28);
+
+  // Real numbers, read from the holder index when a stock has been indexed.
+  let live: { ticker: string; holders: number; qualifying: number; perk: string } | null = null;
+  for (const perk of perks) {
+    const stock = bySymbol.get(perk.symbol);
+    const reach = stock ? await peekReach(stock, perk.minShares, perk.minHoldDays).catch(() => null) : null;
+    if (stock && reach && reach.holders > 0) {
+      live = { ticker: stock.ticker, holders: reach.holders, qualifying: reach.qualifying, perk: perk.issuer.name };
+      break;
+    }
+  }
+  const num = (x: number) => new Intl.NumberFormat("en-US").format(x);
 
   return (
     <>
@@ -52,8 +66,8 @@ export default async function Home() {
             <span className="serif-accent">Get the perks.</span>
           </h1>
           <p className="mt-6 max-w-[460px] text-lg leading-relaxed text-ink-2">
-            Your shares live in your wallet now. Perkz turns them into a membership card: discounts, rooms and early
-            access from the people who want owners as customers.
+            You own a piece of the company. Nobody has ever thanked you for it. Perkz turns the shares in your wallet
+            into a membership card, honoured by the shops and communities that want owners as customers.
           </p>
           <div className="mt-8">
             <HeroCta />
@@ -89,6 +103,26 @@ export default async function Home() {
         </section>
       ) : null}
 
+      {/* ───────── Live from Base ───────── */}
+      <section className="container-page pt-16" aria-label="Live numbers">
+        <dl className="grid gap-px overflow-hidden rounded-hero border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [num(stocks.length), "tokenized stocks Perkz can read"],
+            live ? [num(live.holders), `wallets hold ${live.ticker} on Base today`] : ["24/7", "the register never closes"],
+            live ? [num(live.qualifying), `already qualify for ${live.perk}`] : ["15 min", "how long a proof lasts"],
+            ["0", "transactions to prove a holding"],
+          ].map(([k, v]) => (
+            <div key={v} className="bg-surface p-6">
+              <dt className="order-2 mt-2 text-sm leading-snug text-ink-2">{v}</dt>
+              <dd className="display text-[44px] tabular">{k}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 text-[13px] text-ink-3">
+          {live ? "Counted from every transfer of the token on Base. Pools and trading bots are left out." : "Read live from Base."}
+        </p>
+      </section>
+
       {/* ───────── Playground ───────── */}
       <section className="container-page pt-24">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -111,16 +145,20 @@ export default async function Home() {
       <section className="container-page pt-28">
         <Reveal>
           <p className="eyebrow">Why this exists</p>
-          <h2 className="title mt-4 max-w-3xl text-[clamp(30px,4.6vw,52px)]">
-            A share used to come with <span className="serif-accent">something.</span>
+          <h2 className="title mt-4 max-w-4xl text-[clamp(32px,5vw,60px)]">
+            A share used to come with a certificate, a letter, <span className="serif-accent">a thank-you.</span>
           </h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
+            Then it became a number in a broker&apos;s app. You carry the risk and the company never learns your name.
+            Owning a piece of something should feel like belonging to it.
+          </p>
         </Reveal>
         <div className="mt-12 grid gap-px overflow-hidden rounded-hero border border-line bg-line md:grid-cols-3">
           {[
             {
               n: "01",
               h: "In Japan, it still does.",
-              p: "Shareholder gifts are a national habit: meal vouchers, rice, theme-park tickets. People choose stocks for them, and keep them for years.",
+              p: "Shareholder gifts are a national habit: meal vouchers, rice, theme-park tickets. People choose stocks for them and keep them for years.",
             },
             {
               n: "02",
@@ -135,7 +173,7 @@ export default async function Home() {
           ].map((c, i) => (
             <Reveal key={c.n} delay={i * 0.08} className="bg-surface p-7 md:p-8">
               <p className="serif-accent text-[44px] leading-none text-ink-3">{c.n}</p>
-              <h3 className="title mt-8 text-xl">{c.h}</h3>
+              <h3 className="title mt-8 text-[22px]">{c.h}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{c.p}</p>
             </Reveal>
           ))}
@@ -146,42 +184,83 @@ export default async function Home() {
       <section id="how" className="container-page scroll-mt-24 pt-28">
         <Reveal>
           <p className="eyebrow">How it works</p>
-          <h2 className="title mt-4 text-[clamp(30px,4.6vw,52px)]">
+          <h2 className="title mt-4 text-[clamp(32px,5vw,60px)]">
             Hold. Prove. <span className="serif-accent">Enjoy.</span>
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              icon: Wallet,
-              h: "Hold",
-              p: "Keep your tokenized shares in your own wallet. Perkz finds them and starts counting the days.",
-              foot: "balanceOfUI(you) → 1.5 TSLA",
-            },
-            {
-              icon: FileSignature,
-              h: "Prove",
-              p: "Sign one message. No transaction, no approval. The proof says what you hold, not who you are.",
-              foot: "holds ≥ 0.1 · held ≥ 30d · ✓",
-            },
-            {
-              icon: TicketIcon,
-              h: "Enjoy",
-              p: "The ticket is stamped and the perk is yours for as long as you stay an owner. Sell, and it locks.",
-              foot: "valid while you hold",
-            },
-          ].map((s, i) => (
-            <Reveal key={s.h} delay={i * 0.08}>
-              <div className="flex h-full flex-col rounded-card border border-line bg-surface p-6">
-                <span className="flex size-11 items-center justify-center rounded-full bg-surface-2">
-                  <s.icon className="size-5" strokeWidth={1.75} />
-                </span>
-                <h3 className="title mt-6 text-2xl">{s.h}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.p}</p>
-                <p className="mt-auto pt-8 font-mono text-xs text-ink-3">{s.foot}</p>
+          {/* Hold */}
+          <Reveal>
+            <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+              <div className="flex h-44 items-center justify-center bg-surface-2 p-6">
+                <div className="w-full max-w-[220px] -rotate-3 rounded-2xl bg-ink p-4 text-bg shadow-float">
+                  <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.12em] opacity-70">
+                    <span>TSLA</span>
+                    <span>HOLDER PASS</span>
+                  </div>
+                  <p className="display mt-4 text-[34px]">1.5</p>
+                  <p className="text-[11px] opacity-60">shares · held 41 days</p>
+                </div>
               </div>
-            </Reveal>
-          ))}
+              <div className="flex flex-1 flex-col p-6">
+                <p className="serif-accent text-2xl text-ink-3">1</p>
+                <h3 className="title mt-2 text-2xl">Hold</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+                  Keep your tokenized shares in your own wallet. Perkz finds them and starts counting the days.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+          {/* Prove */}
+          <Reveal delay={0.08}>
+            <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+              <div className="flex h-44 items-center justify-center bg-surface-2 p-6">
+                <div className="w-full max-w-[230px] rounded-2xl border border-line bg-surface p-4 shadow-float">
+                  <p className="text-xs font-medium">Signature request</p>
+                  <div className="mt-3 space-y-1.5">
+                    <span className="block h-1.5 w-full rounded-full bg-surface-2" />
+                    <span className="block h-1.5 w-4/5 rounded-full bg-surface-2" />
+                    <span className="block h-1.5 w-3/5 rounded-full bg-surface-2" />
+                  </div>
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-ink-3">Free · no gas</span>
+                    <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-medium text-bg">Sign</span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="serif-accent text-2xl text-ink-3">2</p>
+                <h3 className="title mt-2 text-2xl">Prove</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+                  Sign one message. No transaction, no approval. The proof says what you hold, not who you are.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+          {/* Enjoy */}
+          <Reveal delay={0.16}>
+            <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+              <div className="relative flex h-44 items-center justify-center bg-surface-2 p-6">
+                <div className="flex h-[76px] w-full max-w-[230px] rotate-2 overflow-hidden rounded-2xl bg-accent text-accent-ink shadow-float">
+                  <div className="flex flex-1 flex-col justify-center px-3.5">
+                    <p className="text-[10px] opacity-60">Garage Nine</p>
+                    <p className="text-[13px] font-medium leading-tight">10% off, for as long as you hold</p>
+                  </div>
+                  <div className="flex w-[64px] items-center justify-center border-l border-dashed border-accent-ink/30">
+                    <p className="display text-[22px]">10%</p>
+                  </div>
+                </div>
+                <Stamp animate={false} className="absolute bottom-4 right-[18%] size-[60px] [&_circle:first-child]:fill-[var(--surface)]" />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="serif-accent text-2xl text-ink-3">3</p>
+                <h3 className="title mt-2 text-2xl">Enjoy</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+                  The ticket is stamped and the perk is yours for as long as you stay an owner. Sell, and it locks.
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -215,49 +294,49 @@ export default async function Home() {
       </section>
 
       {/* ───────── Privacy ───────── */}
-      <section id="privacy" className="container-page scroll-mt-24 pt-28">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+      <section id="privacy" className="mt-28 scroll-mt-16 bg-[#0a0b0d] py-24 text-[#f5f5f2] dark:border-y dark:border-line dark:bg-surface">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="eyebrow">Privacy</p>
-            <h2 className="title mt-4 text-[clamp(30px,4.6vw,52px)]">
-              Prove the share, <span className="serif-accent">not the wallet.</span>
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/50 [font-stretch:80%]">Privacy</p>
+            <h2 className="title mt-4 text-[clamp(32px,5vw,60px)]">
+              Prove the share, <span className="serif-accent text-[#c6f24e]">not the wallet.</span>
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-2">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/65">
               A brokerage statement shows everything. A Perkz proof shows one fact. The shop learns you qualify and
               nothing else about you.
             </p>
-            <p className="mt-6 inline-flex items-center gap-2 text-sm text-ink-2">
+            <p className="mt-6 inline-flex items-center gap-2 text-sm text-white/65">
               <EyeOff className="size-4" /> Your address never leaves Perkz.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="grid gap-px overflow-hidden rounded-hero border border-line bg-line sm:grid-cols-2">
-              <div className="bg-surface p-6">
-                <p className="eyebrow">The issuer sees</p>
+            <div className="grid gap-px overflow-hidden rounded-hero border border-white/12 bg-white/12 sm:grid-cols-2">
+              <div className="bg-[#111215] p-6">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/50 [font-stretch:80%]">The issuer sees</p>
                 <ul className="mt-5 space-y-3.5 text-[15px]">
                   {["Holds at least 0.1 TSLA", "Held for 30+ days", "A reference unique to them"].map((t) => (
                     <li key={t} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#c6f24e] text-[#1a2600]">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
                       {t}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 truncate rounded-control bg-surface-2 px-3 py-2 font-mono text-xs text-ink-2">
+                <p className="mt-6 truncate rounded-control bg-white/[0.07] px-3 py-2 font-mono text-xs text-white/65">
                   hld_9fK2mQx7Lr0aTz3B
                 </p>
               </div>
-              <div className="bg-surface p-6">
-                <p className="eyebrow">The issuer never sees</p>
-                <ul className="mt-5 space-y-3.5 text-[15px] text-ink-2">
+              <div className="bg-[#111215] p-6">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/50 [font-stretch:80%]">The issuer never sees</p>
+                <ul className="mt-5 space-y-3.5 text-[15px] text-white/50">
                   {["Your wallet address", "Your exact balance", "Anything else you own", "Where else you redeem"].map(
                     (t) => (
                       <li key={t} className="flex items-start gap-2.5">
-                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink-3">
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/50">
                           <Minus className="size-3" strokeWidth={3} />
                         </span>
-                        <span className="line-through decoration-line-strong">{t}</span>
+                        <span className="line-through decoration-white/25">{t}</span>
                       </li>
                     ),
                   )}
@@ -309,54 +388,73 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ───────── Checkout teaser ───────── */}
+      {/* ───────── Where it works ───────── */}
       <section className="container-page pt-28">
         <Reveal>
-          <div className="grid items-center gap-8 overflow-hidden rounded-hero border border-line bg-surface p-7 md:grid-cols-[1.1fr_1fr] md:p-12">
-            <div>
-              <p className="eyebrow">See it at a checkout</p>
-              <h2 className="title mt-4 text-[clamp(28px,4vw,44px)]">
-                One button. <span className="serif-accent">The total drops.</span>
-              </h2>
-              <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-2">
-                A demo store with the Perkz button in place. Click it, prove a holding, and watch the shop&apos;s server
-                apply the discount without ever learning who you are.
+          <p className="eyebrow">Where it works</p>
+          <h2 className="title mt-4 max-w-3xl text-[clamp(32px,5vw,60px)]">
+            Online, and <span className="serif-accent">at the counter.</span>
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <Reveal>
+            <div className="flex h-full flex-col rounded-hero border border-line bg-surface p-7 md:p-9">
+              <div className="rounded-card border border-line bg-bg p-5">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-ink-2">Subtotal</span>
+                  <span className="font-mono tabular">$168.00</span>
+                </div>
+                <div className="mt-3 flex items-center justify-between text-sm text-positive">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Check className="size-4" /> Shareholder discount
+                  </span>
+                  <span className="font-mono tabular">−$16.80</span>
+                </div>
+                <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+                  <span className="font-medium">Total</span>
+                  <span className="display text-3xl tabular">$151.20</span>
+                </div>
+              </div>
+              <h3 className="title mt-8 text-[26px]">One button at checkout</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+                A shop pastes one script tag. Holders click, prove a holding, and the shop&apos;s server applies the
+                discount without learning who they are.
               </p>
-              <div className="mt-7">
-                <Button size="lg" asChild>
+              <div className="mt-auto pt-7">
+                <Button asChild>
                   <Link href="/demo/shop">
-                    Open the demo checkout <ArrowRight className="size-4" />
+                    Try the demo checkout <ArrowRight className="size-4" />
                   </Link>
                 </Button>
               </div>
             </div>
-            <div className="rounded-card border border-line bg-bg p-5">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-ink-2">Subtotal</span>
-                <span className="font-mono tabular">$168.00</span>
-              </div>
-              <div className="mt-3 flex items-center justify-between text-sm text-positive">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="size-4" /> Shareholder discount
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="flex h-full flex-col rounded-hero border border-line bg-surface p-7 md:p-9">
+              <div className="flex items-center gap-4 rounded-card bg-accent p-5 text-accent-ink">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-ink text-accent">
+                  <Check className="size-7" strokeWidth={3} />
                 </span>
-                <span className="font-mono tabular">−$16.80</span>
+                <div className="min-w-0">
+                  <p className="display text-3xl">Valid</p>
+                  <p className="truncate text-sm opacity-70">TSLA · 0.1+ shares · held 41 days</p>
+                </div>
               </div>
-              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
-                <span className="font-medium">Total</span>
-                <span className="title text-3xl tabular">$151.20</span>
-              </div>
-              <div className="mt-5 inline-flex h-11 items-center gap-2.5 rounded-full bg-accent pl-3.5 pr-4 text-[15px] font-medium text-accent-ink">
-                <svg viewBox="0 0 32 32" className="size-5" aria-hidden>
-                  <path
-                    fill="currentColor"
-                    d="M8 2h16a6 6 0 0 1 6 6v3.2a4.8 4.8 0 0 0 0 9.6V24a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-3.2a4.8 4.8 0 0 0 0-9.6V8a6 6 0 0 1 6-6Z"
-                  />
-                </svg>
-                Shareholder verified
+              <h3 className="title mt-8 text-[26px]">One scan in a shop</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+                The holder shows a code on their phone. Staff scan it with any camera and see valid or not. No app to
+                install, nothing to look up.
+              </p>
+              <div className="mt-auto pt-7">
+                <Button variant="secondary" asChild>
+                  <Link href="/scan">
+                    <ScanLine className="size-4" /> Open the counter check
+                  </Link>
+                </Button>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
       {/* ───────── FAQ ───────── */}
