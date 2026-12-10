@@ -26,7 +26,7 @@ Record at 1280×800 or larger, light mode, browser zoom 100%. Speak slowly; the 
 | Time | On screen | Say |
 |---|---|---|
 | 0:00 | `perkz.fun`, hero | "You can own a piece of a company for years and it will never learn your name. Perkz changes that. If you hold tokenized stocks on Base, your wallet becomes a membership card." |
-| 0:12 | Scroll to the numbers band | "These are real numbers, read from Base. Eight thousand four hundred wallets hold Tesla's tokenized stock. Two hundred and seven of them already qualify for this perk." |
+| 0:12 | Scroll to the numbers band | "These are real numbers, read from Base." Then read the two middle numbers off the screen: how many wallets hold the stock shown, and how many of them already qualify for a live perk. *(On 10 Dec it showed NVDA: 18,635 wallets, 4,181 qualifying. Say what is on screen, not these.)* |
 | 0:24 | Click **Connect**, then your wallet (or **Try a sample pass**) | "Joining is one click. Perkz only reads balances. It can never move your shares." |
 | 0:32 | **My pass** | "This is my pass. Every stock I hold, how many shares, and how long I've held them." |
 | 0:42 | **Perks**, hover a few cards, open the Garage Nine perk | "Shops and communities decide what owners get. This one is ten percent off for anyone holding a tenth of a Tesla share for thirty days." |
@@ -38,6 +38,13 @@ Record at 1280×800 or larger, light mode, browser zoom 100%. Speak slowly; the 
 | 1:52 | Landing page sliders: drag **Shares you hold** to zero | "Sell, and it's gone. Proofs expire in fifteen minutes, and the contract reads my live balance. Nobody has to police it." |
 | 2:02 | **Create a perk**, change the minimum, watch the count | "Any shop can do this in three minutes, and see how many wallets qualify before they publish." |
 | 2:12 | Hero again | "Own the stock. Get the perks. Perkz dot fun." |
+
+**Checked on the live site on 11 Dec 2026**, desktop and phone width, light and dark: every step
+below works with the sample pass. Two notes from that run:
+
+- The demo checkout opens a small popup. Allow popups for perkz.fun before recording.
+- At 1:42, use the Founding Holder perk with your own wallet: it already reads "Stamped on Base"
+  with a link to the real transaction, so there is nothing to wait for on camera.
 
 **If you are using the sample pass:** say so once, at 0:24: "I'm using a sample pass here so you can
 follow along without a wallet." Skip the 1:42 row; the onchain stamp only appears for real wallets.
