@@ -18,7 +18,7 @@ export const wagmiConfig = createConfig({
             metadata: {
               name: "Perkz",
               description: "Own the stock. Get the perks.",
-              url: "https://perkz-delta.vercel.app",
+              url: "https://perkz.fun",
               icons: [],
             },
           }),
