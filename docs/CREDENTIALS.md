@@ -36,7 +36,7 @@ Live at https://perkz-delta.vercel.app (Vercel project `perkz`, team "successaje
 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Set locally and on Vercel |
 | `PERKZ_SECRET`, `PASS_SIGNING_JWK` | Generated; set locally and on Vercel |
 | `DATABASE_URL` | Neon Postgres `perkz-db` (free plan), connected through Vercel |
-| `ETHERSCAN_API_KEY` | Set locally, unused: Base needs a paid Etherscan plan |
+| `ETHERSCAN_API_KEY` | Set locally. Used to verify the contract on Basescan; its free plan does not serve Base transfer history |
 | `PERKZ_VERIFIER_KEY` | Generated; set locally and on Vercel. Public address `0x4a477e7Cb0EE63D685a205b49410dcf912ba1BAd` |
 | `NEXT_PUBLIC_BUILDER_CODE` | Needed from the Base Dashboard |
 | Contract deployment | Live on Base at `0xD471AE011F565a28Cfa29c63f6F36727ac47602E`; perks 4 to 8 still to register |
