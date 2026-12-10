@@ -5,7 +5,7 @@ function Stub({ perk }: { perk: Perk }) {
   return (
     <div className="flex h-[72px] w-[260px] shrink-0 overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex min-w-0 flex-1 items-center gap-3 px-3.5">
-        <Monogram name={perk.issuer.name} size={30} />
+        <Monogram name={perk.issuer.name} logoUrl={perk.issuer.logoUrl} size={30} />
         <div className="min-w-0">
           <p className="truncate text-[11px] text-ink-3">{perk.issuer.name}</p>
           <p className="truncate text-[13px] font-medium">{perk.title}</p>

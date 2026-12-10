@@ -81,10 +81,9 @@ export function BuiltOnBase({ className }: { className?: string }) {
       )}
     >
       Built on
+      {/* Base's own wordmark (the "Basemark"), unaltered, from its brand kit. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/base-lockup.svg" alt="Base" className="h-[15px] w-auto dark:hidden" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/base-lockup-white.svg" alt="Base" className="hidden h-[15px] w-auto dark:block" />
+      <img src="/brand/basemark-blue.svg" alt="Base" className="h-[13px] w-auto" />
     </a>
   );
 }
@@ -95,8 +94,22 @@ function hue(seed: string) {
   return h;
 }
 
-/** An issuer's avatar: initials on ink. Issuers are not the companies whose stock they reward. */
-export function Monogram({ name, size = 28, className }: { name: string; size?: number; className?: string }) {
+/**
+ * An issuer's avatar: their uploaded logo when there is one, otherwise their
+ * initials on ink. The logo is painted over the initials, so if it ever fails
+ * to load the initials are simply what shows.
+ */
+export function Monogram({
+  name,
+  size = 28,
+  className,
+  logoUrl,
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+  logoUrl?: string;
+}) {
   const initials = name
     .split(/\s+/)
     .map((w) => w[0])
@@ -106,13 +119,19 @@ export function Monogram({ name, size = 28, className }: { name: string; size?: 
   const tilt = (hue(name) % 5) - 2;
   return (
     <span
-      className={cn("inline-flex shrink-0 items-center justify-center rounded-[28%] bg-ink text-bg", className)}
+      className={cn(
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[28%] bg-ink text-bg",
+        className,
+      )}
       style={{ width: size, height: size }}
       aria-hidden
     >
       <span className="font-bold tracking-tight" style={{ fontSize: size * 0.38, transform: `rotate(${tilt}deg)` }}>
         {initials}
       </span>
+      {logoUrl ? (
+        <span className="absolute inset-0 bg-surface bg-cover bg-center" style={{ backgroundImage: `url("${logoUrl}")` }} />
+      ) : null}
     </span>
   );
 }

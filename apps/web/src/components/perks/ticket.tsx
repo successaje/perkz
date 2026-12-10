@@ -42,7 +42,7 @@ export function Ticket({ perk, stock, eligibility, stamp, className }: TicketPro
     >
       <div className="flex min-w-0 flex-1 flex-col p-5">
         <div className="flex items-center gap-2.5">
-          <Monogram name={perk.issuer.name} size={28} />
+          <Monogram name={perk.issuer.name} logoUrl={perk.issuer.logoUrl} size={28} />
           <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">{perk.issuer.name}</p>
           <span className="shrink-0 rounded-full border border-line px-2 py-0.5 font-mono text-[11px] text-ink-2">
             {ticker} holders

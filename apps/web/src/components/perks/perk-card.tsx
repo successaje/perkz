@@ -97,7 +97,7 @@ export function PerkCard({ perk, eligibility }: { perk: Perk; eligibility?: Elig
 
       {/* Body */}
       <div className="relative flex flex-1 flex-col p-5 pt-9">
-        <Monogram name={perk.issuer.name} size={44} className="absolute -top-[22px] left-5 ring-4 ring-surface" />
+        <Monogram name={perk.issuer.name} logoUrl={perk.issuer.logoUrl} size={44} className="absolute -top-[22px] left-5 ring-4 ring-surface" />
         <p className="flex items-center gap-2 text-[13px] text-ink-2">
           <span className="truncate font-medium text-ink">{perk.issuer.name}</span>
           {perk.sample ? (
