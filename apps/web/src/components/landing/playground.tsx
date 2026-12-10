@@ -63,8 +63,9 @@ export function Playground({ stocks, perks }: { stocks: Stock[]; perks: Perk[] }
   const unlocked = rows.filter((r) => r.open).length;
 
   return (
-    <div className="grid gap-6 rounded-hero border border-line bg-surface p-5 md:p-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
-      <div className="flex flex-col">
+    <div className="grid grid-cols-1 gap-6 rounded-hero border border-line bg-surface p-5 md:p-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+      {/* min-w-0: a long perk title must truncate, not widen the column past the screen. */}
+      <div className="flex min-w-0 flex-col">
         <div className="mx-auto w-full max-w-[400px]">
           <PassCard
             stock={card}
@@ -102,7 +103,7 @@ export function Playground({ stocks, perks }: { stocks: Stock[]; perks: Perk[] }
         </p>
       </div>
 
-      <div>
+      <div className="min-w-0">
         <div className="flex items-baseline justify-between">
           <p className="eyebrow">Unlocked</p>
           <p className="font-mono text-sm tabular">
