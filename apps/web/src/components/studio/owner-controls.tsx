@@ -32,7 +32,7 @@ export function OwnerControls({
   const router = useRouter();
   const session = useSession();
 
-  async function change(patch: { status?: Perk["status"]; supply?: number | null }, done: string) {
+  async function change(patch: { status?: Perk["status"]; supply?: number | null; removeLogo?: true }, done: string) {
     try {
       // Changes need a signed-in session; ask for the signature only when it's missing.
       if (!session.signedIn) await session.signIn();
@@ -79,6 +79,11 @@ export function OwnerControls({
       >
         Cap{perk.supply ? ` · ${perk.supply}` : ""}
       </button>
+      {perk.issuer.logoUrl ? (
+        <button type="button" className={action} onClick={() => void change({ removeLogo: true }, "Logo removed")}>
+          Remove logo
+        </button>
+      ) : null}
       <button
         type="button"
         className={cn(action, "hover:bg-negative/10 hover:text-negative")}
