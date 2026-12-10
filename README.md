@@ -128,12 +128,13 @@ either.
 
 | Working today | Not yet |
 |---|---|
-| Live balances and holding periods from Base mainnet | A redemption by a real wallet holding tokenized stock (built, not yet run end to end) |
-| Sample pass, redeem flow, stamps, private proofs | More real issuers. One real perk is live; the other eight are labelled samples |
-| Embeddable button, popup, demo checkout with server-side verify | An onchain claim by a real holder (the registry is live; no claim has been made yet) |
-| QR "show to staff" mode and counter check | Webhooks and automatic revocation of standing memberships |
-| Perk builder with templates and a live "who qualifies" count | Shopify and Discord integrations, wallet passes, alerts |
-| Studio: publish, pause, cap, end, register onchain | Legal review of the terms, privacy policy and disclosures |
+| Live balances and holding periods from Base mainnet | A redemption or claim by a holder outside the team. The one real claim so far is our own |
+| Sample pass, redeem flow, stamps, private proofs | More real issuers. Two real perks are live; the other eight are labelled samples |
+| Embeddable button, popup, demo checkout with server-side verify | Webhooks and automatic revocation of standing memberships |
+| QR "show to staff" mode and counter check | Shopify and Discord integrations, wallet passes, alerts |
+| Perk builder with templates, optional logo and a live "who qualifies" count | Legal review of the terms, privacy policy and disclosures |
+| Studio: publish, pause, cap, end, register onchain | |
+| A real onchain claim: [first stamp on Base](https://basescan.org/tx/0x703b59487fbadc735bb46b9dafaf95b59a7d1d2fe5fdb32ad21dfe0ad733f1f0), 10 Dec 2026 | |
 | Postgres storage, deployed on Vercel | |
 
 ## In this repo
