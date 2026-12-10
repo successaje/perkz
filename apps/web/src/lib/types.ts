@@ -50,7 +50,7 @@ export interface Perk {
   supply?: number;
   claimed: number;
   endsAt?: string;
-  status: "live" | "paused" | "draft";
+  status: "live" | "paused" | "ended" | "draft";
   /** Sample perks are illustrative and issued by fictional businesses. */
   sample: boolean;
   ownerAddress?: Address;

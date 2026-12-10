@@ -9,9 +9,38 @@ import { ThemeToggle } from "@/components/site/theme-toggle";
 
 const PERK = "garage-nine-holders-ten";
 const items = [
-  { name: "All-weather floor mats", note: "Set of four · Graphite", price: 129 },
-  { name: "Charging cable organiser", note: "Wall mount · Matte black", price: 39 },
+  { name: "All-weather floor mats", note: "Set of four · Graphite", price: 129, art: "mats" as const },
+  { name: "Charging cable organiser", note: "Wall mount · Matte black", price: 39, art: "cable" as const },
 ];
+
+/** Product drawings for the fictional store. Line art in the page's own ink, so both themes work. */
+function ProductArt({ kind }: { kind: "mats" | "cable" }) {
+  return (
+    <span className="flex size-20 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-ink" aria-hidden>
+      <svg viewBox="0 0 64 64" className="size-14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {kind === "mats" ? (
+          <>
+            <path d="M14 12h16a4 4 0 0 1 4 4v24l-4 10H16l-6-10V16a4 4 0 0 1 4-4Z" fill="var(--surface)" />
+            <path d="M15 20h14M15 26h14M15 32h14M16 38h12M18 44h8" opacity=".55" />
+            <path d="M36 20h12a4 4 0 0 1 4 4v18l-3 8H38l-4-8" fill="var(--surface)" />
+            <path d="M38 28h10M38 34h10M39 40h8" opacity=".55" />
+            <circle cx="22" cy="16" r="1.2" fill="currentColor" stroke="none" />
+          </>
+        ) : (
+          <>
+            <rect x="22" y="8" width="20" height="14" rx="4" fill="var(--surface)" />
+            <circle cx="32" cy="15" r="2.4" />
+            <path d="M32 22v6" />
+            <circle cx="32" cy="40" r="12" fill="var(--surface)" />
+            <circle cx="32" cy="40" r="7" opacity=".55" />
+            <path d="M44 40c6 0 8 4 8 8s-3 8-8 8H26" />
+            <rect x="18" y="53" width="8" height="6" rx="1.5" fill="var(--accent)" stroke="currentColor" />
+          </>
+        )}
+      </svg>
+    </span>
+  );
+}
 const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 const ease = [0.4, 0, 0.2, 1] as const;
 
@@ -92,7 +121,7 @@ export function DemoShop() {
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {items.map((it) => (
               <li key={it.name} className="flex items-center gap-4 py-4">
-                <span className="size-16 shrink-0 rounded-control bg-surface-2" aria-hidden />
+                <ProductArt kind={it.art} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">{it.name}</span>
                   <span className="block text-sm text-ink-2">{it.note}</span>

@@ -93,13 +93,13 @@ export async function listPerks(): Promise<Perk[]> {
   const counts = new Map<string, number>();
   if (pgEnabled()) {
     const q = await db();
-    created = (await q<{ data: Perk }[]>`select data from perks where status = 'live' order by created_at desc`).map((r) => r.data);
+    created = (await q<{ data: Perk }[]>`select data from perks where status in ('live', 'paused') order by created_at desc`).map((r) => r.data);
     for (const r of await q<{ perk_id: string; n: number }[]>`select perk_id, count(*)::int as n from redemptions group by perk_id`) {
       counts.set(r.perk_id, r.n);
     }
   } else {
     const data = await read();
-    created = data.perks.filter((p) => p.status !== "draft");
+    created = data.perks.filter((p) => p.status === "live" || p.status === "paused");
     for (const r of data.redemptions) counts.set(r.perkId, (counts.get(r.perkId) ?? 0) + 1);
   }
   return [...created, ...samplePerkz].map((p) => ({ ...p, claimed: p.claimed + (counts.get(p.id) ?? 0) }));
@@ -130,6 +130,32 @@ export async function createPerk(perk: Perk, benefit: Benefit) {
   data.benefits[perk.id] = benefit;
   await write(data);
   return perk;
+}
+
+export async function updatePerk(
+  id: string,
+  owner: string,
+  patch: { status?: Perk["status"]; supply?: number | null },
+): Promise<Perk | undefined> {
+  const apply = (perk: Perk): Perk => ({
+    ...perk,
+    ...(patch.status ? { status: patch.status } : {}),
+    ...(patch.supply !== undefined ? { supply: patch.supply ?? undefined } : {}),
+  });
+  if (pgEnabled()) {
+    const q = await db();
+    const row = (await q<{ data: Perk }[]>`select data from perks where id = ${id} and lower(owner_address) = ${owner.toLowerCase()}`)[0];
+    if (!row) return undefined;
+    const next = apply(row.data);
+    await q`update perks set data = ${q.json(next as never)}, status = ${next.status} where id = ${id}`;
+    return next;
+  }
+  const data = await read();
+  const i = data.perks.findIndex((p) => p.id === id && p.ownerAddress?.toLowerCase() === owner.toLowerCase());
+  if (i === -1) return undefined;
+  data.perks[i] = apply(data.perks[i]);
+  await write(data);
+  return data.perks[i];
 }
 
 export async function getBenefit(perkId: string): Promise<Benefit | undefined> {

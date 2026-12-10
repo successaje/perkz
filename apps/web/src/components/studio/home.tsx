@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, BadgeCheck, Plus, RefreshCcw, Users } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowUpRight, BadgeCheck, CircleSlash, Pause, Play, Plus, RefreshCcw, Users } from "lucide-react";
 import { useAccount } from "wagmi";
 import { Ticket } from "@/components/perks/ticket";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,18 @@ export function StudioHome() {
     queryFn: async () =>
       (await (await fetch("/api/studio/perks")).json()) as { perks: Perk[]; redemptions: Redemption[] },
   });
+
+  const qc = useQueryClient();
+  async function change(id: string, patch: { status?: Perk["status"]; supply?: number | null }, done: string) {
+    const res = await fetch(`/api/studio/perks/${id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+    if (!res.ok) return toast("Couldn't update the perk", "error");
+    await Promise.all([qc.invalidateQueries({ queryKey: ["studio"] }), qc.invalidateQueries({ queryKey: ["perks"] })]);
+    toast(done);
+  }
 
   const perks = mine.data?.perks ?? [];
   const redemptions = mine.data?.redemptions ?? [];
@@ -91,20 +103,74 @@ export function StudioHome() {
                     <Link href={`/perks/${p.slug}`} className="block rounded-card">
                       <Ticket perk={{ ...p, claimed: count }} stock={stocks.data?.find((s) => s.symbol === p.symbol)} />
                     </Link>
-                    <div className="mt-2 flex items-center justify-between px-1 text-[13px] text-ink-2">
-                      <span>
-                        <span className="font-mono tabular text-ink">{count}</span> redeemed
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[13px] text-ink-2">
+                      <span className="flex items-center gap-2">
+                        <span
+                          className={
+                            p.status === "live"
+                              ? "inline-flex items-center gap-1.5 text-positive"
+                              : "inline-flex items-center gap-1.5 text-warn"
+                          }
+                        >
+                          <span className="size-1.5 rounded-full bg-current" />
+                          {p.status === "live" ? "Live" : "Paused"}
+                        </span>
+                        <span>
+                          <span className="font-mono tabular text-ink">{count}</span>
+                          {p.supply ? ` of ${p.supply}` : ""} redeemed
+                        </span>
                       </span>
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-1 hover:text-ink"
-                        onClick={() => {
-                          void navigator.clipboard.writeText(`${window.location.origin}/perks/${p.slug}`);
-                          toast("Link copied");
-                        }}
-                      >
-                        Copy link <ArrowUpRight className="size-3.5" />
-                      </button>
+                      <span className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 hover:bg-surface-2 hover:text-ink"
+                          onClick={() =>
+                            void change(
+                              p.id,
+                              { status: p.status === "live" ? "paused" : "live" },
+                              p.status === "live" ? "Perk paused" : "Perk is live again",
+                            )
+                          }
+                        >
+                          {p.status === "live" ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+                          {p.status === "live" ? "Pause" : "Resume"}
+                        </button>
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 hover:bg-surface-2 hover:text-ink"
+                          onClick={() => {
+                            const v = window.prompt("Limit total redemptions to (leave empty for no limit):", p.supply ? String(p.supply) : "");
+                            if (v === null) return;
+                            const n = Number(v);
+                            if (v.trim() === "") void change(p.id, { supply: null }, "Limit removed");
+                            else if (Number.isInteger(n) && n > 0) void change(p.id, { supply: n }, `Limited to ${n}`);
+                            else toast("Enter a whole number", "error");
+                          }}
+                        >
+                          Cap
+                        </button>
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 hover:bg-negative/10 hover:text-negative"
+                          onClick={() => {
+                            if (window.confirm(`End "${p.title}"? It disappears for everyone and can't be reopened.`)) {
+                              void change(p.id, { status: "ended" }, "Perk ended");
+                            }
+                          }}
+                        >
+                          <CircleSlash className="size-3.5" /> End
+                        </button>
+                        <button
+                          type="button"
+                          className="inline-flex h-8 items-center gap-1 rounded-full px-2.5 hover:bg-surface-2 hover:text-ink"
+                          onClick={() => {
+                            void navigator.clipboard.writeText(`${window.location.origin}/perks/${p.slug}`);
+                            toast("Link copied");
+                          }}
+                        >
+                          Link <ArrowUpRight className="size-3.5" />
+                        </button>
+                      </span>
                     </div>
                   </div>
                 );

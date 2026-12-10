@@ -7,6 +7,7 @@ const columns = [
     links: [
       { href: "/perks", label: "Browse perks" },
       { href: "/pass", label: "My pass" },
+      { href: "/get-started", label: "Don't own any yet?" },
       { href: "/#how", label: "How it works" },
       { href: "/#privacy", label: "Privacy" },
     ],
@@ -16,7 +17,8 @@ const columns = [
     links: [
       { href: "/studio", label: "Studio" },
       { href: "/studio/new", label: "Create a perk" },
-      { href: "/#issuers", label: "Why holders" },
+      { href: "/scan", label: "Counter check" },
+      { href: "/demo/shop", label: "Demo checkout" },
     ],
   },
   {

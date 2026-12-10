@@ -129,7 +129,7 @@ export function PassView() {
             <Sparkles className="size-4" /> Try a sample pass
           </Button>
           <Button variant="secondary" asChild>
-            <Link href="/perks">Browse perks</Link>
+            <Link href="/get-started">Don&apos;t own any yet?</Link>
           </Button>
         </EmptyState>
       ) : (
@@ -179,6 +179,26 @@ export function PassView() {
               </div>
             </section>
           ) : null}
+
+          <details className="group mt-14 rounded-card border border-line bg-surface">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-[15px] font-medium">
+              How &ldquo;held since&rdquo; is counted
+              <span className="text-xl leading-none text-ink-3 transition-transform duration-200 group-open:rotate-45">+</span>
+            </summary>
+            <ul className="space-y-2.5 border-t border-line px-5 py-4 text-[15px] leading-relaxed text-ink-2">
+              <li>The clock starts when this wallet&apos;s balance of a stock last rose from zero.</li>
+              <li>Buying more does not restart it. Selling some does not restart it either, as long as you never hit zero.</li>
+              <li>
+                Sending all of a stock to another wallet, even your own, ends the holding in this one. The other wallet
+                starts a new clock.
+              </li>
+              <li>Shares supplied to a lending market or a pool have left the wallet, so they don&apos;t count for now.</li>
+              <li>
+                Each date is checked against the balance the chain reports. If the history and the balance disagree,
+                Perkz shows the holding period as unverified rather than guess.
+              </li>
+            </ul>
+          </details>
 
           {upcoming.length > 0 ? (
             <section className="mt-14">

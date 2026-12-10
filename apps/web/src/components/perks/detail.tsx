@@ -90,6 +90,7 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
             <Pill tone="outline">{kindLabels[perk.kind]}</Pill>
             {perk.sample ? <Pill>Sample perk</Pill> : null}
             {soldOut ? <Pill tone="warn">All claimed</Pill> : null}
+            {perk.status === "paused" ? <Pill tone="warn">Paused by issuer</Pill> : null}
           </div>
           <h1 className="display mt-5 text-[clamp(34px,5vw,56px)]">{perk.title}</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">{perk.description || perk.summary}</p>
@@ -313,6 +314,10 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
                     {!connected ? (
                       <Button size="lg" className="w-full" onClick={open}>
                         Connect to check
+                      </Button>
+                    ) : perk.status !== "live" ? (
+                      <Button size="lg" className="w-full" disabled>
+                        Paused by the issuer
                       </Button>
                     ) : soldOut ? (
                       <Button size="lg" className="w-full" disabled>

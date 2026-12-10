@@ -21,6 +21,10 @@ const items = [
     a: "Proofs expire within minutes and standing memberships are re-checked against the chain. Once your balance falls below the rule, the perk locks again. Buy back in and your holding period starts over.",
   },
   {
+    q: "How is my holding period counted?",
+    a: "From the moment a wallet's balance of that stock last rose from zero. Buying more or selling part doesn't reset it. Moving everything to another wallet does, even if the other wallet is yours.",
+  },
+  {
     q: "Which stocks work?",
     a: "Every Coinbase tokenized stock on Base. The list is read live from the public tokenized-stocks API, so new listings appear on their own.",
   },

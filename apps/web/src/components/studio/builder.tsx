@@ -28,6 +28,23 @@ const holdOptions = [
   { value: 365, label: "1 year" },
 ];
 
+const templates: Array<{
+  name: string;
+  kind: PerkKind;
+  title: string;
+  summary: string;
+  value: string;
+  valueLabel: string;
+  minHoldDays: number;
+  benefitType: BenefitType;
+}> = [
+  { name: "10% off", kind: "discount", title: "10% off everything, for as long as you hold", summary: "A standing shareholder discount on the whole catalogue.", value: "10%", valueLabel: "off", minHoldDays: 30, benefitType: "code" },
+  { name: "Free item", kind: "discount", title: "One on the house for owners", summary: "Show the ticket and pick something, free.", value: "FREE", valueLabel: "item", minHoldDays: 0, benefitType: "code" },
+  { name: "Early access", kind: "allowlist", title: "Skip the waitlist", summary: "Holders go straight to the front of the line.", value: "EARLY", valueLabel: "access", minHoldDays: 7, benefitType: "link" },
+  { name: "Members room", kind: "role", title: "A room for people who own it", summary: "A private space, open only while you hold.", value: "ROOM", valueLabel: "members", minHoldDays: 14, benefitType: "link" },
+  { name: "Event seat", kind: "event", title: "Reserved seats for holders", summary: "The best rows are held back for owners.", value: "SEAT", valueLabel: "reserved", minHoldDays: 0, benefitType: "note" },
+];
+
 function Section({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-hero border border-line bg-surface p-6 md:p-7">
@@ -150,7 +167,34 @@ export function PerkBuilder() {
         Create a <span className="serif-accent">perk.</span>
       </h1>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <div className="mt-7">
+        <p className="text-sm font-medium">Start from a template</p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {templates.map((t) => (
+            <button
+              key={t.name}
+              type="button"
+              onClick={() => {
+                setKind(t.kind);
+                setTitle(t.title);
+                setSummary(t.summary);
+                setValue(t.value);
+                setValueLabel(t.valueLabel);
+                setMinHoldDays(t.minHoldDays);
+                setBenefitType(t.benefitType);
+              }}
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-1.5 pr-4 text-sm font-medium transition-colors duration-150 hover:border-ink"
+            >
+              <span className="display flex h-7 min-w-9 items-center justify-center rounded-full bg-accent px-2 text-[11px] text-accent-ink">
+                {t.value}
+              </span>
+              {t.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div className="space-y-5">
           <Section n="1" title="Who qualifies">
             <Field label="Stock" hint={`${stocks.data?.length ?? "…"} available`}>

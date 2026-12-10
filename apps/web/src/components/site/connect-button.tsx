@@ -6,6 +6,7 @@ import { Copy, ExternalLink, LogOut, Sparkles, Store, Ticket } from "lucide-reac
 import { useAccount, useDisconnect } from "wagmi";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
+import { useBasename } from "@/hooks/use-basename";
 import { usePass } from "@/hooks/use-pass";
 import { useSession } from "@/hooks/use-session";
 import { shortAddress } from "@/lib/format";
@@ -32,6 +33,7 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
   const { disconnect } = useDisconnect();
   const { mode, stopDemo } = usePass();
   const { signOut } = useSession();
+  const basename = useBasename(mode === "wallet" ? address : undefined);
 
   if (mode === "none") {
     return (
@@ -56,7 +58,7 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
           ) : (
             <Avatar seed={address ?? "0x0"} />
           )}
-          <span className="hidden tabular sm:inline">{demo ? "Sample pass" : shortAddress(address ?? "")}</span>
+          <span className="hidden tabular sm:inline">{demo ? "Sample pass" : (basename ?? shortAddress(address ?? ""))}</span>
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -68,7 +70,7 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
           <div className="px-2.5 pb-2 pt-1.5">
             <p className="eyebrow">{demo ? "Viewing" : "Connected"}</p>
             <p className="mt-0.5 font-mono text-[13px] text-ink">
-              {demo ? "Sample holder" : shortAddress(address ?? "", 10, 8)}
+              {demo ? "Sample holder" : (basename ?? shortAddress(address ?? "", 10, 8))}
             </p>
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-line" />
