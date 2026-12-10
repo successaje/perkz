@@ -1,0 +1,67 @@
+// Run with: pnpm test   (node --test, no extra dependencies)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pushBalance, sinceAtLeast } from "./floors.ts";
+
+const DAY = 86400;
+/** Replays [day, balance-after] pairs and returns the floors. */
+function replay(steps) {
+  const floors = [];
+  for (const [day, balance] of steps) pushBalance(floors, day * DAY, balance);
+  return floors;
+}
+const day = (floors, min) => { const s = sinceAtLeast(floors, min); return s === undefined ? undefined : s / DAY; };
+
+test("a single purchase starts every level's clock that day", () => {
+  const f = replay([[10, 1]]);
+  assert.equal(day(f, 0.1), 10);
+  assert.equal(day(f, 1), 10);
+  assert.equal(day(f, 2), undefined);
+});
+
+test("topping up restarts the clock only for the higher level", () => {
+  // 0.05 held for six months, then topped up to 0.1 on day 180.
+  const f = replay([[0, 0.05], [180, 0.1]]);
+  assert.equal(day(f, 0.05), 0);
+  assert.equal(day(f, 0.1), 180); // not day 0
+});
+
+test("a partial sale keeps the lower level's clock and resets the higher", () => {
+  const f = replay([[0, 1], [50, 0.2], [60, 1]]);
+  assert.equal(day(f, 0.1), 0);
+  assert.equal(day(f, 0.2), 0);
+  assert.equal(day(f, 1), 60);
+});
+
+test("dipping below the minimum, even briefly, restarts that level", () => {
+  const f = replay([[0, 0.5], [30, 0.09], [31, 0.5]]);
+  assert.equal(day(f, 0.1), 31);
+  assert.equal(day(f, 0.05), 0);
+});
+
+test("selling everything clears every clock", () => {
+  const f = replay([[0, 1], [40, 0], [41, 1]]);
+  assert.equal(day(f, 0.1), 41);
+  assert.equal(replay([[0, 1], [40, 0]]).length, 0);
+});
+
+test("many small buys: each level dates from when it was first reached", () => {
+  const f = replay([[0, 0.02], [10, 0.04], [20, 0.06], [30, 0.08], [40, 0.1]]);
+  assert.equal(day(f, 0.01), 0);
+  assert.equal(day(f, 0.05), 20);
+  assert.equal(day(f, 0.1), 40);
+});
+
+test("an exact-minimum balance qualifies; a zero minimum never matches an empty wallet", () => {
+  assert.equal(day(replay([[5, 0.1]]), 0.1), 5);
+  assert.equal(day(replay([[5, 0]]), 0), undefined);
+});
+
+test("works on raw bigint units too", () => {
+  const floors = [];
+  pushBalance(floors, 1, 5_000_000n);
+  pushBalance(floors, 2, 10_000_000n);
+  pushBalance(floors, 3, 7_000_000n);
+  // 7M has been held since the top-up on day 2, not since the sale on day 3.
+  assert.deepEqual(floors, [{ since: 1, amount: 5_000_000n }, { since: 2, amount: 7_000_000n }]);
+});
