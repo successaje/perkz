@@ -25,8 +25,7 @@ export function HeroCta({ inverted }: { inverted?: boolean }) {
       )}
       <Button
         size="lg"
-        variant={inverted ? "ghost" : "secondary"}
-        className={inverted ? "text-bg/70 hover:bg-bg/10 hover:text-bg" : undefined}
+        variant="secondary"
         asChild
       >
         <Link href="/perks">Browse perks</Link>

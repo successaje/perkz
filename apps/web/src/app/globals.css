@@ -319,3 +319,42 @@
     transform: scale(0.96) rotate(-8deg);
   }
 }
+
+/* ───────────── Ink bands ───────────── */
+/* In light mode a band is true ink. In dark mode the page is already ink, so the band steps up to the raised surface. */
+.band-ink-fill {
+  background: #0a0b0d;
+}
+:where(html.dark) .band-ink-fill {
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+}
+
+/* ───────────── Footer mark ───────────── */
+@keyframes perforate {
+  to {
+    stroke-dashoffset: -8.4;
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes ribbon {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ribbon-back {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
