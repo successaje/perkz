@@ -2,7 +2,7 @@ import "server-only";
 import { createPublicClient, erc20Abi, formatUnits, http, parseAbi } from "viem";
 import { base } from "viem/chains";
 import type { Address, Holding, Stock } from "@/lib/types";
-import { getTenure } from "./tenure";
+import { getTenures } from "./tenure";
 
 export const publicClient = createPublicClient({
   chain: base,
@@ -42,17 +42,24 @@ export async function getHoldings(address: Address, stocks: Stock[]): Promise<Ho
     }
   });
 
-  return Promise.all(
-    held.map(async ({ stock, raw }) => {
-      const shares = Number(formatUnits(raw, stock.decimals)) * stock.multiplier;
-      const tenure = await getTenure(address, stock);
-      return {
-        stock,
-        raw: raw.toString(),
-        shares,
-        heldSince: tenure.heldSince,
-        tenure: tenure.status,
-      } satisfies Holding;
-    }),
+  const tenures = await getTenures(
+    address,
+    held.map((h) => h.stock),
   );
+
+  return held.map(({ stock, raw }) => {
+    const found = tenures.get(stock.address.toLowerCase());
+    // Trust the history only if it adds up to the balance the chain reports.
+    const tenure =
+      found?.status === "known" && found.replayed === raw && found.heldSince
+        ? found
+        : { status: "unavailable" as const, heldSince: undefined };
+    return {
+      stock,
+      raw: raw.toString(),
+      shares: Number(formatUnits(raw, stock.decimals)) * stock.multiplier,
+      heldSince: tenure.heldSince,
+      tenure: tenure.status,
+    } satisfies Holding;
+  });
 }
