@@ -19,6 +19,12 @@ const input = z.object({
   minShares: z.number().min(0).max(1_000_000),
   minHoldDays: z.number().int().min(0).max(3650),
   supply: z.number().int().min(1).max(1_000_000).optional(),
+  // A small raster image, already resized in the browser. SVG is refused: it can carry script.
+  issuerLogo: z
+    .string()
+    .max(140_000)
+    .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/)
+    .optional(),
   benefit: z.discriminatedUnion("type", [
     z.object({ type: z.literal("code"), code: z.string().trim().min(1).max(64) }),
     z.object({ type: z.literal("link"), url: z.url(), label: z.string().trim().min(1).max(40) }),
@@ -74,7 +80,12 @@ export async function POST(req: NextRequest) {
   const perk: Perk = {
     id,
     slug: `${slugify(`${v.issuerName} ${withoutName(v.title, v.issuerName)}`)}-${id.slice(-4)}`,
-    issuer: { id: issuerId, name: v.issuerName, tagline: v.issuerTagline },
+    issuer: {
+      id: issuerId,
+      name: v.issuerName,
+      tagline: v.issuerTagline,
+      ...(v.issuerLogo ? { logoUrl: `/api/perks/logo/${id}` } : {}),
+    },
     symbol: stock.symbol,
     kind: v.kind,
     title: v.title,
@@ -92,6 +103,6 @@ export async function POST(req: NextRequest) {
     ownerAddress: session.address,
     createdAt: new Date().toISOString(),
   };
-  await createPerk(perk, v.benefit as Benefit);
+  await createPerk(perk, v.benefit as Benefit, v.issuerLogo);
   return NextResponse.json({ perk }, { status: 201 });
 }

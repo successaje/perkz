@@ -10,6 +10,7 @@ const input = z.object({
   status: z.enum(["live", "paused", "ended"]).optional(),
   supply: z.number().int().min(1).max(1_000_000).nullable().optional(),
   onchainId: z.number().int().min(1).optional(),
+  removeLogo: z.literal(true).optional(),
 });
 
 /** Pause, resume, end or cap a perk, or link it to its onchain registration. Only its publisher may change it. */

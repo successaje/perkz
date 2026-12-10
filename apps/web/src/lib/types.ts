@@ -29,6 +29,8 @@ export interface Issuer {
   name: string;
   tagline: string;
   url?: string;
+  /** Path to the issuer's uploaded logo, when they added one. */
+  logoUrl?: string;
 }
 
 export interface Perk {
