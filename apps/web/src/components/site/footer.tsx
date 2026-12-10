@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BuiltOnBase, Logo } from "@/components/brand/logo";
+import { AnimatedMark, BuiltOnBase } from "@/components/brand/logo";
 
 const columns = [
   {
@@ -57,8 +57,9 @@ export function CompactFooter() {
     <footer className="mt-24 border-t border-line">
       <div className="container-page py-8">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          <Link href="/" aria-label="Perkz home" className="rounded-md">
-            <Logo />
+          <Link href="/" aria-label="Perkz home" className="inline-flex items-center gap-3 rounded-md">
+            <AnimatedMark size={30} />
+            <span className="text-[21px] font-bold leading-none tracking-[-0.055em]">perkz</span>
           </Link>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {links.map((l) => (
@@ -81,12 +82,15 @@ export function CompactFooter() {
 
 export function Footer() {
   return (
-    <footer className="mt-32 border-t border-line">
+    <footer className="border-t border-line">
       <div className="container-page py-14">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
-            <Logo />
-            <p className="mt-4 max-w-[240px] text-sm leading-relaxed text-ink-2">
+            <Link href="/" aria-label="Perkz home" className="inline-flex items-center gap-4 rounded-md">
+              <AnimatedMark size={60} />
+              <span className="text-[34px] font-bold leading-none tracking-[-0.055em]">perkz</span>
+            </Link>
+            <p className="mt-6 max-w-[240px] text-sm leading-relaxed text-ink-2">
               Shareholders get treated better. Own the stock, get the perks.
             </p>
             <p className="mt-5 inline-flex items-center gap-2 text-[13px] text-ink-2">
