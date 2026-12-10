@@ -18,11 +18,11 @@ const items = [
   },
   {
     q: "What happens when I sell?",
-    a: "Proofs expire within minutes and standing memberships are re-checked against the chain. Once your balance falls below the rule, the perk locks again. Buy back in and your holding period starts over.",
+    a: "Proofs expire within minutes and standing memberships are re-checked against the chain. Once your balance falls below the rule, the perk locks again. Buy back in and your holding period starts over. One exception today: a claim you stamped onchain comes back as soon as you hold enough again.",
   },
   {
     q: "How is my holding period counted?",
-    a: "From the moment a wallet's balance of that stock last rose from zero. Buying more or selling part doesn't reset it. Moving everything to another wallet does, even if the other wallet is yours.",
+    a: "Against each perk's own minimum: from the moment your balance last rose to that amount and stayed there. Buying more never resets it. Selling part only resets it if you drop below the minimum. Moving everything to another wallet does, even if the other wallet is yours.",
   },
   {
     q: "Which stocks work?",

@@ -91,6 +91,9 @@ export function ReachMeter({ symbol, minShares, minHoldDays }: { symbol: string;
                   ? `, as of ${new Date(data.asOf).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
                   : ""}
                 . Pools and trading bots are left out.
+                {minHoldDays > 0
+                  ? " With a holding period this is an upper bound: wallets that topped up recently are checked exactly when they redeem."
+                  : ""}
               </>
             )}
           </p>

@@ -199,8 +199,11 @@ export function PassView() {
               <span className="text-xl leading-none text-ink-3 transition-transform duration-200 group-open:rotate-45">+</span>
             </summary>
             <ul className="space-y-2.5 border-t border-line px-5 py-4 text-[15px] leading-relaxed text-ink-2">
-              <li>The clock starts when this wallet&apos;s balance of a stock last rose from zero.</li>
-              <li>Buying more does not restart it. Selling some does not restart it either, as long as you never hit zero.</li>
+              <li>The date shown is when this wallet&apos;s balance of a stock last rose from zero.</li>
+              <li>
+                Each perk counts from its own minimum. If a perk needs 1 share, its clock starts when you last reached
+                1 share and stayed there. Buying more never restarts it; dropping below the minimum does.
+              </li>
               <li>
                 Sending all of a stock to another wallet, even your own, ends the holding in this one. The other wallet
                 starts a new clock.

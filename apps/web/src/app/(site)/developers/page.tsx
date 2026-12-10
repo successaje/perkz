@@ -501,7 +501,7 @@ export default function DevelopersPage() {
             }}
             returns={[
               { name: "shares", type: "number", description: "Raw balance multiplied by the stock's current multiplier." },
-              { name: "heldSince", type: "number", description: "Unix seconds when the balance last rose from zero." },
+              { name: "heldSince", type: "number", description: "Unix seconds since which the balance has stayed at or above this perk's minimum." },
               {
                 name: "tenure",
                 type: "known | unavailable",
