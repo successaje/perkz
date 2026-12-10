@@ -41,7 +41,7 @@ export default async function Home() {
           <Guilloche seed="perkz-hero" lines={44} />
         </div>
       <section className="container-page relative grid items-center gap-14 pb-16 pt-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <div className="animate-fade-up">
+        <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-[13px] text-ink-2">
             <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-ink">New</span>
             Shareholder perks for tokenized stocks

@@ -42,7 +42,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
         aria-hidden
         className="absolute inset-x-6 top-0 aspect-[1.586/1] -rotate-[5deg] rounded-hero border border-line bg-surface-2"
       />
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={f.symbol}
           initial={{ opacity: 0, y: 14, rotate: 1.5 }}
@@ -62,7 +62,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
       </AnimatePresence>
 
       <div className="relative z-10 -mt-10 ml-0 mr-5 sm:absolute sm:-bottom-1 sm:-left-8 sm:right-16 sm:mr-0 sm:mt-0">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={f.perk.id}
             initial={{ opacity: 0, y: 16 }}
