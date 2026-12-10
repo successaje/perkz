@@ -1,4 +1,5 @@
 import "server-only";
+import { pushBalance, type Floor } from "@/lib/floors";
 import type { Address, Stock } from "@/lib/types";
 
 export interface Tenure {
@@ -7,6 +8,8 @@ export interface Tenure {
   replayed?: bigint;
   /** Unix seconds when the current unbroken holding began. */
   heldSince?: number;
+  /** Raw-unit floors: since when the balance has never been below each level. */
+  floors?: Floor<bigint>[];
 }
 
 interface TransferRow {
@@ -21,7 +24,10 @@ interface TransferRow {
 
 /**
  * Replays a wallet's transfers and returns, per token, when the balance last
- * rose from zero. Anything held continuously since then counts as tenure.
+ * rose from zero and, for every level it has held since, how long it has
+ * stayed at or above that level (see lib/floors). A perk's holding period is
+ * measured against its own minimum, so topping up restarts the clock for the
+ * higher level only.
  *
  * Needs an indexed transfer source. Two are supported:
  *  - Alchemy (`ALCHEMY_API_KEY`): Base is on the free tier. Preferred. All of
@@ -44,6 +50,7 @@ export async function getTenures(address: Address, stocks: Stock[]): Promise<Map
           out.set(s.address.toLowerCase(), {
             status: "known",
             heldSince: heldSinceFrom(rows, address),
+            floors: floorsFrom(rows, address),
             replayed: replayedBalance(rows, address),
           });
         }
@@ -53,7 +60,7 @@ export async function getTenures(address: Address, stocks: Stock[]): Promise<Map
         out.set(
           s.address.toLowerCase(),
           rows
-            ? { status: "known", heldSince: heldSinceFrom(rows, address), replayed: replayedBalance(rows, address) }
+            ? { status: "known", heldSince: heldSinceFrom(rows, address), floors: floorsFrom(rows, address), replayed: replayedBalance(rows, address) }
             : { status: "unavailable" },
         );
       }
@@ -183,4 +190,18 @@ export function heldSinceFrom(rows: TransferRow[], address: string): number | un
     if (balance <= 0n) since = undefined;
   }
   return since;
+}
+
+/** The staircase of levels held without a break until now. */
+export function floorsFrom(rows: TransferRow[], address: string): Floor<bigint>[] {
+  const me = address.toLowerCase();
+  const floors: Floor<bigint>[] = [];
+  let balance = 0n;
+  for (const row of rows) {
+    const value = BigInt(row.value);
+    if (row.to.toLowerCase() === me) balance += value;
+    if (row.from.toLowerCase() === me) balance -= value;
+    pushBalance(floors, Number(row.timeStamp), balance > 0n ? balance : 0n);
+  }
+  return floors;
 }

@@ -53,12 +53,17 @@ export async function getHoldings(address: Address, stocks: Stock[]): Promise<Ho
     const tenure =
       found?.status === "known" && found.replayed === raw && found.heldSince
         ? found
-        : { status: "unavailable" as const, heldSince: undefined };
+        : { status: "unavailable" as const, heldSince: undefined, floors: undefined };
     return {
       stock,
       raw: raw.toString(),
       shares: Number(formatUnits(raw, stock.decimals)) * stock.multiplier,
       heldSince: tenure.heldSince,
+      // Raw units become share-equivalents at today's multiplier, the same way `shares` does.
+      floors: tenure.floors?.map((f) => ({
+        since: f.since,
+        amount: Number(formatUnits(f.amount, stock.decimals)) * stock.multiplier,
+      })),
       tenure: tenure.status,
     } satisfies Holding;
   });

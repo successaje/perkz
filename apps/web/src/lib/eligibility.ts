@@ -1,13 +1,28 @@
+import { sinceAtLeast } from "./floors";
 import type { Eligibility, Holding, Perk } from "./types";
 
-export function heldDaysOf(holding: Holding | undefined, now = Date.now()): number | null {
+/**
+ * When the holder's current unbroken stretch at or above `minShares` began.
+ * With no minimum given, when they last started holding anything at all.
+ */
+export function heldSinceFor(holding: Holding | undefined, minShares = 0): number | undefined {
+  if (!holding || holding.tenure !== "known" || !holding.heldSince) return undefined;
+  if (minShares <= 0) return holding.heldSince;
+  if (holding.shares < minShares) return undefined;
+  // Histories without floors (the sample pass) hold one unchanging position.
+  return holding.floors ? sinceAtLeast(holding.floors, minShares) : holding.heldSince;
+}
+
+export function heldDaysOf(holding: Holding | undefined, now = Date.now(), minShares = 0): number | null {
   if (!holding || holding.tenure !== "known" || !holding.heldSince) return null;
-  return Math.max(0, Math.floor((now / 1000 - holding.heldSince) / 86400));
+  const since = heldSinceFor(holding, minShares);
+  return since ? Math.max(0, Math.floor((now / 1000 - since) / 86400)) : 0;
 }
 
 export function evaluate(perk: Pick<Perk, "minShares" | "minHoldDays">, holding?: Holding): Eligibility {
   const shares = holding?.shares ?? 0;
-  const heldDays = heldDaysOf(holding);
+  // Measured against this perk's own minimum, not against "holds anything".
+  const heldDays = heldDaysOf(holding, Date.now(), perk.minShares);
   const sharesOk = shares >= perk.minShares;
   const daysOk = perk.minHoldDays === 0 ? true : heldDays === null ? null : heldDays >= perk.minHoldDays;
   const missingShares = Math.max(0, perk.minShares - shares);

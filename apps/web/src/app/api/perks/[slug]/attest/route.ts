@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
-import { evaluate } from "@/lib/eligibility";
+import { evaluate, heldSinceFor } from "@/lib/eligibility";
 import { REGISTRY_ADDRESS, registryAbi, tenureDomain, tenureTypes } from "@/lib/onchain";
 import { getHoldings, publicClient } from "@/lib/server/chain";
 import { getSession } from "@/lib/server/session";
@@ -43,7 +43,9 @@ export async function POST(_req: NextRequest, { params }: { params: Promise<{ sl
   }
 
   const key = process.env.PERKZ_VERIFIER_KEY as `0x${string}` | undefined;
-  if (!key || !holding?.heldSince) return NextResponse.json({ error: "attestation_unavailable" }, { status: 503 });
+  // The clock for this perk's own minimum, not for the first share ever bought.
+  const heldSince = heldSinceFor(holding, perk.minShares);
+  if (!key || !heldSince) return NextResponse.json({ error: "attestation_unavailable" }, { status: 503 });
 
   const deadline = Math.floor(Date.now() / 1000) + TTL_SECONDS;
   const signature = await privateKeyToAccount(key).signTypedData({
@@ -53,9 +55,9 @@ export async function POST(_req: NextRequest, { params }: { params: Promise<{ sl
     message: {
       account: session.address,
       token: stock.address,
-      heldSince: BigInt(holding.heldSince),
+      heldSince: BigInt(heldSince),
       deadline: BigInt(deadline),
     },
   });
-  return NextResponse.json({ perkId: perk.onchainId, heldSince: holding.heldSince, deadline, signature });
+  return NextResponse.json({ perkId: perk.onchainId, heldSince, deadline, signature });
 }

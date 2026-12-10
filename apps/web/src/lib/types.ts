@@ -69,6 +69,11 @@ export interface Holding {
   shares: number;
   /** Unix seconds of the first transfer in the current unbroken holding. */
   heldSince?: number;
+  /**
+   * Since when the balance has never been below each level, in shares, earliest
+   * first. A perk's holding period is read from the floor at its own minimum.
+   */
+  floors?: Array<{ since: number; amount: number }>;
   tenure: "known" | "unavailable";
 }
 
@@ -78,6 +83,7 @@ export interface Eligibility {
   sharesOk: boolean;
   daysOk: boolean | null;
   shares: number;
+  /** Days the holder has stayed at or above this perk's minimum. Topping up restarts it. */
   heldDays: number | null;
   missingShares: number;
   missingDays: number | null;
