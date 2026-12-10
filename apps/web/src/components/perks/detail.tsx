@@ -11,32 +11,15 @@ import { toast } from "@/components/ui/toast";
 import { useWalletDialog } from "@/components/site/wallet-dialog";
 import { kindLabels } from "@/data/perks";
 import { usePass } from "@/hooks/use-pass";
-import { useSession } from "@/hooks/use-session";
+import { redeemSteps, useRedeem } from "@/hooks/use-redeem";
 import { cn } from "@/lib/cn";
 import { evaluate } from "@/lib/eligibility";
 import { formatDays, formatShares } from "@/lib/format";
-import type { Benefit, Perk, Stock } from "@/lib/types";
+import type { Perk, Stock } from "@/lib/types";
 import { Ticket } from "./ticket";
 
-interface Result {
-  benefit: Benefit;
-  passToken: string;
-  expiresAt: number;
-  redemption: { id: string; repeat: boolean };
-  demo: boolean;
-}
-
-type Phase = "idle" | "signing" | "verifying" | "done";
-
-const steps = ["Reading your balance on Base", "Checking how long you've held", "Issuing a private proof"];
+const steps = redeemSteps;
 const ease = [0.4, 0, 0.2, 1] as const;
-
-const errors: Record<string, string> = {
-  not_eligible: "Your holding no longer meets this perk's rule.",
-  tenure_unavailable: "We can't verify your holding period right now. Try again shortly.",
-  sold_out: "Every one of these has been claimed.",
-  not_signed_in: "Sign the message to prove this wallet is yours.",
-};
 
 function Row({ state, label, detail }: { state: "ok" | "no" | "unknown" | "idle"; label: string; detail?: string }) {
   return (
@@ -81,12 +64,8 @@ function claimsOf(token: string): Record<string, unknown> {
 
 export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
   const pass = usePass();
-  const session = useSession();
   const { open } = useWalletDialog();
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [step, setStep] = useState(0);
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const { phase, step, result, error, redeem } = useRedeem(perk);
 
   const ticker = stock?.ticker ?? perk.symbol.replace(/c$/, "");
   const holding = pass.holdingFor(perk.symbol);
@@ -94,40 +73,6 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
   const connected = pass.mode !== "none";
   const soldOut = perk.supply !== undefined && perk.claimed >= perk.supply;
   const done = phase === "done" && result;
-
-  async function redeem() {
-    setError(null);
-    try {
-      if (pass.mode === "wallet" && !session.signedIn) {
-        setPhase("signing");
-        await session.signIn();
-      }
-      setPhase("verifying");
-      setStep(0);
-      const tick = setInterval(() => setStep((s) => Math.min(s + 1, steps.length - 1)), 520);
-      const [res] = await Promise.all([
-        fetch(`/api/perks/${perk.slug}/redeem`, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ demo: pass.mode === "demo" }),
-        }),
-        new Promise((r) => setTimeout(r, 1700)),
-      ]);
-      clearInterval(tick);
-      const json = (await res.json()) as Result & { error?: string };
-      if (!res.ok) {
-        setPhase("idle");
-        setError(errors[json.error ?? ""] ?? "Something went wrong. Nothing was changed.");
-        return;
-      }
-      setResult(json);
-      setPhase("done");
-    } catch (err) {
-      setPhase("idle");
-      const msg = err instanceof Error ? err.message : "";
-      setError(/reject|denied|cancel/i.test(msg) ? "Signature cancelled. Nothing was changed." : "Something went wrong. Nothing was changed.");
-    }
-  }
 
   const claims = result ? claimsOf(result.passToken) : {};
 

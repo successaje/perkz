@@ -27,6 +27,19 @@ const proof = await res.json();
 //   expiresAt: 1796912345
 // }`;
 
+const button = `<!-- Where the discount offer sits -->
+<script src="https://perkz.xyz/button.js" data-perk="your-perk-slug"></script>
+
+<script>
+  document.addEventListener("perkz:verified", async (e) => {
+    // e.detail = { perk, token, expiresAt }
+    await fetch("/checkout/apply-shareholder-discount", {
+      method: "POST",
+      body: JSON.stringify({ token: e.detail.token }),
+    });
+  });
+</script>`;
+
 const offline = `import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const keys = createRemoteJWKSet(
@@ -118,6 +131,27 @@ export default function DevelopersPage() {
               </li>
             ))}
           </ol>
+        </Section>
+
+        <Section id="button" eyebrow="Drop-in button" title="Two tags on your page">
+          <p>
+            The button opens a small Perkz window where the holder connects and signs. When their shares check out, the
+            window closes and your page receives a pass token. You never load a wallet library.
+          </p>
+          <CodeBlock title="checkout.html" code={button} />
+          <p>
+            Options: <code className="font-mono text-[13px] text-ink">data-label</code> changes the text and{" "}
+            <code className="font-mono text-[13px] text-ink">data-theme</code> takes{" "}
+            <code className="font-mono text-[13px] text-ink">light</code>,{" "}
+            <code className="font-mono text-[13px] text-ink">dark</code> or{" "}
+            <code className="font-mono text-[13px] text-ink">auto</code>. Always verify the token on your server before
+            applying anything.
+          </p>
+          <p>
+            <Link href="/demo/shop" className="font-medium text-ink underline underline-offset-4">
+              Try it on the demo checkout
+            </Link>
+          </p>
         </Section>
 
         <Section id="verify" eyebrow="Verify API" title="One call from your server">
