@@ -12,8 +12,7 @@ Treat the earlier one, UTC, as the deadline.
 2. Post it on X, tagging **@buildonbase**. Copy the post's URL.
 3. Fill in the [final submission form](https://forms.gle/VRVdzrCpBsSBXHNQA) using the answers below.
 
-Before recording, do one thing if you can: make **one real onchain claim** (see "Strengthen it"
-at the end). It turns the weakest part of the submission into a real number.
+The first real onchain claim is done (10 Dec 2026), so the demo can show a real stamp.
 
 ---
 
@@ -141,7 +140,9 @@ Holders of tokenized stocks, and the shops, creators and communities who want th
 - perkz.fun: holder pass, explore page, redeem flow with private proofs, embeddable button with a demo checkout, QR "show to staff" mode and counter check, perk builder with templates and a live "who qualifies" count, issuer studio.
 - PerkzRegistry on Base mainnet, verified, with all eight sample perks registered. Claims carry our Builder Code.
 - A holder index over every transfer of ten tokenized stocks (about 22.6 million transfers), reconciled against reported supply.
-- First real perk, published from Studio on 10 Dec 2026: "10% off at Turkey Republic, for as long as you hold", for holders of 0.1+ NVDAc (1,943 wallets qualified at publication). https://perkz.fun/perks/turkey-republic-10-off-at-turkey-republic-for-as-2a-7\n- The other eight perks shown are samples from fictional issuers, labelled as such.
+- First real perk, published from Studio on 10 Dec 2026: "10% off at Turkey Republic, for as long as you hold", for holders of 0.1+ NVDAc (1,943 wallets qualified at publication). https://perkz.fun/perks/turkey-republic-10-off-at-turkey-republic-for-as-2a-7
+- First holder claim onchain, 10 Dec 2026: "Founding Holder", open to the first hundred holders of 0.01+ NVDAc, claimed by our own wallet holding 0.023 NVDAc. isMember() now returns true for it and will turn false if the shares are sold. https://perkz.fun/perks/perkz-founding-holder-one-of-the-first-1d50
+- The other eight perks shown are samples from fictional issuers, labelled as such.
 
 (iv) How tokenized stocks are used
 Perkz reads Coinbase tokenized stocks (B20) directly: share-equivalent balances via balanceOfUI so splits and reinvested dividends are applied, the public tokenized-stocks API for the stock list, multipliers and corporate actions, and transfer history for holding periods. The registry contract calls balanceOfUI on the stock token at claim time and on every isMember read. Holding a stock is the entire basis of the product.
@@ -154,7 +155,8 @@ Perkz has no token and no trading, so volume and token-holder metrics do not app
 
 Onchain
 - Contract: PerkzRegistry, live and verified on Base mainnet.
-- Transactions: 10 (1 deployment, 8 sample registrations, 1 issuer registration from Studio). Holder claims: [0, update if any].
+- Transactions: 14 (1 deployment, 8 sample registrations, 4 registrations from Studio, 1 holder claim). Two of the Studio registrations are unused duplicates from testing.
+- Holder claims: 1, by the team's own wallet: https://basescan.org/tx/0x703b59487fbadc735bb46b9dafaf95b59a7d1d2fe5fdb32ad21dfe0ad733f1f0 (Founding Holder, perk 12, 10 Dec 2026).
 - First transaction carrying our Builder Code: https://basescan.org/tx/0x0c8ad1e4f83560545e55d2537345b3417945648487136efadb5dc823daece831 (Turkey Republic's perk, registered as perk 9 on 10 Dec 2026).
 - Source: https://basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E
 
@@ -165,7 +167,7 @@ Addressable holders, read from Base
 - Source: the live count at https://perkz.fun/studio/new
 
 Usage
-- Launched publicly on 10 Dec 2026. Real issuers: 1 (Turkey Republic). Redemptions by real wallets: [number]. Unique wallets connected: [number, if known].
+- Launched publicly on 10 Dec 2026. Real issuers: 2 (Turkey Republic, and Perkz itself). Redemptions by real wallets: 1, our own. [update if more] Unique wallets connected: [number, if known].
 - We do not run analytics trackers, so we have no DAU or WAU figure.
 ```
 
@@ -184,11 +186,9 @@ Three things, in order:
 
 In order of impact. None are required.
 
-1. **Make one real onchain claim.** With a wallet holding 0.1+ of any of the eight stocks, redeem
-   its perk on perkz.fun and press **Stamp it onchain**. That is Perkz's first holder transaction,
-   carrying the Builder Code. Then update "Holder claims" above.
+1. **Done: one real onchain claim.** Perk 12, by our own wallet. The next one that matters is a
+   claim by someone who is not us: share the Founding Holder link with any NVDAc holder.
 2. **Make the repo public**, or the GitHub link in the form will not open for judges. Check that no
    secrets are committed first (`.env.local` is ignored; `.env.example` holds no values).
 3. **Post the three progress posts** so the form's build-in-public field has real links.
-4. **Done: the real perk is onchain** as perk 9, with the Builder Code attached. What remains is the
-   first holder claim on it (step 1).
+4. **Done: the real perk is onchain** as perk 9, with the Builder Code attached. Nobody has claimed that one yet.
