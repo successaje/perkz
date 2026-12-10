@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Link2 } from "lucide-react";
 import { parseEventLogs } from "viem";
@@ -15,6 +16,7 @@ const reasons: Record<string, string> = {
   issuer_mismatch: "That onchain perk was created by a different wallet.",
   stock_mismatch: "That onchain perk is for a different stock.",
   rule_mismatch: "That onchain perk has a different rule.",
+  already_onchain: "This perk is already registered onchain. Reload the page.",
   no_such_onchain_perk: "The registry has no perk with that id yet. Try again in a moment.",
 };
 
@@ -29,11 +31,16 @@ export function PutOnchain({ perk, stock }: { perk: Perk; stock?: Stock }) {
   const { switchChainAsync } = useSwitchChain();
   const { writeContractAsync } = useWriteContract();
   const qc = useQueryClient();
+  const router = useRouter();
   const [busy, setBusy] = useState<null | "wallet" | "confirming" | "linking">(null);
+  // Remembered here so the button is gone the moment it succeeds, even on a
+  // page whose perk was rendered by the server and hasn't refreshed yet.
+  const [linked, setLinked] = useState<number | null>(null);
+  const onchainId = perk.onchainId ?? linked;
 
   if (!REGISTRY_ADDRESS) return null;
 
-  if (perk.onchainId) {
+  if (onchainId) {
     return (
       <a
         href={`https://basescan.org/address/${REGISTRY_ADDRESS}#readContract`}
@@ -42,7 +49,7 @@ export function PutOnchain({ perk, stock }: { perk: Perk; stock?: Stock }) {
         className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-positive hover:bg-surface-2"
         title="This perk is registered in PerkzRegistry on Base"
       >
-        <Link2 className="size-3.5" /> Onchain #{perk.onchainId} <ExternalLink className="size-3" />
+        <Link2 className="size-3.5" /> Onchain #{onchainId} <ExternalLink className="size-3" />
       </a>
     );
   }
@@ -76,6 +83,8 @@ export function PutOnchain({ perk, stock }: { perk: Perk; stock?: Stock }) {
         const { error } = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(error ?? "link_failed");
       }
+      setLinked(Number(created.args.perkId));
+      router.refresh();
       await Promise.all([qc.invalidateQueries({ queryKey: ["studio"] }), qc.invalidateQueries({ queryKey: ["perks"] })]);
       toast(`Registered onchain as perk #${created.args.perkId}`);
     } catch (err) {
