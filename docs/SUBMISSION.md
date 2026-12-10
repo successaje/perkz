@@ -154,7 +154,8 @@ Perkz has no token and no trading, so volume and token-holder metrics do not app
 
 Onchain
 - Contract: PerkzRegistry, live and verified on Base mainnet.
-- Transactions: 9 (1 deployment, 8 perk registrations). Holder claims: [0, update if any].
+- Transactions: 10 (1 deployment, 8 sample registrations, 1 issuer registration from Studio). Holder claims: [0, update if any].
+- First transaction carrying our Builder Code: https://basescan.org/tx/0x0c8ad1e4f83560545e55d2537345b3417945648487136efadb5dc823daece831 (Turkey Republic's perk, registered as perk 9 on 10 Dec 2026).
 - Source: https://basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E
 
 Addressable holders, read from Base
@@ -189,6 +190,5 @@ In order of impact. None are required.
 2. **Make the repo public**, or the GitHub link in the form will not open for judges. Check that no
    secrets are committed first (`.env.local` is ignored; `.env.example` holds no values).
 3. **Post the three progress posts** so the form's build-in-public field has real links.
-4. **Put the real perk onchain.** In Studio, press **Put onchain** on the Turkey Republic perk. That
-   is an issuer transaction carrying the Builder Code, and it lets holders stamp that perk too.
-   Then update the transaction count above.
+4. **Done: the real perk is onchain** as perk 9, with the Builder Code attached. What remains is the
+   first holder claim on it (step 1).

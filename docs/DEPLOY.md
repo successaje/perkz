@@ -84,7 +84,11 @@ Against Base mainnet, read-only:
 - the link check accepts a perk that matches and rejects a different issuer, stock, rule or a missing id;
 - the app parses `PerkCreated` from a real registration receipt and builds calldata identical to it.
 
-Not yet tested: pressing **Put onchain** or **Stamp it onchain** in the app with a real wallet.
+On Base mainnet, with a real wallet: **Put onchain** registered a Studio perk as perk 9, the server
+linked it, and the transaction carries the Builder Code
+([0x0c8ad1e4…](https://basescan.org/tx/0x0c8ad1e4f83560545e55d2537345b3417945648487136efadb5dc823daece831)).
+
+Not yet tested: **Stamp it onchain**, the holder's claim.
 
 ## If the verifier key ever leaks
 
