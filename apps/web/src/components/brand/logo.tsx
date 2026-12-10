@@ -22,7 +22,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 text-ink", className)}>
       <LogoMark />
-      <span className="text-[19px] font-semibold tracking-[-0.04em]">perkz</span>
+      <span className="display text-[21px] leading-none tracking-[-0.05em]">perkz</span>
     </span>
   );
 }

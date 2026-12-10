@@ -1,16 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Geist, Martian_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Body: quiet and legible. Display: a grotesk with ink traps and real character at size.
+// Accent: a soft, slightly wonky old-style italic. Data: a wide, engineered mono.
+const body = Geist({ variable: "--ff-body", subsets: ["latin"] });
+const display = Bricolage_Grotesque({ variable: "--ff-display", subsets: ["latin"], axes: ["opsz", "wdth"] });
+const accent = Fraunces({
+  variable: "--ff-accent",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  style: ["italic"],
+  axes: ["SOFT", "WONK", "opsz"],
 });
+const mono = Martian_Mono({ variable: "--ff-data", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: { default: "Perkz — Own the stock. Get the perks.", template: "%s · Perkz" },
@@ -31,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${body.variable} ${display.variable} ${accent.variable} ${mono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         <Providers>

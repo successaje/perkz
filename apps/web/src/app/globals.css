@@ -58,9 +58,10 @@
   --color-negative: var(--negative);
   --color-base-blue: var(--base-blue);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--ff-display), var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--ff-accent), ui-serif, Georgia, serif;
+  --font-mono: var(--ff-data), ui-monospace, monospace;
 
   --radius-control: 10px;
   --radius-card: 16px;
@@ -127,6 +128,12 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
+  code,
+  pre,
+  .font-mono {
+    font-stretch: 80%;
+    letter-spacing: -0.01em;
+  }
   button,
   [role="button"],
   a {
@@ -140,27 +147,32 @@
 
 /* ───────────── Type ───────────── */
 @utility display {
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 96%;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
   text-wrap: balance;
 }
 @utility title {
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 @utility serif-accent {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 340;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.035em;
 }
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-stretch: 80%;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
