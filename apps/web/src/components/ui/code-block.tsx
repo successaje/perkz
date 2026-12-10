@@ -25,7 +25,7 @@ function tint(line: string) {
 
 export function CodeBlock({ code, title, className }: { code: string; title?: string; className?: string }) {
   return (
-    <figure className={cn("overflow-hidden rounded-card border border-line bg-surface", className)}>
+    <figure className={cn("min-w-0 max-w-full overflow-hidden rounded-card border border-line bg-surface", className)}>
       {title ? (
         <figcaption className="flex items-center gap-2 border-b border-line px-4 py-2.5">
           <span className="flex gap-1.5" aria-hidden>

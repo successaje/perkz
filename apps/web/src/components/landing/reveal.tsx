@@ -43,6 +43,9 @@ export function Reveal({
       ref={ref}
       style={state === "shown" ? { transitionDelay: `${delay}s` } : undefined}
       className={cn(
+        // Usually a grid or flex child: without this, one wide line of code
+        // inside stretches the column, and the page, past a phone's width.
+        "min-w-0",
         state !== "static" && "transition-[opacity,transform] duration-500 ease-perks",
         state === "hidden" && "translate-y-4 opacity-0",
         className,
