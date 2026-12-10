@@ -28,12 +28,14 @@ const columns = [
       { href: "/developers#verify", label: "Verify API" },
       { href: "/developers#contract", label: "Contract" },
       { href: "https://github.com/successaje/perkz", label: "GitHub" },
+      { href: "https://x.com/perkonbase", label: "X (@perkonbase)" },
     ],
   },
   {
     title: "Legal",
     links: [
       { href: "/legal/terms", label: "Terms" },
+    { href: "https://x.com/perkonbase", label: "X" },
       { href: "/legal/privacy", label: "Privacy policy" },
       { href: "/legal/disclosures", label: "Disclosures" },
     ],
