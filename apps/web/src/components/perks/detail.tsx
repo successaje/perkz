@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { evaluate } from "@/lib/eligibility";
 import { formatDays, formatShares } from "@/lib/format";
 import type { Perk, Stock } from "@/lib/types";
+import { OnchainStamp } from "./onchain-stamp";
 import { StaffMode } from "./staff-mode";
 import { Ticket } from "./ticket";
 
@@ -203,6 +204,8 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
                   <div className="mt-4">
                     <StaffMode perk={perk} token={result.passToken} expiresAt={result.expiresAt} />
                   </div>
+
+                  {!result.demo ? <OnchainStamp perk={perk} /> : null}
 
                   <details className="group mt-4 rounded-card border border-line">
                     <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium">
