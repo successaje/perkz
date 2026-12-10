@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAccount } from "wagmi";
+import { useWalletRestore } from "@/components/site/wallet-restore";
 import { DEMO_ADDRESS, demoHoldings } from "@/data/demo";
 import type { Address, Holding, Perk, Stock } from "@/lib/types";
 
@@ -34,6 +35,8 @@ interface PassContext {
   holdings: Holding[];
   holdingFor: (symbol: string) => Holding | undefined;
   isLoading: boolean;
+  /** A wallet was connected before this page load and is being reconnected. */
+  restoring: boolean;
   isError: boolean;
   tenureAvailable: boolean;
   startDemo: () => void;
@@ -48,6 +51,7 @@ export function PassProvider({ children }: { children: React.ReactNode }) {
   const { address, isConnected } = useAccount();
   const [demo, setDemo] = useState(false);
   const stocks = useStocks();
+  const { restoring } = useWalletRestore();
 
   useEffect(() => {
     try {
@@ -85,14 +89,15 @@ export function PassProvider({ children }: { children: React.ReactNode }) {
       address: mode === "wallet" ? address : mode === "demo" ? DEMO_ADDRESS : undefined,
       holdings,
       holdingFor: (symbol) => holdings.find((h) => h.stock.symbol === symbol),
-      isLoading: mode === "wallet" ? live.isLoading : mode === "demo" ? stocks.isLoading : false,
+      isLoading: mode === "wallet" ? live.isLoading : mode === "demo" ? stocks.isLoading : restoring,
+      restoring: mode === "none" && restoring,
       isError: mode === "wallet" ? live.isError : false,
       tenureAvailable: mode === "wallet" ? (live.data?.tenureAvailable ?? true) : true,
       startDemo,
       stopDemo,
       refetch: () => void live.refetch(),
     };
-  }, [isConnected, address, demo, live, stocks.data, stocks.isLoading, startDemo, stopDemo]);
+  }, [isConnected, address, demo, live, stocks.data, stocks.isLoading, startDemo, stopDemo, restoring]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

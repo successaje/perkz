@@ -11,6 +11,7 @@ import { usePass } from "@/hooks/use-pass";
 import { useSession } from "@/hooks/use-session";
 import { shortAddress } from "@/lib/format";
 import { useWalletDialog } from "./wallet-dialog";
+import { useWalletRestore } from "./wallet-restore";
 
 function Avatar({ seed }: { seed: string }) {
   const n = parseInt(seed.slice(2, 8), 16) || 0;
@@ -31,9 +32,22 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
   const { open } = useWalletDialog();
   const { address, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
-  const { mode, stopDemo } = usePass();
+  const { mode, stopDemo, restoring } = usePass();
+  const { forget } = useWalletRestore();
   const { signOut } = useSession();
   const basename = useBasename(mode === "wallet" ? address : undefined);
+
+  if (restoring) {
+    return (
+      <span
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-2 text-sm text-ink-3 sm:pr-3.5"
+        role="status"
+      >
+        <span className="size-5 animate-pulse rounded-full bg-surface-2" />
+        <span className="hidden sm:inline">Reconnecting…</span>
+      </span>
+    );
+  }
 
   if (mode === "none") {
     return (
@@ -116,6 +130,7 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
             <DropdownMenu.Item
               className={item}
               onSelect={() => {
+                forget();
                 if (isConnected) disconnect();
                 void signOut();
               }}

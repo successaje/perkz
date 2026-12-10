@@ -7,6 +7,7 @@ import { WagmiProvider } from "wagmi";
 import { wagmiConfig } from "@/lib/wagmi";
 import { PassProvider } from "@/hooks/use-pass";
 import { WalletDialogProvider } from "@/components/site/wallet-dialog";
+import { WalletRestoreProvider } from "@/components/site/wallet-restore";
 import { Toaster } from "@/components/ui/toast";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -20,12 +21,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <WagmiProvider config={wagmiConfig}>
         <QueryClientProvider client={queryClient}>
-          <PassProvider>
-            <WalletDialogProvider>
-              {children}
-              <Toaster />
-            </WalletDialogProvider>
-          </PassProvider>
+          <WalletRestoreProvider>
+            <PassProvider>
+              <WalletDialogProvider>
+                {children}
+                <Toaster />
+              </WalletDialogProvider>
+            </PassProvider>
+          </WalletRestoreProvider>
         </QueryClientProvider>
       </WagmiProvider>
     </ThemeProvider>

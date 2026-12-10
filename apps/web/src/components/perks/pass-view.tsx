@@ -47,6 +47,19 @@ export function PassView() {
   const held = new Set(pass.holdings.map((h) => h.stock.symbol));
   const upcoming = (actions.data ?? []).filter((a) => held.has(a.symbol)).slice(0, 6);
 
+  if (pass.restoring) {
+    return (
+      <div className="container-page pt-12 md:pt-16">
+        <Skeleton className="h-16 w-80 max-w-full" />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 3 }, (_, i) => (
+            <Skeleton key={i} className="aspect-[1.586/1] rounded-hero" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (pass.mode === "none") {
     return (
       <div className="container-page pt-12 md:pt-20">
