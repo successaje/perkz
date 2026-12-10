@@ -86,7 +86,11 @@ export function ReachMeter({ symbol, minShares, minHoldDays }: { symbol: string;
               </span>
             ) : (
               <>
-                {share}% of the {n(data.holders)} wallets holding {ticker}. Pools and trading bots are left out.
+                {share}% of the {n(data.holders)} wallets holding {ticker}
+                {data.asOf
+                  ? `, as of ${new Date(data.asOf).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+                  : ""}
+                . Pools and trading bots are left out.
               </>
             )}
           </p>

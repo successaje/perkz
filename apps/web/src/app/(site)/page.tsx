@@ -33,12 +33,12 @@ export default async function Home() {
   const marquee = stocks.slice(0, 28);
 
   // Real numbers, read from the holder index when a stock has been indexed.
-  let live: { ticker: string; holders: number; qualifying: number; perk: string } | null = null;
+  let live: { ticker: string; holders: number; qualifying: number; perk: string; asOf: number } | null = null;
   for (const perk of perks) {
     const stock = bySymbol.get(perk.symbol);
     const reach = stock ? await peekReach(stock, perk.minShares, perk.minHoldDays).catch(() => null) : null;
     if (stock && reach && reach.holders > 0) {
-      live = { ticker: stock.ticker, holders: reach.holders, qualifying: reach.qualifying, perk: perk.issuer.name };
+      live = { ticker: stock.ticker, holders: reach.holders, qualifying: reach.qualifying, perk: perk.issuer.name, asOf: reach.asOf };
       break;
     }
   }
@@ -119,7 +119,15 @@ export default async function Home() {
           ))}
         </dl>
         <p className="mt-3 text-[13px] text-ink-3">
-          {live ? "Counted from every transfer of the token on Base. Pools and trading bots are left out." : "Read live from Base."}
+          {live
+            ? `Counted from every transfer of the token on Base, as of ${new Intl.DateTimeFormat("en-GB", {
+                day: "numeric",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "UTC",
+              }).format(live.asOf)} UTC. Pools and trading bots are left out.`
+            : "Read live from Base."}
         </p>
       </section>
 
