@@ -7,7 +7,7 @@ deployment. Put values in `apps/web/.env.local`; never commit them.
 
 | # | Variable | What it is | Where to get it | Needed for |
 |---|---|---|---|---|
-| 1 | `ETHERSCAN_API_KEY` | Etherscan v2 API key (one key covers Base) | etherscan.io → API Keys | Holding periods. Without it only "no minimum" perks verify |
+| 1 | `ALCHEMY_API_KEY` | Alchemy API key; the free tier covers Base | dashboard.alchemy.com → create app → Base Mainnet | Holding periods, and a reliable RPC. Without it only "no minimum" perks verify. (`ETHERSCAN_API_KEY` also works, but Base needs a paid Etherscan plan) |
 | 2 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Reown project id | cloud.reown.com | Mobile-wallet QR in the connect dialog |
 | 3 | `BASE_RPC_URL`, `NEXT_PUBLIC_BASE_RPC_URL` | Base mainnet RPC endpoint | Coinbase Developer Platform, Alchemy or QuickNode | Reliable balance reads under load |
 | 4 | `PERKZ_SECRET` | 32 random bytes | `openssl rand -hex 32` | Production sessions and holder pseudonyms |
