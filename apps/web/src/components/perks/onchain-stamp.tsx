@@ -78,7 +78,9 @@ export function OnchainStamp({ perk }: { perk: Perk }) {
         dataSuffix: DATA_SUFFIX,
       });
       setBusy("confirming");
-      await client?.waitForTransactionReceipt({ hash: tx });
+      const receipt = await client?.waitForTransactionReceipt({ hash: tx });
+      // A mined transaction can still have reverted; only a success is a stamp.
+      if (receipt && receipt.status !== "success") throw new Error("reverted");
       setHash(tx);
       void claimed.refetch();
     } catch (err) {
