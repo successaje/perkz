@@ -116,7 +116,7 @@ basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E @buildonbase
 | Project token + pool addresses | N/A |
 | Token launch date | Leave blank |
 | Live product URL | https://perkz.fun |
-| GitHub / technical docs | https://github.com/successaje/perkz `[the repo is private: make it public before submitting, or judges cannot open it]` |
+| GitHub / technical docs | https://github.com/successaje/perkz |
 | Public X submission post URL | `[paste after posting]` |
 | Top 3 build-in-public tweets | `[paste the three URLs]` |
 | Collect and use contact details | Yes |
@@ -188,7 +188,6 @@ In order of impact. None are required.
 
 1. **Done: one real onchain claim.** Perk 12, by our own wallet. The next one that matters is a
    claim by someone who is not us: share the Founding Holder link with any NVDAc holder.
-2. **Make the repo public**, or the GitHub link in the form will not open for judges. Check that no
-   secrets are committed first (`.env.local` is ignored; `.env.example` holds no values).
+2. **Done: the repo is public** (10 Dec 2026). Its history was checked for secrets first.
 3. **Post the three progress posts** so the form's build-in-public field has real links.
 4. **Done: the real perk is onchain** as perk 9, with the Builder Code attached. Nobody has claimed that one yet.
