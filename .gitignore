@@ -16,3 +16,4 @@ AGENTS.md
 contracts/lib
 .vercel
 .env*
+!.env.example
