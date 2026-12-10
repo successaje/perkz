@@ -36,7 +36,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
   const holding: Holding = { stock: f.stock, raw: "0", shares: f.shares, tenure: "known" };
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px] pb-8 pt-4 sm:pb-28">
+    <div className="relative mx-auto w-full max-w-[520px] pb-8 pt-4 sm:pb-28 lg:[@media(max-height:840px)]:max-w-[440px] lg:[@media(max-height:700px)]:max-w-[380px]">
       {/* A second card underneath gives the stack depth. */}
       <div
         aria-hidden

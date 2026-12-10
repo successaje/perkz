@@ -49,14 +49,18 @@ export default async function Home() {
   return (
     <>
       {/* ───────── Hero ───────── */}
-      <div className="relative overflow-hidden">
+      {/* The first screen: hero plus the ticker strip fill the viewport exactly, so the strip's bottom
+          line rests on the bottom edge of the window when the page opens. 65px is the header and its
+          hairline. On short screens the hero tightens so it still fits. */}
+      <div className="flex min-h-[calc(100dvh-65px)] flex-col">
+      <div className="relative flex flex-1 items-center overflow-hidden">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 -top-24 h-[620px] text-ink opacity-[0.045] [mask-image:radial-gradient(60%_60%_at_70%_40%,black,transparent)] dark:opacity-[0.09]"
         >
           <Guilloche seed="perkz-hero" lines={44} />
         </div>
-      <section className="container-page relative grid items-center gap-14 pb-16 pt-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+      <section className="container-page relative grid w-full items-center gap-14 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:[@media(max-height:840px)]:py-6 lg:[@media(max-height:700px)]:py-3">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-[13px] text-ink-2">
             <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-ink">New</span>
@@ -88,7 +92,7 @@ export default async function Home() {
 
       {/* ───────── Marquee ───────── */}
       {marquee.length > 0 ? (
-        <section className="border-y border-line py-5" aria-label="Supported stocks">
+        <section className="border-y border-line py-5 lg:[@media(max-height:840px)]:py-3" aria-label="Supported stocks">
           <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
             <div className="flex w-max animate-marquee gap-8 hover:[animation-play-state:paused]">
               {[...marquee, ...marquee].map((s, i) => (
@@ -104,6 +108,7 @@ export default async function Home() {
           </p>
         </section>
       ) : null}
+      </div>
 
       {/* ───────── Live from Base ───────── */}
       <section className="container-page pt-16" aria-label="Live numbers">
@@ -304,7 +309,7 @@ export default async function Home() {
       </section>
 
       {/* ───────── Privacy ───────── */}
-      <Band id="privacy" className="mt-28 scroll-mt-16 py-24" pattern="privacy">
+      <Band id="privacy" className="mt-28 scroll-mt-16 py-24" pattern="privacy" from="right">
         <div className="container-page grid items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow">Privacy</p>
