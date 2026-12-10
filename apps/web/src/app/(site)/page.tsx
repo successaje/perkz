@@ -4,6 +4,8 @@ import { StockIcon } from "@/components/brand/stock-icon";
 import { Faq } from "@/components/landing/faq";
 import { HeroCta } from "@/components/landing/hero-cta";
 import { HeroShowcase } from "@/components/landing/hero-showcase";
+import { Playground } from "@/components/landing/playground";
+import { Guilloche } from "@/components/brand/guilloche";
 import { Reveal } from "@/components/landing/reveal";
 import { Ticket } from "@/components/perks/ticket";
 import { Button } from "@/components/ui/button";
@@ -31,13 +33,20 @@ export default async function Home() {
   return (
     <>
       {/* ───────── Hero ───────── */}
-      <section className="container-page grid items-center gap-14 pb-16 pt-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+      <div className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-24 h-[620px] text-ink opacity-[0.045] [mask-image:radial-gradient(60%_60%_at_70%_40%,black,transparent)] dark:opacity-[0.09]"
+        >
+          <Guilloche seed="perkz-hero" lines={44} />
+        </div>
+      <section className="container-page relative grid items-center gap-14 pb-16 pt-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div className="animate-fade-up">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-[13px] text-ink-2">
             <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-ink">New</span>
             Shareholder perks for tokenized stocks
           </p>
-          <h1 className="display mt-6 text-[clamp(44px,8.2vw,84px)]">
+          <h1 className="display mt-6 text-[clamp(46px,8.6vw,92px)]">
             Own the stock.
             <br />
             <span className="serif-accent">Get the perks.</span>
@@ -59,6 +68,7 @@ export default async function Home() {
         </div>
         <HeroShowcase stocks={stocks} perks={perks} />
       </section>
+      </div>
 
       {/* ───────── Marquee ───────── */}
       {marquee.length > 0 ? (
@@ -78,6 +88,24 @@ export default async function Home() {
           </p>
         </section>
       ) : null}
+
+      {/* ───────── Playground ───────── */}
+      <section className="container-page pt-24">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">Try it</p>
+            <h2 className="title mt-4 max-w-2xl text-[clamp(30px,4.6vw,52px)]">
+              Hold a little longer. <span className="serif-accent">Unlock a little more.</span>
+            </h2>
+          </div>
+          <p className="max-w-xs text-[15px] leading-relaxed text-ink-2">
+            Every perk has two dials: how much you own and how long you&apos;ve owned it. Move them.
+          </p>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <Playground stocks={stocks} perks={perks} />
+        </Reveal>
+      </section>
 
       {/* ───────── Story ───────── */}
       <section className="container-page pt-28">
@@ -279,6 +307,56 @@ export default async function Home() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ───────── Checkout teaser ───────── */}
+      <section className="container-page pt-28">
+        <Reveal>
+          <div className="grid items-center gap-8 overflow-hidden rounded-hero border border-line bg-surface p-7 md:grid-cols-[1.1fr_1fr] md:p-12">
+            <div>
+              <p className="eyebrow">See it at a checkout</p>
+              <h2 className="title mt-4 text-[clamp(28px,4vw,44px)]">
+                One button. <span className="serif-accent">The total drops.</span>
+              </h2>
+              <p className="mt-4 max-w-md text-[17px] leading-relaxed text-ink-2">
+                A demo store with the Perkz button in place. Click it, prove a holding, and watch the shop&apos;s server
+                apply the discount without ever learning who you are.
+              </p>
+              <div className="mt-7">
+                <Button size="lg" asChild>
+                  <Link href="/demo/shop">
+                    Open the demo checkout <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+            <div className="rounded-card border border-line bg-bg p-5">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-ink-2">Subtotal</span>
+                <span className="font-mono tabular">$168.00</span>
+              </div>
+              <div className="mt-3 flex items-center justify-between text-sm text-positive">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="size-4" /> Shareholder discount
+                </span>
+                <span className="font-mono tabular">−$16.80</span>
+              </div>
+              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+                <span className="font-medium">Total</span>
+                <span className="title text-3xl tabular">$151.20</span>
+              </div>
+              <div className="mt-5 inline-flex h-11 items-center gap-2.5 rounded-full bg-accent pl-3.5 pr-4 text-[15px] font-medium text-accent-ink">
+                <svg viewBox="0 0 32 32" className="size-5" aria-hidden>
+                  <path
+                    fill="currentColor"
+                    d="M8 2h16a6 6 0 0 1 6 6v3.2a4.8 4.8 0 0 0 0 9.6V24a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-3.2a4.8 4.8 0 0 0 0-9.6V8a6 6 0 0 1 6-6Z"
+                  />
+                </svg>
+                Shareholder verified
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ───────── FAQ ───────── */}
