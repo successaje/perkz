@@ -2,7 +2,7 @@
 
 **Own the stock. Get the perks.**
 
-Live: **[perkz-delta.vercel.app](https://perkz-delta.vercel.app)** · [Explore perks](https://perkz-delta.vercel.app/perks) · [Demo checkout](https://perkz-delta.vercel.app/demo/shop) · [Counter check](https://perkz-delta.vercel.app/scan)
+Live: **[perkz.fun](https://perkz.fun)** · [Explore perks](https://perkz.fun/perks) · [Demo checkout](https://perkz.fun/demo/shop) · [Counter check](https://perkz.fun/scan)
 
 ---
 
@@ -56,13 +56,13 @@ Three things make it more than a token gate:
 
 No wallet or shares needed.
 
-1. Open the [site](https://perkz-delta.vercel.app) and choose **Connect → Try a sample pass**.
+1. Open the [site](https://perkz.fun) and choose **Connect → Try a sample pass**.
 2. Open any unlocked perk and press **Redeem**. Watch the checks run and the ticket get stamped.
-3. Press **Show to staff**, then open the [counter check](https://perkz-delta.vercel.app/scan) to see
+3. Press **Show to staff**, then open the [counter check](https://perkz.fun/scan) to see
    what a shop sees.
-4. Open the [demo checkout](https://perkz-delta.vercel.app/demo/shop), click **I'm a shareholder**,
+4. Open the [demo checkout](https://perkz.fun/demo/shop), click **I'm a shareholder**,
    and watch the total drop from $168.00 to $151.20, with the exact data the shop's server received.
-5. Open [Create a perk](https://perkz-delta.vercel.app/studio/new) and move the minimum. The count
+5. Open [Create a perk](https://perkz.fun/studio/new) and move the minimum. The count
    of qualifying wallets is read from Base.
 
 ## What the chain says today

@@ -28,7 +28,7 @@ Not credentials, but needed before launch:
 
 ## Status (10 Dec 2026)
 
-Live at https://perkz-delta.vercel.app (Vercel project `perkz`, team "successaje's projects").
+Live at https://perkz.fun (Vercel project `perkz`, team "successaje's projects"). The original address, https://perkz-delta.vercel.app, still works and must keep working: the eight perks registered onchain store links to it.
 
 | Item | State |
 |---|---|
@@ -41,4 +41,4 @@ Live at https://perkz-delta.vercel.app (Vercel project `perkz`, team "successaje
 | `NEXT_PUBLIC_BUILDER_CODE` | Set locally and on Vercel; appended to every onchain claim |
 | Contract deployment | Live on Base at `0xD471AE011F565a28Cfa29c63f6F36727ac47602E`; verified on Basescan; all eight sample perks registered |
 | `NEXT_PUBLIC_PERKZ_REGISTRY_ADDRESS` | Set locally and on Vercel |
-| Custom domain | Not done |
+| Custom domain | `perkz.fun`, bought through Vercel on 10 Dec 2026 for one year ($1.99; renews at $27) |

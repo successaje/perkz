@@ -4,6 +4,9 @@
 > [`0xD471AE011F565a28Cfa29c63f6F36727ac47602E`](https://basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E),
 > deployed from `0x9384…EDda` with the correct verifier. Source is verified on Basescan. All eight sample perks are registered as ids 1 to 8 and match the app.
 
+> The perks registered onchain carry metadata links to `perkz-delta.vercel.app`, the address the
+> site had at deployment. They cannot be changed, so that address stays live alongside `perkz.fun`.
+
 ## 1. Get a Builder Code
 
 Register the project on the Base Dashboard and copy the code from
