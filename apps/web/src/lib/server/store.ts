@@ -135,12 +135,13 @@ export async function createPerk(perk: Perk, benefit: Benefit) {
 export async function updatePerk(
   id: string,
   owner: string,
-  patch: { status?: Perk["status"]; supply?: number | null },
+  patch: { status?: Perk["status"]; supply?: number | null; onchainId?: number },
 ): Promise<Perk | undefined> {
   const apply = (perk: Perk): Perk => ({
     ...perk,
     ...(patch.status ? { status: patch.status } : {}),
     ...(patch.supply !== undefined ? { supply: patch.supply ?? undefined } : {}),
+    ...(patch.onchainId !== undefined ? { onchainId: patch.onchainId } : {}),
   });
   if (pgEnabled()) {
     const q = await db();
@@ -156,6 +157,10 @@ export async function updatePerk(
   data.perks[i] = apply(data.perks[i]);
   await write(data);
   return data.perks[i];
+}
+
+export async function getPerkById(id: string) {
+  return (await listPerks()).find((p) => p.id === id);
 }
 
 export async function getBenefit(perkId: string): Promise<Benefit | undefined> {
