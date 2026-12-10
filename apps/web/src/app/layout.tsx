@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Fraunces, Geist, Martian_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Martian_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-// Body: quiet and legible. Display: a grotesk with ink traps and real character at size.
-// Accent: a soft, slightly wonky old-style italic. Data: a wide, engineered mono.
-const body = Geist({ variable: "--ff-body", subsets: ["latin"] });
-const display = Bricolage_Grotesque({ variable: "--ff-display", subsets: ["latin"], axes: ["opsz", "wdth"] });
-const accent = Fraunces({
-  variable: "--ff-accent",
+// One voice, three registers, none of them the usual crypto grotesk.
+// Display: Fraunces, a soft old-style serif with a "wonk" axis. It reads like the engraving on a
+//   share certificate, and its italic carries the emotional word in each headline.
+// Text and interface: Bricolage Grotesque, a grotesk with ink traps and visible character at any size.
+// Data: Martian Mono, wide and engineered, for tickers, serials and amounts.
+const display = Fraunces({
+  variable: "--ff-display",
   subsets: ["latin"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   axes: ["SOFT", "WONK", "opsz"],
 });
+const text = Bricolage_Grotesque({ variable: "--ff-body", subsets: ["latin"], axes: ["opsz", "wdth"] });
 const mono = Martian_Mono({ variable: "--ff-data", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
@@ -34,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${body.variable} ${display.variable} ${accent.variable} ${mono.variable}`}
+      className={`${text.variable} ${display.variable} ${mono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         <Providers>

@@ -22,7 +22,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 text-ink", className)}>
       <LogoMark />
-      <span className="display text-[21px] leading-none tracking-[-0.05em]">perkz</span>
+      <span className="text-[21px] font-bold leading-none tracking-[-0.055em]">perkz</span>
     </span>
   );
 }
@@ -73,7 +73,7 @@ export function Monogram({ name, size = 28, className }: { name: string; size?: 
       style={{ width: size, height: size }}
       aria-hidden
     >
-      <span className="display" style={{ fontSize: size * 0.42, transform: `rotate(${tilt}deg)` }}>
+      <span className="font-bold tracking-tight" style={{ fontSize: size * 0.38, transform: `rotate(${tilt}deg)` }}>
         {initials}
       </span>
     </span>

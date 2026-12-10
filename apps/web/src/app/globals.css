@@ -59,8 +59,8 @@
   --color-base-blue: var(--base-blue);
 
   --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--ff-display), var(--ff-body), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--ff-accent), ui-serif, Georgia, serif;
+  --font-display: var(--ff-display), ui-serif, Georgia, serif;
+  --font-serif: var(--ff-display), ui-serif, Georgia, serif;
   --font-mono: var(--ff-data), ui-monospace, monospace;
 
   --radius-control: 10px;
@@ -114,7 +114,8 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-stretch: 96%;
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -148,25 +149,28 @@
 /* ───────────── Type ───────────── */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-stretch: 96%;
-  letter-spacing: -0.045em;
-  line-height: 0.96;
+  font-weight: 520;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  font-optical-sizing: auto;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
   text-wrap: balance;
 }
 @utility title {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-weight: 520;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 @utility serif-accent {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: 340;
+  font-weight: 380;
   font-variation-settings: "SOFT" 100, "WONK" 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
 }
 @utility eyebrow {
   font-family: var(--font-mono);
