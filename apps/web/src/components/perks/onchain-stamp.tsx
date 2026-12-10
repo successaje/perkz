@@ -47,7 +47,17 @@ export function OnchainStamp({ perk }: { perk: Perk }) {
     query: { enabled },
   });
 
-  if (!enabled || !REGISTRY_ADDRESS) return null;
+  // A perk only gets a stamp once it exists in the registry.
+  const count = useReadContract({
+    address: REGISTRY_ADDRESS,
+    abi: registryAbi,
+    functionName: "perkCount",
+    chainId: base.id,
+    query: { enabled, staleTime: 60_000 },
+  });
+  const registered = count.data !== undefined && BigInt(perk.onchainId ?? 0) <= count.data;
+
+  if (!enabled || !REGISTRY_ADDRESS || !registered) return null;
   const stamped = Boolean(hash) || (claimed.data ?? 0n) > 0n;
 
   async function stamp() {

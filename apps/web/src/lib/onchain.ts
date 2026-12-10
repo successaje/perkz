@@ -7,6 +7,7 @@ export const REGISTRY_ADDRESS = (process.env.NEXT_PUBLIC_PERKZ_REGISTRY_ADDRESS 
 
 export const registryAbi = parseAbi([
   "function claim(uint256 perkId, uint256 heldSince, uint256 deadline, bytes signature)",
+  "function perkCount() view returns (uint256)",
   "function claimedAt(uint256 perkId, address account) view returns (uint64)",
   "function isMember(uint256 perkId, address account) view returns (bool)",
   "function isEligible(uint256 perkId, address account) view returns (bool)",

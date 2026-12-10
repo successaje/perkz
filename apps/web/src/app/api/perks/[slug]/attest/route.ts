@@ -2,8 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { evaluate } from "@/lib/eligibility";
-import { REGISTRY_ADDRESS, tenureDomain, tenureTypes } from "@/lib/onchain";
-import { getHoldings } from "@/lib/server/chain";
+import { REGISTRY_ADDRESS, registryAbi, tenureDomain, tenureTypes } from "@/lib/onchain";
+import { getHoldings, publicClient } from "@/lib/server/chain";
 import { getSession } from "@/lib/server/session";
 import { getStocks } from "@/lib/server/stocks";
 import { getPerk } from "@/lib/server/store";
@@ -24,6 +24,11 @@ export async function POST(_req: NextRequest, { params }: { params: Promise<{ sl
   if (!perk || perk.status !== "live" || !perk.onchainId) {
     return NextResponse.json({ error: "perk_not_onchain" }, { status: 404 });
   }
+  const registered = await publicClient
+    .readContract({ address: REGISTRY_ADDRESS, abi: registryAbi, functionName: "perkCount" })
+    .catch(() => 0n);
+  if (BigInt(perk.onchainId) > registered) return NextResponse.json({ error: "perk_not_onchain" }, { status: 404 });
+
   const stock = (await getStocks()).find((s) => s.symbol === perk.symbol);
   if (!stock) return NextResponse.json({ error: "stock_unavailable" }, { status: 409 });
 
