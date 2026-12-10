@@ -105,7 +105,8 @@ sequenceDiagram
 - **Pass token.** A standard EdDSA-signed JWT. Shops can verify it offline against
   `/.well-known/jwks.json`.
 - **Onchain.** `PerkzRegistry` stores perk rules and exposes `isMember(perkId, account)`, which is
-  true only while the wallet still holds enough. 16 tests pass. Not yet deployed.
+  true only while the wallet still holds enough. 16 tests pass, and the app's signing code is
+  tested against it on a local chain. Not yet deployed: see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 Trust model, stated plainly: today Perkz reads the chain for you and signs what it finds. The next
 step moves the proof into the holder's browser as a storage proof, so Perkz never sees the address
@@ -128,7 +129,7 @@ either.
 |---|---|
 | Live balances and holding periods from Base mainnet | A redemption by a real wallet holding tokenized stock (built, not yet run end to end) |
 | Sample pass, redeem flow, stamps, private proofs | Real issuers. The eight perks shown are samples from fictional businesses |
-| Embeddable button, popup, demo checkout with server-side verify | `PerkzRegistry` deployed, and the onchain claim wired into the app |
+| Embeddable button, popup, demo checkout with server-side verify | `PerkzRegistry` deployed on Base (the claim is wired into the app and waiting on it) |
 | QR "show to staff" mode and counter check | Webhooks and automatic revocation of standing memberships |
 | Perk builder with templates and a live "who qualifies" count | Shopify and Discord integrations, wallet passes, alerts |
 | Studio: publish, pause, cap, end | Legal review of the terms, privacy policy and disclosures |

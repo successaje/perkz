@@ -37,4 +37,7 @@ Live at https://perkz-delta.vercel.app (Vercel project `perkz`, team "successaje
 | `PERKZ_SECRET`, `PASS_SIGNING_JWK` | Generated; set locally and on Vercel |
 | `DATABASE_URL` | Neon Postgres `perkz-db` (free plan), connected through Vercel |
 | `ETHERSCAN_API_KEY` | Set locally, unused: Base needs a paid Etherscan plan |
-| Contract deployment, verifier key, custom domain | Not done |
+| `PERKZ_VERIFIER_KEY` | Generated; set locally and on Vercel. Public address `0x4a477e7Cb0EE63D685a205b49410dcf912ba1BAd` |
+| `NEXT_PUBLIC_BUILDER_CODE` | Needed from the Base Dashboard |
+| Contract deployment | Ready to run, see `docs/DEPLOY.md`. Needs a funded Base wallet |
+| Custom domain | Not done |
