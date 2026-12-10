@@ -100,8 +100,10 @@ sequenceDiagram
 
 - **Reading shares.** Balances come from the B20 token's share-equivalent balance, so splits and
   reinvested dividends are already applied.
-- **Holding period.** The clock starts when a wallet's balance last rose from zero. It is only
-  trusted if the replayed history equals the balance the chain reports.
+- **Holding period.** Measured against each perk's own minimum: the clock starts when the wallet's
+  balance last rose to that amount and has not dropped below it since. Topping up from 0.05 to 0.1
+  shares starts a new clock for a 0.1-share perk. It is only trusted if the replayed history equals
+  the balance the chain reports. (`pnpm test` in `apps/web` covers top-ups, partial sales and dips.)
 - **Pass token.** A standard EdDSA-signed JWT. Shops can verify it offline against
   `/.well-known/jwks.json`.
 - **Onchain.** `PerkzRegistry` stores perk rules and exposes `isMember(perkId, account)`, which is
@@ -112,6 +114,22 @@ sequenceDiagram
 Trust model, stated plainly: today Perkz reads the chain for you and signs what it finds. The next
 step moves the proof into the holder's browser as a storage proof, so Perkz never sees the address
 either.
+
+Known limits, also stated plainly:
+
+- **Onchain membership comes back on a buy-back.** The contract checks the holding period once, at
+  claim time. After that `isMember` follows the live balance: sell and it turns false, buy back and
+  it turns true again without a new holding period. Pass tokens do not have this gap; they re-check
+  the holding period every time. The fix is claims that expire and must be renewed with a fresh
+  attestation, which needs a new registry version.
+- **The holding period is attested, not proven.** The contract verifies balances itself but trusts
+  Perkz's signature for time held. That signing key is a single point of trust until storage proofs
+  replace it.
+- **The "who qualifies" count is an upper bound for perks with a holding period.** The holder index
+  dates each wallet from when it last rose from zero, so a wallet that topped up recently is
+  counted early. Redemption itself uses the exact per-minimum rule above.
+- **Only Coinbase tokenized stocks are supported.** The list comes from Coinbase's own API. A
+  token that merely carries a stock ticker is never treated as a stock.
 
 ## Why Base, why now
 
