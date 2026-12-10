@@ -17,7 +17,7 @@ import type { Stock } from "@/lib/types";
 export const revalidate = 900;
 
 const verifySnippet = `// Your server. Ten lines, no wallet code.
-const res = await fetch("https://perkz.xyz/api/v1/verify", {
+const res = await fetch("https://perkz-delta.vercel.app/api/v1/verify", {
   method: "POST",
   body: JSON.stringify({ token }),
 });

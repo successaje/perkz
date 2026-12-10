@@ -25,3 +25,16 @@ Not credentials, but needed before launch:
 - **A wallet holding tokenized stocks**, to test the real path end to end.
   These are available only in eligible jurisdictions outside the US.
 - **Legal review** of `/legal/*`. The current text is a plain-language draft.
+
+## Status (10 Dec 2026)
+
+Live at https://perkz-delta.vercel.app (Vercel project `perkz`, team "successaje's projects").
+
+| Item | State |
+|---|---|
+| `ALCHEMY_API_KEY` | Set locally and on Vercel (app "Perkz", Base Mainnet) |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Set locally and on Vercel |
+| `PERKZ_SECRET`, `PASS_SIGNING_JWK` | Generated; set locally and on Vercel |
+| `DATABASE_URL` | Neon Postgres `perkz-db` (free plan), connected through Vercel |
+| `ETHERSCAN_API_KEY` | Set locally, unused: Base needs a paid Etherscan plan |
+| Contract deployment, verifier key, custom domain | Not done |

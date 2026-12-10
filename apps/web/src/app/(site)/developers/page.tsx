@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Gate anything on shareholding. One endpoint, signed pass tokens, an onchain view.",
 };
 
-const verify = `const res = await fetch("https://perkz.xyz/api/v1/verify", {
+const verify = `const res = await fetch("https://perkz-delta.vercel.app/api/v1/verify", {
   method: "POST",
   headers: { "content-type": "application/json" },
   body: JSON.stringify({ token }), // the pass token from the holder's browser
@@ -28,7 +28,7 @@ const proof = await res.json();
 // }`;
 
 const button = `<!-- Where the discount offer sits -->
-<script src="https://perkz.xyz/button.js" data-perk="your-perk-slug"></script>
+<script src="https://perkz-delta.vercel.app/button.js" data-perk="your-perk-slug"></script>
 
 <script>
   document.addEventListener("perkz:verified", async (e) => {
@@ -43,7 +43,7 @@ const button = `<!-- Where the discount offer sits -->
 const offline = `import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const keys = createRemoteJWKSet(
-  new URL("https://perkz.xyz/.well-known/jwks.json"),
+  new URL("https://perkz-delta.vercel.app/.well-known/jwks.json"),
 );
 
 // Verifies the EdDSA signature and expiry without calling Perkz.
