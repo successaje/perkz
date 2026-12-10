@@ -1,0 +1,27 @@
+# Credentials
+
+Everything runs locally with none of these: sessions and signing keys are
+generated per process, balances are read through the public Base RPC, and the
+sample pass needs no wallet. The list below is what turns that into a real
+deployment. Put values in `apps/web/.env.local`; never commit them.
+
+| # | Variable | What it is | Where to get it | Needed for |
+|---|---|---|---|---|
+| 1 | `ETHERSCAN_API_KEY` | Etherscan v2 API key (one key covers Base) | etherscan.io → API Keys | Holding periods. Without it only "no minimum" perks verify |
+| 2 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Reown project id | cloud.reown.com | Mobile-wallet QR in the connect dialog |
+| 3 | `BASE_RPC_URL`, `NEXT_PUBLIC_BASE_RPC_URL` | Base mainnet RPC endpoint | Coinbase Developer Platform, Alchemy or QuickNode | Reliable balance reads under load |
+| 4 | `PERKZ_SECRET` | 32 random bytes | `openssl rand -hex 32` | Production sessions and holder pseudonyms |
+| 5 | `PASS_SIGNING_JWK` | Ed25519 private key (JWK) | Command in `.env.example` | Production pass tokens |
+| 6 | `DATABASE_URL` | Postgres connection string | Neon, Supabase or Vercel Postgres | Replacing the local JSON store |
+| 7 | Deployer wallet + Basescan key | A funded Base wallet, used once | Your own wallet | Deploying `PerkzRegistry` |
+| 8 | `PERKZ_VERIFIER_ADDRESS` + its key | A dedicated signing key for tenure attestations | Generate a fresh key; keep it server-side | Onchain claims with a holding period |
+| 9 | Hosting | Vercel project linked to this repo | vercel.com | A public URL |
+| 10 | Domain | e.g. `perkz.xyz` | Any registrar | Production; SIWE binds to the domain |
+
+Not credentials, but needed before launch:
+
+- **Base brand assets.** The footer uses a plain blue square next to "Built on
+  Base". Swap in the official lockup from `brand.base.org/base-brand.zip`.
+- **A wallet holding tokenized stocks**, to test the real path end to end.
+  These are available only in eligible jurisdictions outside the US.
+- **Legal review** of `/legal/*`. The current text is a plain-language draft.
