@@ -36,7 +36,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
   const holding: Holding = { stock: f.stock, raw: "0", shares: f.shares, tenure: "known" };
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px] pb-24 pt-4 sm:pb-28">
+    <div className="relative mx-auto w-full max-w-[520px] pb-8 pt-4 sm:pb-28">
       {/* A second card underneath gives the stack depth. */}
       <div
         aria-hidden
@@ -61,7 +61,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute -bottom-1 left-0 right-6 sm:-left-8 sm:right-16">
+      <div className="relative z-10 -mt-10 ml-0 mr-5 sm:absolute sm:-bottom-1 sm:-left-8 sm:right-16 sm:mr-0 sm:mt-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={f.perk.id}
@@ -81,7 +81,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
                 initial={{ opacity: 0, scale: 1.7, rotate: -18 }}
                 animate={{ opacity: 1, scale: 1, rotate: -8 }}
                 transition={{ duration: 0.24, ease, delay: 0.75 }}
-                className="absolute -bottom-7 -right-5"
+                className="absolute -bottom-7 right-1 sm:-right-5"
               >
                 <Stamp animate={false} className="size-[84px] rotate-0 drop-shadow-md" />
               </motion.div>

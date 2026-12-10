@@ -47,7 +47,7 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-2 pr-3.5 text-sm font-medium transition-colors duration-150 hover:border-line-strong data-[state=open]:border-line-strong"
+          className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-2 text-sm font-medium sm:pr-3.5 transition-colors duration-150 hover:border-line-strong data-[state=open]:border-line-strong"
         >
           {demo ? (
             <span className="flex size-6 items-center justify-center rounded-full bg-accent text-accent-ink">
@@ -56,7 +56,7 @@ export function ConnectButton({ size = "md" }: { size?: "sm" | "md" }) {
           ) : (
             <Avatar seed={address ?? "0x0"} />
           )}
-          <span className="tabular">{demo ? "Sample pass" : shortAddress(address ?? "")}</span>
+          <span className="hidden tabular sm:inline">{demo ? "Sample pass" : shortAddress(address ?? "")}</span>
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
