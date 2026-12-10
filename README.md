@@ -129,7 +129,7 @@ either.
 | Working today | Not yet |
 |---|---|
 | Live balances and holding periods from Base mainnet | A redemption by a real wallet holding tokenized stock (built, not yet run end to end) |
-| Sample pass, redeem flow, stamps, private proofs | Real issuers. The eight perks shown are samples from fictional businesses |
+| Sample pass, redeem flow, stamps, private proofs | More real issuers. One real perk is live; the other eight are labelled samples |
 | Embeddable button, popup, demo checkout with server-side verify | An onchain claim by a real holder (the registry is live; no claim has been made yet) |
 | QR "show to staff" mode and counter check | Webhooks and automatic revocation of standing memberships |
 | Perk builder with templates and a live "who qualifies" count | Shopify and Discord integrations, wallet passes, alerts |

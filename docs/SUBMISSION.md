@@ -141,7 +141,7 @@ Holders of tokenized stocks, and the shops, creators and communities who want th
 - perkz.fun: holder pass, explore page, redeem flow with private proofs, embeddable button with a demo checkout, QR "show to staff" mode and counter check, perk builder with templates and a live "who qualifies" count, issuer studio.
 - PerkzRegistry on Base mainnet, verified, with all eight sample perks registered. Claims carry our Builder Code.
 - A holder index over every transfer of ten tokenized stocks (about 22.6 million transfers), reconciled against reported supply.
-- The eight perks shown are samples from fictional issuers, labelled as such. There are no real issuers yet.
+- First real perk, published from Studio on 10 Dec 2026: "10% off at Turkey Republic, for as long as you hold", for holders of 0.1+ NVDAc (1,943 wallets qualified at publication). https://perkz.fun/perks/turkey-republic-10-off-at-turkey-republic-for-as-2a-7\n- The other eight perks shown are samples from fictional issuers, labelled as such.
 
 (iv) How tokenized stocks are used
 Perkz reads Coinbase tokenized stocks (B20) directly: share-equivalent balances via balanceOfUI so splits and reinvested dividends are applied, the public tokenized-stocks API for the stock list, multipliers and corporate actions, and transfer history for holding periods. The registry contract calls balanceOfUI on the stock token at claim time and on every isMember read. Holding a stock is the entire basis of the product.
@@ -164,7 +164,7 @@ Addressable holders, read from Base
 - Source: the live count at https://perkz.fun/studio/new
 
 Usage
-- Launched publicly on [date]. Redemptions by real wallets: [number]. Unique wallets connected: [number, if known].
+- Launched publicly on 10 Dec 2026. Real issuers: 1 (Turkey Republic). Redemptions by real wallets: [number]. Unique wallets connected: [number, if known].
 - We do not run analytics trackers, so we have no DAU or WAU figure.
 ```
 
@@ -189,5 +189,6 @@ In order of impact. None are required.
 2. **Make the repo public**, or the GitHub link in the form will not open for judges. Check that no
    secrets are committed first (`.env.local` is ignored; `.env.example` holds no values).
 3. **Post the three progress posts** so the form's build-in-public field has real links.
-4. **Publish one real perk** from Studio, even a small one you control, so not everything on the
-   explore page is a sample.
+4. **Put the real perk onchain.** In Studio, press **Put onchain** on the Turkey Republic perk. That
+   is an issuer transaction carrying the Builder Code, and it lets holders stamp that perk too.
+   Then update the transaction count above.
