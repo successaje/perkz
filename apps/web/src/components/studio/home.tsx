@@ -12,6 +12,7 @@ import { useWalletDialog } from "@/components/site/wallet-dialog";
 import { useStocks } from "@/hooks/use-pass";
 import { useSession } from "@/hooks/use-session";
 import type { Perk, Redemption } from "@/lib/types";
+import { PutOnchain } from "./put-onchain";
 
 const points = [
   { icon: Users, h: "Customers with a stake", p: "People who own the stock stay longer and spend more. Now you can find them." },
@@ -120,7 +121,8 @@ export function StudioHome() {
                           {p.supply ? ` of ${p.supply}` : ""} redeemed
                         </span>
                       </span>
-                      <span className="flex items-center gap-1">
+                      <span className="flex flex-wrap items-center gap-1">
+                        <PutOnchain perk={p} stock={stocks.data?.find((s) => s.symbol === p.symbol)} />
                         <button
                           type="button"
                           className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 hover:bg-surface-2 hover:text-ink"
