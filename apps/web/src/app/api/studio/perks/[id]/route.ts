@@ -29,6 +29,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (!perk || perk.ownerAddress?.toLowerCase() !== session.address.toLowerCase()) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
+    // One registration per perk: a second link would strand claims made against the first.
+    if (perk.onchainId) return NextResponse.json({ error: "already_onchain", perk }, { status: 409 });
     const stock = await getStockBySymbol(perk.symbol);
     if (!stock) return NextResponse.json({ error: "stock_unavailable" }, { status: 409 });
     const check = await matchesOnchainPerk(
