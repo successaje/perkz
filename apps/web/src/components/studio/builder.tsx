@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Check, Search } from "lucide-react";
+import { ArrowLeft, Check, ImagePlus, Search, X } from "lucide-react";
 import { useAccount } from "wagmi";
 import { StockIcon } from "@/components/brand/stock-icon";
 import { Ticket } from "@/components/perks/ticket";
@@ -16,6 +16,7 @@ import { kindLabels } from "@/data/perks";
 import { useStocks } from "@/hooks/use-pass";
 import { useSession } from "@/hooks/use-session";
 import { cn } from "@/lib/cn";
+import { fileToLogo, LOGO_TYPES } from "@/lib/logo-image";
 import type { Perk, PerkKind } from "@/lib/types";
 import { ReachMeter } from "./reach";
 
@@ -82,6 +83,8 @@ export function PerkBuilder() {
   const [code, setCode] = useState("");
   const [url, setUrl] = useState("");
   const [note, setNote] = useState("");
+  const [logo, setLogo] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -100,7 +103,7 @@ export function PerkBuilder() {
   const preview: Perk = {
     id: "preview",
     slug: "preview",
-    issuer: { id: "preview", name: issuerName || "Your name", tagline: issuerTagline },
+    issuer: { id: "preview", name: issuerName || "Your name", tagline: issuerTagline, logoUrl: logo ?? undefined },
     symbol,
     kind,
     title: title || "What holders get",
@@ -138,6 +141,7 @@ export function PerkBuilder() {
           minShares: shares,
           minHoldDays,
           supply: supply ? Number(supply) : undefined,
+          issuerLogo: logo ?? undefined,
           benefit:
             benefitType === "code"
               ? { type: "code", code }
@@ -298,6 +302,57 @@ export function PerkBuilder() {
                 <Textarea value={note} maxLength={400} onChange={(e) => setNote(e.target.value)} placeholder="You're on the list. Here's what happens next…" />
               </Field>
             )}
+            <div>
+              <p className="mb-1.5 flex items-baseline justify-between gap-3">
+                <span className="text-sm font-medium">Logo</span>
+                <span className="text-xs text-ink-3">optional</span>
+              </p>
+              <div className="flex items-center gap-4">
+                <span
+                  className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-[28%] border border-line bg-surface-2 bg-cover bg-center text-ink-3"
+                  style={logo ? { backgroundImage: `url("${logo}")` } : undefined}
+                >
+                  {logo ? null : <ImagePlus className="size-5" />}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex h-9 cursor-pointer items-center rounded-full border border-line-strong px-3.5 text-sm font-medium transition-colors hover:bg-surface-2">
+                      {logo ? "Replace" : "Upload a logo"}
+                      <input
+                        type="file"
+                        accept={LOGO_TYPES.join(",")}
+                        className="sr-only"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = "";
+                          if (!file) return;
+                          setLogoError(null);
+                          try {
+                            setLogo(await fileToLogo(file));
+                          } catch (err) {
+                            setLogoError(err instanceof Error ? err.message : "That image couldn't be used.");
+                          }
+                        }}
+                      />
+                    </label>
+                    {logo ? (
+                      <button
+                        type="button"
+                        onClick={() => setLogo(null)}
+                        className="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm text-ink-2 hover:bg-surface-2 hover:text-ink"
+                      >
+                        <X className="size-3.5" /> Remove
+                      </button>
+                    ) : null}
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-3">
+                    PNG, JPEG or WebP. It is cropped to a square. Only upload a logo you have the right to use: never
+                    the logo of the company whose stock you are rewarding.
+                  </p>
+                  {logoError ? <p className="mt-1 text-xs text-negative">{logoError}</p> : null}
+                </div>
+              </div>
+            </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Issued by">
                 <Input value={issuerName} maxLength={40} onChange={(e) => setIssuerName(e.target.value)} placeholder="Your shop, letter or community" />
