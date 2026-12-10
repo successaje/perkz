@@ -3,7 +3,11 @@ import type { Benefit, Perk } from "@/lib/types";
 /**
  * Sample perks. Every issuer here is fictional. `onchainId` is each perk's id
  * in PerkzRegistry, assigned by contracts/script/Seed.s.sol, which creates them
- * in this order on a fresh deployment. They exist to show what a
+ * in this order on a fresh deployment.
+ *
+ * Samples carry no invented activity: `claimed` starts at zero and only ever
+ * reflects redemptions that actually happened, and none has a supply limit,
+ * so none can appear sold out. They exist to show what a
  * shareholder programme looks like and to exercise each state of the product.
  */
 const created = "2026-11-18T09:00:00Z";
@@ -25,7 +29,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "off",
     minShares: 0.1,
     minHoldDays: 30,
-    claimed: 412,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -46,8 +50,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "members",
     minShares: 0.5,
     minHoldDays: 14,
-    supply: 500,
-    claimed: 318,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -68,7 +71,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "issue",
     minShares: 0.1,
     minHoldDays: 90,
-    claimed: 96,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -89,8 +92,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "reserved",
     minShares: 0.25,
     minHoldDays: 0,
-    supply: 120,
-    claimed: 120,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -110,7 +112,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "off",
     minShares: 0.1,
     minHoldDays: 30,
-    claimed: 57,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -130,8 +132,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "access",
     minShares: 0.1,
     minHoldDays: 7,
-    supply: 1000,
-    claimed: 241,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -151,7 +152,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "quarterly",
     minShares: 0.1,
     minHoldDays: 60,
-    claimed: 133,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,
@@ -171,7 +172,7 @@ export const samplePerkz: Perk[] = [
     valueLabel: "dessert",
     minShares: 0.1,
     minHoldDays: 0,
-    claimed: 804,
+    claimed: 0,
     status: "live",
     sample: true,
     createdAt: created,

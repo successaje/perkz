@@ -120,7 +120,9 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
           <div className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
             {[
               ["Issued by", perk.issuer.name],
-              ["Claimed", perk.supply ? `${perk.claimed} of ${perk.supply}` : `${perk.claimed}`],
+              perk.sample && perk.claimed === 0
+                ? ["Status", "Sample perk"]
+                : ["Claimed", perk.supply ? `${perk.claimed} of ${perk.supply}` : `${perk.claimed}`],
               ["Valid", "While you hold"],
             ].map(([k, v]) => (
               <div key={k} className="bg-surface p-4">

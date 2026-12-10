@@ -95,7 +95,7 @@ export function PerkDirectory() {
     )
     .sort((a, b) => {
       if (sort === "easiest") return effort(a.perk) - effort(b.perk);
-      if (sort === "popular") return b.perk.claimed - a.perk.claimed;
+      if (sort === "popular") return b.perk.claimed - a.perk.claimed || a.index - b.index;
       if (sort === "newest") return b.perk.createdAt.localeCompare(a.perk.createdAt) || a.index - b.index;
       // Featured: what you already qualify for floats up, then catalogue order.
       return (b.eligibility?.progress ?? 0) - (a.eligibility?.progress ?? 0) || a.index - b.index;

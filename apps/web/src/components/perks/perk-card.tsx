@@ -117,8 +117,16 @@ export function PerkCard({ perk, eligibility }: { perk: Perk; eligibility?: Elig
 
         <div className="mt-auto flex items-center justify-between pt-5 text-[13px]">
           <span className="text-ink-3">
-            <span className="font-mono tabular text-ink-2">{formatCompact(perk.claimed)}</span> claimed
-            {perk.supply ? <span> of {formatCompact(perk.supply)}</span> : null}
+            {perk.claimed > 0 ? (
+              <>
+                <span className="font-mono tabular text-ink-2">{formatCompact(perk.claimed)}</span> claimed
+                {perk.supply ? <span> of {formatCompact(perk.supply)}</span> : null}
+              </>
+            ) : perk.sample ? (
+              "Sample perk"
+            ) : (
+              "Be the first to claim"
+            )}
           </span>
           {eligibility?.holds && !unlocked ? (
             <span className="inline-flex items-center gap-1 font-medium text-ink-2">

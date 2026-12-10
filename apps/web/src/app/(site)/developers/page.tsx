@@ -424,7 +424,7 @@ export default function DevelopersPage() {
       "title": "10% off everything, for as long as you hold",
       "minShares": 0.1,
       "minHoldDays": 30,
-      "claimed": 412,
+      "claimed": 0,
       "status": "live",
       "onchainId": 1
     }
