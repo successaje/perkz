@@ -4,7 +4,7 @@ import { DEMO_ADDRESS, demoHoldings } from "@/data/demo";
 import { evaluate, sharesBucket } from "@/lib/eligibility";
 import { getHoldings } from "@/lib/server/chain";
 import { signPassToken } from "@/lib/server/pass-token";
-import { holderRef } from "@/lib/server/secrets";
+import { holderRef, personalCode } from "@/lib/server/secrets";
 import { getSession } from "@/lib/server/session";
 import { getStocks } from "@/lib/server/stocks";
 import { addRedemption, findRedemption, getBenefit, getPerk } from "@/lib/server/store";
@@ -66,9 +66,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
     heldDays: eligibility.heldDays,
   });
 
+  // Codes are personalised, so a shared code is distinguishable and checkable.
+  const delivered = benefit.type === "code" ? { ...benefit, code: personalCode(benefit.code, perk.id, ref) } : benefit;
+
   return NextResponse.json({
     redemption: { id: redemption.id, createdAt: redemption.createdAt, repeat: Boolean(existing) },
-    benefit,
+    benefit: delivered,
     passToken: token,
     expiresAt,
     eligibility,

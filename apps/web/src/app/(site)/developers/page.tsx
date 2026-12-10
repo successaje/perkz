@@ -35,6 +35,7 @@ const nav: NavGroup[] = [
     title: "API reference",
     items: [
       { id: "ep-verify", label: "Verify", method: "POST" },
+      { id: "ep-verify-code", label: "Verify a code", method: "POST" },
       { id: "ep-perks", label: "List perks", method: "GET" },
       { id: "ep-stocks", label: "List stocks", method: "GET" },
       { id: "ep-holdings", label: "Holdings", method: "GET" },
@@ -408,6 +409,41 @@ export default function DevelopersPage() {
           />
 
           <Endpoint
+            id="ep-verify-code"
+            method="POST"
+            path="/api/v1/verify-code"
+            summary="Checks a plain-text code. Every holder's code ends in a personal suffix, so this tells you the code is genuine and which holder it belongs to. A code proves a past redemption, not a current holding: for a live check, use the button or the scan."
+            params={{
+              title: "Body",
+              rows: [
+                { name: "perk", type: "string", required: true, description: "The perk's slug." },
+                { name: "code", type: "string", required: true, description: "The code the customer entered. Case is ignored." },
+              ],
+            }}
+            returns={[
+              { name: "valid", type: "boolean", description: "The code was issued by Perkz for this perk." },
+              { name: "holder", type: "string", description: "Issuer-specific holder reference. The same code always maps to the same holder." },
+              { name: "redeemedAt", type: "string", description: "When that holder redeemed, as an ISO timestamp." },
+              { name: "active", type: "boolean", description: "The perk is live." },
+            ]}
+            samples={[
+              {
+                label: "cURL",
+                code: `curl -X POST ${BASE}/api/v1/verify-code \\
+  -H "content-type: application/json" \\
+  -d '{"perk":"your-perk-slug","code":"HOLDER-10-7K3QF"}'`,
+              },
+            ]}
+            response={`{
+  "valid": true,
+  "perk": "your-perk-slug",
+  "active": true,
+  "holder": "hld_9fK2mQx7Lr0aTz3BvN8w1c",
+  "redeemedAt": "2026-12-10T18:40:12.000Z"
+}`}
+          />
+
+          <Endpoint
             id="ep-perks"
             method="GET"
             path="/api/perks"
@@ -548,6 +584,7 @@ export default function DevelopersPage() {
                   {[
                     ["200", "invalid_or_expired", "Verify: the token is expired, malformed or not ours."],
                     ["400", "missing_token", "Verify: no token in the body."],
+                    ["200", "unknown_code", "Verify a code: no holder of this perk was issued that code."],
                     ["400", "invalid_address", "Holdings: the address is not a valid 0x address."],
                     ["400", "invalid_input", "Reach: unknown stock or a negative number."],
                     ["503", "chain_unavailable", "Base could not be read. Retry shortly."],

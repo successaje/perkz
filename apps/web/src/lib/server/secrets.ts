@@ -31,3 +31,16 @@ export function holderRef(address: string, issuerId: string) {
       .slice(0, 22)
   );
 }
+
+/**
+ * A code that belongs to one holder. The issuer's base code gets a short
+ * suffix derived from the perk and the holder, so a code posted in a group
+ * chat can be traced to whoever redeemed it and told apart from the others.
+ */
+export function personalCode(baseCode: string, perkId: string, ref: string) {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const digest = createHmac("sha256", serverSecret()).update(`code|${perkId}|${ref}`).digest();
+  let suffix = "";
+  for (let i = 0; i < 5; i++) suffix += alphabet[digest[i] % alphabet.length];
+  return `${baseCode}-${suffix}`;
+}

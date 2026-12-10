@@ -171,7 +171,7 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
                   <div className="mt-5 rounded-card bg-accent p-4 text-accent-ink">
                     {result.benefit.type === "code" ? (
                       <>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">Your code</p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">Your code, yours alone</p>
                         <div className="mt-1.5 flex items-center justify-between gap-3">
                           <p className="truncate font-mono text-xl font-medium tracking-wide">{result.benefit.code}</p>
                           <button

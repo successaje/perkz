@@ -278,9 +278,17 @@ export function PerkBuilder() {
               ]}
             />
             {benefitType === "code" ? (
-              <Field label="Code" hint="Shown only after a holding is verified">
-                <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder="HOLDER-10" className="font-mono" />
-              </Field>
+              <>
+                <Field label="Code" hint="Shown only after a holding is verified">
+                  <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder="HOLDER-10" className="font-mono" />
+                </Field>
+                <p className="text-[13px] leading-relaxed text-ink-2">
+                  Each holder receives this code with a personal ending, like{" "}
+                  <span className="font-mono text-ink">{(code || "HOLDER-10").toUpperCase()}-7K3QF</span>, so a shared code
+                  can be traced. A code proves someone redeemed once; it does not prove they still hold. For that, use
+                  the button or the scan.
+                </p>
+              </>
             ) : benefitType === "link" ? (
               <Field label="Link" hint="Shown only after a holding is verified">
                 <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" />
