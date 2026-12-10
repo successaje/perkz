@@ -61,6 +61,15 @@ PERKZ_REGISTRY=0xD471AE011F565a28Cfa29c63f6F36727ac47602E forge script script/Se
   --rpc-url https://mainnet.base.org --account perkz-deployer --broadcast
 ```
 
+## Perks created in Studio
+
+Any issuer can register their own perk: in Studio, press **Put onchain** on the perk. Their wallet
+sends `createPerk`, the app reads the new id from the `PerkCreated` event, and the server links it
+only after re-reading the registry and confirming the issuer, stock and rule all match.
+
+Pausing or ending a perk in Studio does not change its onchain state. `isMember` keeps answering
+for it until the issuer calls `setActive(perkId, false)` themselves.
+
 ## What has been tested
 
 On a local chain with Base's chain id:
@@ -70,7 +79,12 @@ On a local chain with Base's chain id:
 - a claim with the Builder Code suffix appended succeeds, and the calldata ends in the ERC-8021 marker;
 - `isMember` turns false once the holder sells below the minimum.
 
-Not yet tested: a claim on Base mainnet from a wallet holding a real tokenized stock.
+Against Base mainnet, read-only:
+
+- the link check accepts a perk that matches and rejects a different issuer, stock, rule or a missing id;
+- the app parses `PerkCreated` from a real registration receipt and builds calldata identical to it.
+
+Not yet tested: pressing **Put onchain** or **Stamp it onchain** in the app with a real wallet.
 
 ## If the verifier key ever leaks
 

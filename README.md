@@ -133,7 +133,7 @@ either.
 | Embeddable button, popup, demo checkout with server-side verify | An onchain claim by a real holder (the registry is live; no claim has been made yet) |
 | QR "show to staff" mode and counter check | Webhooks and automatic revocation of standing memberships |
 | Perk builder with templates and a live "who qualifies" count | Shopify and Discord integrations, wallet passes, alerts |
-| Studio: publish, pause, cap, end | Legal review of the terms, privacy policy and disclosures |
+| Studio: publish, pause, cap, end, register onchain | Legal review of the terms, privacy policy and disclosures |
 | Postgres storage, deployed on Vercel | |
 
 ## In this repo
