@@ -32,7 +32,7 @@ export function OwnerControls({
   const router = useRouter();
   const session = useSession();
 
-  async function change(patch: { status?: Perk["status"]; supply?: number | null; removeLogo?: true }, done: string) {
+  async function change(patch: { status?: Perk["status"]; supply?: number | null; removeLogo?: true; summary?: string }, done: string) {
     try {
       // Changes need a signed-in session; ask for the signature only when it's missing.
       if (!session.signedIn) await session.signIn();
@@ -78,6 +78,19 @@ export function OwnerControls({
         }}
       >
         Cap{perk.supply ? ` · ${perk.supply}` : ""}
+      </button>
+      <button
+        type="button"
+        className={action}
+        onClick={() => {
+          const v = window.prompt("One-line summary shown under the title (4 to 120 characters):", perk.summary);
+          if (v === null) return;
+          const next = v.replace(/\s+/g, " ").trim();
+          if (next.length < 4 || next.length > 120) toast("Keep it between 4 and 120 characters", "error");
+          else if (next !== perk.summary) void change({ summary: next }, "Summary updated");
+        }}
+      >
+        Edit summary
       </button>
       {perk.issuer.logoUrl ? (
         <button type="button" className={action} onClick={() => void change({ removeLogo: true }, "Logo removed")}>

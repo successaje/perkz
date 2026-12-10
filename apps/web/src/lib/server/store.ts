@@ -139,13 +139,14 @@ export async function createPerk(perk: Perk, benefit: Benefit, logo?: string) {
 export async function updatePerk(
   id: string,
   owner: string,
-  patch: { status?: Perk["status"]; supply?: number | null; onchainId?: number; removeLogo?: boolean },
+  patch: { status?: Perk["status"]; supply?: number | null; onchainId?: number; removeLogo?: boolean; summary?: string },
 ): Promise<Perk | undefined> {
   const apply = (perk: Perk): Perk => ({
     ...perk,
     ...(patch.status ? { status: patch.status } : {}),
     ...(patch.supply !== undefined ? { supply: patch.supply ?? undefined } : {}),
     ...(patch.onchainId !== undefined ? { onchainId: patch.onchainId } : {}),
+    ...(patch.summary ? { summary: patch.summary } : {}),
     ...(patch.removeLogo ? { issuer: { ...perk.issuer, logoUrl: undefined } } : {}),
   });
   if (pgEnabled()) {

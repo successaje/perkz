@@ -6,13 +6,16 @@ import { getStockBySymbol } from "@/lib/server/stocks";
 import { createPerk, listPerksByOwner, listRedemptions } from "@/lib/server/store";
 import type { Benefit, Perk } from "@/lib/types";
 
+const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
+
 const input = z.object({
   issuerName: z.string().trim().min(2).max(40),
   issuerTagline: z.string().trim().max(80).default(""),
   symbol: z.string().min(2).max(12),
   kind: z.enum(["discount", "access", "content", "role", "event", "allowlist"]),
-  title: z.string().trim().min(4).max(80),
-  summary: z.string().trim().min(4).max(120),
+  // Pasted text often carries tabs and line breaks; fold them into single spaces.
+  title: z.string().transform(oneLine).pipe(z.string().min(4).max(80)),
+  summary: z.string().transform(oneLine).pipe(z.string().min(4).max(120)),
   description: z.string().trim().max(600).default(""),
   value: z.string().trim().min(1).max(6),
   valueLabel: z.string().trim().max(12).default(""),

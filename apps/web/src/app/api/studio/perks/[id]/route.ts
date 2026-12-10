@@ -11,6 +11,12 @@ const input = z.object({
   supply: z.number().int().min(1).max(1_000_000).nullable().optional(),
   onchainId: z.number().int().min(1).optional(),
   removeLogo: z.literal(true).optional(),
+  // The one-line summary can be corrected after publishing. The rule cannot: it may be onchain.
+  summary: z
+    .string()
+    .transform((s) => s.replace(/\s+/g, " ").trim())
+    .pipe(z.string().min(4).max(120))
+    .optional(),
 });
 
 /** Pause, resume, end or cap a perk, or link it to its onchain registration. Only its publisher may change it. */
