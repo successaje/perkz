@@ -1,5 +1,10 @@
 # Putting Perkz onchain
 
+> **Status, 10 Dec 2026.** `PerkzRegistry` is live on Base at
+> [`0xD471AE011F565a28Cfa29c63f6F36727ac47602E`](https://basescan.org/address/0xD471AE011F565a28Cfa29c63f6F36727ac47602E),
+> deployed from `0x9384…EDda` with the correct verifier. Sample perks 1 to 3 are registered;
+> 4 to 8 are not yet. To finish, run `script/SeedRemaining.s.sol` (see "Finishing a partial run").
+
 The app is ready for onchain claims. Three things are needed from the project owner, in this order.
 None of them involve sharing a private key with anyone.
 
@@ -45,6 +50,17 @@ Optional, to show verified source on Basescan: add `--verify --etherscan-api-key
 
 Set `NEXT_PUBLIC_PERKZ_REGISTRY_ADDRESS` to the printed address in `apps/web/.env.local` and in the
 Vercel project, then redeploy. "Stamp it onchain" appears after a real-wallet redemption.
+
+## Finishing a partial run
+
+`SeedRemaining.s.sol` reads how many perks exist and creates only the missing ones. It checks that
+the existing ones match the sample order first, and it is safe to run again.
+
+```bash
+cd contracts
+PERKZ_REGISTRY=0xD471AE011F565a28Cfa29c63f6F36727ac47602E forge script script/SeedRemaining.s.sol \
+  --rpc-url https://mainnet.base.org --account perkz-deployer --broadcast
+```
 
 ## What has been tested
 
