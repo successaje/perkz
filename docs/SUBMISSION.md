@@ -74,7 +74,7 @@ The profile details, banner, profile picture, post text and an image for each po
 | Twitter handle | `[your handle]` |
 | Project name | Perkz |
 | One liner | Shareholder perks for tokenized stocks on Base: prove you hold with one signature, get the perk, lose it when you sell. |
-| Project socials | `[the Perkz X account, once created]` · https://perkz.fun |
+| Project socials | https://x.com/perkonbase · https://perkz.fun |
 | Builder Code | `[the value of NEXT_PUBLIC_BUILDER_CODE in apps/web/.env.local]` |
 | Entry type | Build New |
 | Primary Base track | Meme and Community Economies |

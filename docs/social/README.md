@@ -7,7 +7,7 @@ Everything for setting up the account and the first posts. Images are in this fo
 | Field | Use |
 |---|---|
 | Name | Perkz |
-| Handle | First choice `@perkzfun` (matches the domain). Fallbacks: `@perkz_fun`, `@getperkz`, `@perkzxyz`. Availability not checked. |
+| Handle | `@perkonbase` (created 11 Dec 2026): https://x.com/perkonbase |
 | Bio (140 of 160 characters) | Own the stock. Get the perks. Shareholder perks for tokenized stocks on Base: prove you hold with one free signature. Not investment advice. |
 | Location | Base |
 | Website | https://perkz.fun |
