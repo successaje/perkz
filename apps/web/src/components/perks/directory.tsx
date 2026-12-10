@@ -121,7 +121,7 @@ export function PerkDirectory() {
               options={[
                 { value: "featured", label: "Featured" },
                 { value: "easiest", label: "Easiest" },
-                { value: "popular", label: "Most claimed" },
+                { value: "popular", label: "Popular" },
                 { value: "newest", label: "Newest" },
               ]}
             />
