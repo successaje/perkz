@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyPassToken } from "@/lib/server/pass-token";
+import { getPerk } from "@/lib/server/store";
 
 /**
  * Issuer-facing check. Send the pass token a holder's browser handed you;
@@ -10,9 +11,13 @@ export async function POST(req: NextRequest) {
   if (!token) return NextResponse.json({ valid: false, error: "missing_token" }, { status: 400 });
   try {
     const claims = await verifyPassToken(token);
+    const perk = await getPerk(claims.perk).catch(() => undefined);
     return NextResponse.json({
       valid: true,
       perk: claims.perk,
+      title: perk?.title ?? null,
+      issuer: perk?.issuer.name ?? null,
+      active: perk ? perk.status === "live" : false,
       holder: claims.holder,
       symbol: claims.symbol,
       shares: claims.shares,

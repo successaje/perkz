@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { evaluate } from "@/lib/eligibility";
 import { formatDays, formatShares } from "@/lib/format";
 import type { Perk, Stock } from "@/lib/types";
+import { StaffMode } from "./staff-mode";
 import { Ticket } from "./ticket";
 
 const steps = redeemSteps;
@@ -196,6 +197,10 @@ export function PerkDetail({ perk, stock }: { perk: Perk; stock?: Stock }) {
                       <ShieldCheck className="size-4" /> Proof expires in
                     </span>
                     <Countdown until={result.expiresAt} />
+                  </div>
+
+                  <div className="mt-4">
+                    <StaffMode perk={perk} token={result.passToken} expiresAt={result.expiresAt} />
                   </div>
 
                   <details className="group mt-4 rounded-card border border-line">
