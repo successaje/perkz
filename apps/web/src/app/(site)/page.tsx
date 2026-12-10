@@ -116,7 +116,7 @@ export default async function Home() {
           {[
             [num(stocks.length), "tokenized stocks Perkz can read"],
             live ? [num(live.holders), `wallets hold ${live.ticker} on Base today`] : ["24/7", "the register never closes"],
-            live ? [num(live.qualifying), `already qualify for ${live.perk}`] : ["15 min", "how long a proof lasts"],
+            live ? [num(live.qualifying), `of them already qualify for a live perk`] : ["15 min", "how long a proof lasts"],
             ["0", "transactions to prove a holding"],
           ].map(([k, v]) => (
             <div key={v} className="bg-surface p-6">
