@@ -31,7 +31,7 @@ async function write(data: Data) {
   await fs.writeFile(FILE, JSON.stringify(data, null, 2));
 }
 
-export async function listPerkz(): Promise<Perk[]> {
+export async function listPerks(): Promise<Perk[]> {
   const data = await read();
   const counts = new Map<string, number>();
   for (const r of data.redemptions) counts.set(r.perkId, (counts.get(r.perkId) ?? 0) + 1);
@@ -41,10 +41,10 @@ export async function listPerkz(): Promise<Perk[]> {
 }
 
 export async function getPerk(slug: string) {
-  return (await listPerkz()).find((p) => p.slug === slug);
+  return (await listPerks()).find((p) => p.slug === slug);
 }
 
-export async function listPerkzByOwner(owner: string) {
+export async function listPerksByOwner(owner: string) {
   const data = await read();
   return data.perks.filter((p) => p.ownerAddress?.toLowerCase() === owner.toLowerCase());
 }
