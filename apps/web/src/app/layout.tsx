@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   description:
     "Shareholder perks for tokenized stocks on Base. Prove you hold the shares with one signature and unlock what owners deserve.",
   applicationName: "Perkz",
+  metadataBase: new URL("https://perkz.fun"),
+  openGraph: { siteName: "Perkz", type: "website", url: "https://perkz.fun" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
