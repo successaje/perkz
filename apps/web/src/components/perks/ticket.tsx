@@ -1,5 +1,5 @@
 import { Check, Lock } from "lucide-react";
-import { StockIcon } from "@/components/brand/stock-icon";
+import { Monogram } from "@/components/brand/logo";
 import { cn } from "@/lib/cn";
 import { formatDays, formatShares } from "@/lib/format";
 import type { Eligibility, Perk, Stock } from "@/lib/types";
@@ -42,12 +42,11 @@ export function Ticket({ perk, stock, eligibility, stamp, className }: TicketPro
     >
       <div className="flex min-w-0 flex-1 flex-col p-5">
         <div className="flex items-center gap-2.5">
-          <StockIcon symbol={perk.symbol} iconUrl={stock?.iconUrl} size={28} />
-          <p className="min-w-0 truncate text-[13px] text-ink-2">
-            <span className="font-medium text-ink">{perk.issuer.name}</span>
-            <span className="mx-1.5 text-ink-3">for</span>
-            <span className="font-mono text-xs">{ticker}</span> holders
-          </p>
+          <Monogram name={perk.issuer.name} size={28} />
+          <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">{perk.issuer.name}</p>
+          <span className="shrink-0 rounded-full border border-line px-2 py-0.5 font-mono text-[11px] text-ink-2">
+            {ticker} holders
+          </span>
         </div>
         <h3 className="title mt-3.5 text-[19px]">{perk.title}</h3>
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-2">{perk.summary}</p>

@@ -27,20 +27,55 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-/** "Built on Base" attribution. Base Blue is used here and nowhere else. */
+/**
+ * "Built on Base", using the official lockup from brand.base.org. The lockup
+ * is never recoloured or redrawn; the white version is swapped in on dark.
+ */
 export function BuiltOnBase({ className }: { className?: string }) {
   return (
     <a
       href="https://base.org"
       target="_blank"
       rel="noreferrer"
+      aria-label="Built on Base"
       className={cn(
-        "inline-flex items-center gap-2 text-[13px] text-ink-2 transition-colors hover:text-ink",
+        "inline-flex items-center gap-2 text-[13px] text-ink-2 transition-opacity hover:opacity-80",
         className,
       )}
     >
-      <span className="size-3.5 rounded-[3px] bg-base-blue" aria-hidden />
-      Built on Base
+      Built on
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/base-lockup.svg" alt="Base" className="h-[15px] w-auto dark:hidden" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/base-lockup-white.svg" alt="Base" className="hidden h-[15px] w-auto dark:block" />
     </a>
+  );
+}
+
+function hue(seed: string) {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+/** An issuer's avatar: initials on ink. Issuers are not the companies whose stock they reward. */
+export function Monogram({ name, size = 28, className }: { name: string; size?: number; className?: string }) {
+  const initials = name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  const tilt = (hue(name) % 5) - 2;
+  return (
+    <span
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-[28%] bg-ink text-bg", className)}
+      style={{ width: size, height: size }}
+      aria-hidden
+    >
+      <span className="display" style={{ fontSize: size * 0.42, transform: `rotate(${tilt}deg)` }}>
+        {initials}
+      </span>
+    </span>
   );
 }
