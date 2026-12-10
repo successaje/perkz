@@ -24,7 +24,6 @@ export function Reveal({
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState("hidden");
     const io = new IntersectionObserver(
       ([entry]) => {

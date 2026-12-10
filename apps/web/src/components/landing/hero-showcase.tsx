@@ -33,14 +33,7 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
 
   if (frames.length === 0) return null;
   const f = frames[i];
-  const now = Math.floor(Date.now() / 1000);
-  const holding: Holding = {
-    stock: f.stock,
-    raw: "0",
-    shares: f.shares,
-    heldSince: now - f.days * 86400,
-    tenure: "known",
-  };
+  const holding: Holding = { stock: f.stock, raw: "0", shares: f.shares, tenure: "known" };
 
   return (
     <div className="relative mx-auto w-full max-w-[520px] pb-24 pt-4 sm:pb-28">
@@ -62,7 +55,6 @@ export function HeroShowcase({ stocks, perks }: { stocks: Stock[]; perks: Perk[]
             stock={f.stock}
             shares={f.shares}
             heldDays={f.days}
-            heldSince={holding.heldSince}
             serial={`${f.stock.ticker}-${String(1000 + f.days * 7).slice(-4)}`}
             unlocked={1}
           />
