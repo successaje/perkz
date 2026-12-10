@@ -17,6 +17,7 @@ import { useStocks } from "@/hooks/use-pass";
 import { useSession } from "@/hooks/use-session";
 import { cn } from "@/lib/cn";
 import type { Perk, PerkKind } from "@/lib/types";
+import { ReachMeter } from "./reach";
 
 type BenefitType = "code" | "link" | "note";
 
@@ -305,7 +306,10 @@ export function PerkBuilder() {
           <div className="mt-3">
             <Ticket perk={preview} stock={stock} className="hover:translate-y-0" />
           </div>
-          <div className="mt-6 rounded-card border border-line bg-surface p-5">
+          <div className="mt-4">
+            <ReachMeter symbol={symbol} minShares={Number.isFinite(shares) ? shares : 0} minHoldDays={minHoldDays} />
+          </div>
+          <div className="mt-4 rounded-card border border-line bg-surface p-5">
             {isConnected ? (
               <Button size="lg" className="w-full" disabled={!valid} loading={busy} onClick={publish}>
                 {session.signedIn ? "Publish perk" : "Sign in and publish"}
