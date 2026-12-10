@@ -1,8 +1,8 @@
-# Perks — build spec
+# Perkz — build spec
 
 > Own the stock. Get the perks.
 
-Perks is the shareholder-benefits layer for tokenized stocks on Base. A holder
+Perkz is the shareholder-benefits layer for tokenized stocks on Base. A holder
 proves they own shares with one signature. A brand, creator or community decides
 what owning those shares unlocks. When the shares are sold, the perk goes away.
 
@@ -30,12 +30,12 @@ can ask "does this wallet hold at least N shares, and since when?" and get a
 true answer in under a second. So anyone can run a shareholder programme: the
 company, a fan shop, a newsletter, a Discord, a launchpad.
 
-**What Perks adds** is the part the chain does not give you: tenure, privacy,
+**What Perkz adds** is the part the chain does not give you: tenure, privacy,
 revocation, a place to discover perks, and a ten-line integration.
 
 ## 2. Product principles
 
-1. **Membership, not trading.** Nothing in Perks buys, sells or prices a stock.
+1. **Membership, not trading.** Nothing in Perkz buys, sells or prices a stock.
 2. **One signature.** No transaction, no gas and no approval to prove a holding.
 3. **Prove the share, not the wallet.** An issuer learns "holds ≥ N of TICKER
    for ≥ D days" and a per-issuer pseudonym. Never the address or the portfolio.
@@ -47,7 +47,7 @@ revocation, a place to discover perks, and a ten-line integration.
 
 ## 3. People
 
-| Person | Wants | Perks gives them |
+| Person | Wants | Perkz gives them |
 |---|---|---|
 | **Holder** | Recognition and value for owning | A pass, a list of what it unlocks, one-tap redemption |
 | **Issuer** (brand, shop, creator, community, launchpad) | Loyal customers who are literally invested | A rule builder, a ticket, redemption analytics, revocation |
@@ -99,19 +99,19 @@ revocation, a place to discover perks, and a ten-line integration.
 ### 5.3 Developer
 ```ts
 // server
-const res = await fetch("https://perks.xyz/api/v1/verify", {
+const res = await fetch("https://perkz.xyz/api/v1/verify", {
   method: "POST",
-  headers: { authorization: `Bearer ${PERKS_SECRET_KEY}` },
+  headers: { authorization: `Bearer ${PERKZ_SECRET_KEY}` },
   body: JSON.stringify({ token }),          // pass token from the browser
 });
 const { valid, perk, holder, shares, heldDays, expiresAt } = await res.json();
 ```
 ```html
 <!-- browser -->
-<script src="https://perks.xyz/button.js" data-perk="tsla-accessories-10"></script>
+<script src="https://perkz.xyz/button.js" data-perk="tsla-accessories-10"></script>
 ```
 Webhooks: `redemption.created`, `membership.revoked`, `membership.restored`.
-Onchain: `PerksRegistry.isMember(perkId, account)`.
+Onchain: `PerkzRegistry.isMember(perkId, account)`.
 
 ### 5.4 States that must be designed
 Not connected · wrong network · no holdings · holds but too few shares · holds
@@ -137,22 +137,22 @@ rejected · tenure provider unavailable · stock removed from the list.
 
 ### 7.1 Idea
 A share used to be a certificate: engraved borders, a serial number, a
-signature. A perk is a ticket: a stub and a perforation. Perks is drawn from
+signature. A perk is a ticket: a stub and a perforation. Perkz is drawn from
 those two objects, rendered with the restraint of Base's own surfaces
 (grayscale first, one accent, generous space, pill controls, quick motion).
 
 ### 7.2 Brand
-- **Name** Perks. **Mark** a ticket-notched square: a rounded square with two
+- **Name** Perkz. **Mark** a ticket-notched square: a rounded square with two
   semicircular bites on its sides. Works at 16px.
 - **Voice** Warm, plain, a little dry. "Shareholders get treated better."
   Never hype, never "alpha", never price talk.
 - **Relationship to Base** "Built on Base" appears in the footer and on the
   developers page, using the official lockup from brand.base.org and the
-  partnership spacing rules. Base Blue is reserved for that lockup. Perks never
+  partnership spacing rules. Base Blue is reserved for that lockup. Perkz never
   heroes Base Blue as its own colour.
 - **Company logos** Stock icons come from the Coinbase tokenized-stocks API and
   are used only to identify the token. Every page that shows them carries the
-  line "Perks is not affiliated with the companies shown."
+  line "Perkz is not affiliated with the companies shown."
 
 ### 7.3 Colour
 Semantic tokens, defined for light and dark. Contrast AA in both.
@@ -210,8 +210,8 @@ address or basename, network guard, copy, explorer link, disconnect.
 
 ```
 apps/web        Next.js (App Router), React 19, Tailwind 4, wagmi + viem
-contracts       Foundry — PerksRegistry
-packages/sdk    @perks/sdk — verify(), <PerksButton/>, button.js   (planned)
+contracts       Foundry — PerkzRegistry
+packages/sdk    @perkz/sdk — verify(), <PerkzButton/>, button.js   (planned)
 ```
 
 ### 8.1 Data sources
@@ -239,10 +239,10 @@ reset tenure. Position adapters (Aave, Morpho, Aerodrome) are on the roadmap.
    heldDays bucket, iat, exp }`, signed EdDSA. Default lifetime 15 minutes.
 5. Issuers verify with `POST /api/v1/verify` or offline with `/.well-known/jwks.json`.
 
-Trust model, stated plainly: v1 trusts the Perks verifier to read the chain
+Trust model, stated plainly: v1 trusts the Perkz verifier to read the chain
 honestly and to keep the address private. v2 replaces the verifier with a
 storage proof generated in the browser, so the issuer checks a proof against a
-Base block hash and Perks never learns the address.
+Base block hash and Perkz never learns the address.
 
 ### 8.4 Revocation
 - Pass tokens expire quickly.
@@ -251,7 +251,7 @@ Base block hash and Perks never learns the address.
   `membership.revoked`. A grace window is configurable per perk.
 - Onchain, `isMember` reads the live balance, so revocation needs no keeper.
 
-### 8.5 Contract — `PerksRegistry`
+### 8.5 Contract — `PerkzRegistry`
 - `createPerk(token, minShares, minHoldSeconds, metadataURI)` → `perkId`.
 - `claim(perkId, heldSince, deadline, signature)` checks live `balanceOfUI`
   onchain and an EIP-712 attestation of tenure from the verifier, then records a
@@ -288,9 +288,9 @@ revoked_at)`
 - Secrets in environment only. Issuer keys stored hashed.
 - Rate limits per IP and per session on redeem and verify.
 - One-time eligibility notice: tokenized stocks are available only in eligible
-  jurisdictions outside the US; Perks does not sell them.
+  jurisdictions outside the US; Perkz does not sell them.
 - No language implying company endorsement, shareholder rights or votes.
-- No US-targeted trading surfaces; Perks has no trading surface at all.
+- No US-targeted trading surfaces; Perkz has no trading surface at all.
 
 ## 10. Metrics
 Wallets that connected · passes with ≥1 unlocked perk · redemptions · active
