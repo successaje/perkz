@@ -54,6 +54,8 @@ export interface Perk {
   /** Sample perks are illustrative and issued by fictional businesses. */
   sample: boolean;
   ownerAddress?: Address;
+  /** Id of this perk in PerkzRegistry, when it has been put onchain. */
+  onchainId?: number;
   createdAt: string;
 }
 

@@ -1,7 +1,9 @@
 import type { Benefit, Perk } from "@/lib/types";
 
 /**
- * Sample perks. Every issuer here is fictional. They exist to show what a
+ * Sample perks. Every issuer here is fictional. `onchainId` is each perk's id
+ * in PerkzRegistry, assigned by contracts/script/Seed.s.sol, which creates them
+ * in this order on a fresh deployment. They exist to show what a
  * shareholder programme looks like and to exercise each state of the product.
  */
 const created = "2026-11-18T09:00:00Z";
@@ -9,6 +11,7 @@ const created = "2026-11-18T09:00:00Z";
 export const samplePerkz: Perk[] = [
   {
     id: "perk_garage9",
+    onchainId: 1,
     slug: "garage-nine-holders-ten",
     issuer: { id: "iss_garage9", name: "Garage Nine", tagline: "Parts and accessories for electric cars" },
     symbol: "TSLAc",
@@ -29,6 +32,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_tensor",
+    onchainId: 2,
     slug: "tensor-club-earnings-room",
     issuer: { id: "iss_tensor", name: "Tensor Club", tagline: "A reading group for people who own the picks and shovels" },
     symbol: "NVDAc",
@@ -50,6 +54,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_margin",
+    onchainId: 3,
     slug: "margin-notes-annual-letter",
     issuer: { id: "iss_margin", name: "Margin Notes", tagline: "An independent letter on durable businesses" },
     symbol: "AAPLc",
@@ -70,6 +75,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_orbit",
+    onchainId: 4,
     slug: "orbit-room-launch-seats",
     issuer: { id: "iss_orbit", name: "Orbit Room", tagline: "Watch parties for people who look up" },
     symbol: "SPCXc",
@@ -91,6 +97,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_stacks",
+    onchainId: 5,
     slug: "stacks-bookshop-fifteen",
     issuer: { id: "iss_stacks", name: "Stacks", tagline: "A bookshop for people with long time horizons" },
     symbol: "MSTRc",
@@ -110,6 +117,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_feedback",
+    onchainId: 6,
     slug: "feedback-loop-early-access",
     issuer: { id: "iss_feedback", name: "Feedback Loop", tagline: "Tools for people who post for a living" },
     symbol: "METAc",
@@ -130,6 +138,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_search",
+    onchainId: 7,
     slug: "search-party-holder-ama",
     issuer: { id: "iss_search", name: "Search Party", tagline: "A quarterly gathering of curious owners" },
     symbol: "GOOGLc",
@@ -149,6 +158,7 @@ export const samplePerkz: Perk[] = [
   },
   {
     id: "perk_diner",
+    onchainId: 8,
     slug: "blue-screen-diner-dessert",
     issuer: { id: "iss_diner", name: "Blue Screen Diner", tagline: "Comfort food, reliably served" },
     symbol: "MSFTc",
