@@ -36,11 +36,11 @@ const items = [
 
 export function Faq() {
   return (
-    <Accordion.Root type="single" collapsible className="border-t border-line">
+    <Accordion.Root type="single" collapsible defaultValue={items[0].q} className="border-t border-line">
       {items.map((it) => (
         <Accordion.Item key={it.q} value={it.q} className="border-b border-line">
           <Accordion.Header>
-            <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium transition-colors hover:text-ink-2">
+            <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 py-6 text-left text-[18px] font-medium transition-colors hover:text-ink-2">
               {it.q}
               <Plus className="size-5 shrink-0 text-ink-3 transition-transform duration-200 ease-perks group-data-[state=open]:rotate-45" />
             </Accordion.Trigger>
