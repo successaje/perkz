@@ -2,7 +2,7 @@
 
 **Own the stock. Get the perks.**
 
-Live: **[perkz.fun](https://perkz.fun)** · [Explore perks](https://perkz.fun/perks) · [Demo checkout](https://perkz.fun/demo/shop) · [Counter check](https://perkz.fun/scan) · [@perkonbase on X](https://x.com/perkonbase)
+Live: **[perkz.fun](https://perkz.fun)** · [Explore perks](https://perkz.fun/perks) · [Demo checkout](https://perkz.fun/demo/shop) · [Counter check](https://perkz.fun/scan) · [@perkzonbase on X](https://x.com/perkzonbase)
 
 ---
 

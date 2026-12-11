@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   applicationName: "Perkz",
   metadataBase: new URL("https://perkz.fun"),
   openGraph: { siteName: "Perkz", type: "website", url: "https://perkz.fun" },
-  twitter: { card: "summary_large_image", site: "@perkonbase", creator: "@perkonbase" },
+  twitter: { card: "summary_large_image", site: "@perkzonbase", creator: "@perkzonbase" },
 };
 
 export const viewport: Viewport = {
