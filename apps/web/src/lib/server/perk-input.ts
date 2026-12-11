@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import type { Perk, Stock } from "@/lib/types";
+import type { Address, Perk, Stock } from "@/lib/types";
 
 /**
  * What a perk is made from, and how one is built. Shared by the Studio form
@@ -62,7 +62,7 @@ function withoutName(title: string, name: string) {
 export type PerkInput = z.infer<typeof perkInput>;
 
 /** A new live perk, owned by `owner`. Nothing is stored here. */
-export function buildPerk(v: PerkInput, stock: Stock, owner: string): Perk {
+export function buildPerk(v: PerkInput, stock: Stock, owner: Address): Perk {
   const id = `perk_${randomUUID().replace(/-/g, "").slice(0, 10)}`;
   return {
     id,

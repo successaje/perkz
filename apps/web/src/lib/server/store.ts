@@ -17,7 +17,22 @@ interface Data {
   redemptions: Redemption[];
   /** Issuer logos as data URLs, kept out of the perk record so listings stay small. */
   logos: Record<string, string>;
+  drafts: Draft[];
 }
+
+/** A perk someone (usually an AI agent) prepared for a person to approve. Never public. */
+export interface Draft {
+  id: string;
+  /** Validated perk input, benefit included. */
+  input: unknown;
+  /** Who asked, hashed, for rate limiting only. */
+  from: string;
+  status: "pending" | "published";
+  perkSlug?: string;
+  createdAt: string;
+}
+
+export const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 // ───────────── Postgres ─────────────
 
@@ -54,6 +69,15 @@ async function db() {
     )`;
     await q`create index if not exists perks_owner_idx on perks (lower(owner_address))`;
     await q`alter table perks add column if not exists logo text`;
+    await q`create table if not exists drafts (
+      id text primary key,
+      input jsonb not null,
+      sender text not null,
+      status text not null default 'pending',
+      perk_slug text,
+      created_at timestamptz not null default now()
+    )`;
+    await q`create index if not exists drafts_sender_idx on drafts (sender, created_at)`;
   })();
   await globalThis.__perkzSchema;
   return q;
@@ -74,7 +98,7 @@ const toRedemption = (r: RedemptionRow): Redemption => ({
 // ───────────── File ─────────────
 
 const FILE = path.join(process.cwd(), ".data", "store.json");
-const empty: Data = { perks: [], benefits: {}, redemptions: [], logos: {} };
+const empty: Data = { perks: [], benefits: {}, redemptions: [], logos: {}, drafts: [] };
 
 async function read(): Promise<Data> {
   try {
@@ -219,4 +243,67 @@ export async function listRedemptions(perkIds: string[]) {
   }
   const data = await read();
   return data.redemptions.filter((r) => perkIds.includes(r.perkId));
+}
+
+// ───────────── Drafts ─────────────
+
+type DraftRow = { id: string; input: unknown; sender: string; status: Draft["status"]; perk_slug: string | null; created_at: Date };
+const toDraft = (r: DraftRow): Draft => ({
+  id: r.id,
+  input: r.input,
+  from: r.sender,
+  status: r.status,
+  perkSlug: r.perk_slug ?? undefined,
+  createdAt: new Date(r.created_at).toISOString(),
+});
+const fresh = (d: Draft) => d.status === "published" || Date.now() - new Date(d.createdAt).getTime() < DRAFT_TTL_MS;
+
+export async function createDraft(draft: Draft) {
+  if (pgEnabled()) {
+    const q = await db();
+    await q`delete from drafts where status = 'pending' and created_at < now() - interval '7 days'`;
+    await q`insert into drafts (id, input, sender) values (${draft.id}, ${q.json(draft.input as never)}, ${draft.from})`;
+    return;
+  }
+  const data = await read();
+  data.drafts = [draft, ...data.drafts.filter(fresh)];
+  await write(data);
+}
+
+/** How many drafts this sender made in the last hour. */
+export async function countRecentDrafts(from: string): Promise<number> {
+  if (pgEnabled()) {
+    const q = await db();
+    return (await q<{ n: number }[]>`select count(*)::int as n from drafts where sender = ${from} and created_at > now() - interval '1 hour'`)[0].n;
+  }
+  const hourAgo = Date.now() - 60 * 60 * 1000;
+  return (await read()).drafts.filter((d) => d.from === from && new Date(d.createdAt).getTime() > hourAgo).length;
+}
+
+export async function getDraft(id: string): Promise<Draft | undefined> {
+  let draft: Draft | undefined;
+  if (pgEnabled()) {
+    const q = await db();
+    const row = (await q<DraftRow[]>`select * from drafts where id = ${id}`)[0];
+    draft = row ? toDraft(row) : undefined;
+  } else {
+    draft = (await read()).drafts.find((d) => d.id === id);
+  }
+  return draft && fresh(draft) ? draft : undefined;
+}
+
+/** Marks a pending draft published. Returns false if someone else got there first. */
+export async function publishDraft(id: string, perkSlug: string): Promise<boolean> {
+  if (pgEnabled()) {
+    const q = await db();
+    const rows = await q`update drafts set status = 'published', perk_slug = ${perkSlug} where id = ${id} and status = 'pending' returning id`;
+    return rows.length === 1;
+  }
+  const data = await read();
+  const draft = data.drafts.find((d) => d.id === id && d.status === "pending");
+  if (!draft) return false;
+  draft.status = "published";
+  draft.perkSlug = perkSlug;
+  await write(data);
+  return true;
 }
