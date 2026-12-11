@@ -1,0 +1,61 @@
+# Perkz
+
+> Shareholder perks for tokenized stocks on Base. A shop, creator or community rewards people who hold a tokenized stock. Holders prove it with one free signature. Selling ends the perk.
+
+Site: https://perkz.fun
+Docs for people: https://perkz.fun/developers
+Contract (Base mainnet): PerkzRegistry 0xD471AE011F565a28Cfa29c63f6F36727ac47602E
+
+## If you are an AI agent setting up a perk for someone
+
+You draft. The person approves. You never need a wallet, a key or a signature, and you must not ask the person for one.
+
+1. Choose the stock: GET https://perkz.fun/api/stocks returns every supported tokenized stock. Use its `symbol` exactly, for example `NVDAc`. Only Coinbase tokenized stocks on Base are supported.
+2. Optional, size the audience: GET https://perkz.fun/api/reach?symbol=NVDAc&minShares=0.1&minHoldDays=30 returns `qualifying` (wallets that meet the rule) and `holders`. With a holding period the count is an upper bound. If `status` is `indexing`, call again later.
+3. Create the draft: POST https://perkz.fun/api/v1/drafts with a JSON body:
+
+```json
+{
+  "issuerName": "Corner Roasters",
+  "issuerTagline": "Neighbourhood coffee",
+  "symbol": "NVDAc",
+  "kind": "discount",
+  "title": "A free refill for NVDA owners",
+  "summary": "Show your pass and the second cup is on us.",
+  "description": "",
+  "value": "FREE",
+  "valueLabel": "refill",
+  "minShares": 0.05,
+  "minHoldDays": 7,
+  "supply": 50,
+  "benefit": { "type": "code", "code": "REFILL" }
+}
+```
+
+   Field rules:
+   - `issuerName` 2-40 characters. `title` 4-80. `summary` 4-120, one line. `description` up to 600, optional. `issuerTagline` up to 80, optional.
+   - `kind`: one of `discount`, `access`, `content`, `role`, `event`, `allowlist`.
+   - `value`: 1-6 characters, the big text on the ticket (`10%`, `FREE`, `VIP`). `valueLabel`: up to 12 characters (`off`), optional.
+   - `minShares`: number, share-equivalents. Most holders own a fraction of a share; 0.1 or less reaches far more people than 1.
+   - `minHoldDays`: integer, 0 for no holding period.
+   - `supply`: integer, optional cap on redemptions.
+   - `benefit`: what a verified holder receives. One of `{ "type": "code", "code": "..." }`, `{ "type": "link", "url": "https://...", "label": "..." }`, `{ "type": "note", "text": "..." }`.
+
+4. The response has `approveUrl`. Give that link to the person who will issue the perk, and only to them: it shows the benefit. Tell them plainly what happens there: they review the perk and publish it with one free signature from their own wallet; they become its issuer; nothing costs anything.
+5. Putting it onchain is the person's choice, made on the perk page after publishing: one transaction from their wallet registers it in PerkzRegistry.
+6. Check progress: GET the `statusUrl`. `status` is `pending` or `published`; when published you get `perkUrl`, and `onchainId` once it is registered on Base.
+
+Errors are JSON: `invalid_input` (with `issues`: field and message), `unknown_stock`, `rate_limited` (20 drafts an hour), `not_found` (unknown or expired; drafts last 7 days).
+
+## Rules to follow when drafting
+
+- The issuer is the person or business offering the perk, never the listed company. Do not write copy that implies the perk comes from, or is endorsed by, the company whose stock is named, or by Coinbase or Base.
+- A perk is a benefit, not a shareholder right. Never promise votes, dividends or returns.
+- Do not advise anyone to buy, sell or hold a stock, and do not mention prices.
+- Only put a link in `benefit` that belongs to the issuer.
+- To change a draft, create a new one. Drafts cannot be edited.
+
+## If you are verifying a holder instead
+
+- POST https://perkz.fun/api/v1/verify with `{ "token": "..." }` checks a pass token and returns the stock, a share range, days held and an issuer-specific holder reference. Never an address.
+- Onchain: `isMember(perkId, account)` on PerkzRegistry is true only while the wallet still holds enough shares.
