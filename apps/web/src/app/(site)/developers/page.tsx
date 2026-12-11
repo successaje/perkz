@@ -29,6 +29,7 @@ const nav: NavGroup[] = [
       { id: "verify", label: "Verify a proof" },
       { id: "counter", label: "Counter check" },
       { id: "pass-token", label: "Pass token" },
+      { id: "agents", label: "For AI agents" },
     ],
   },
   {
@@ -41,6 +42,8 @@ const nav: NavGroup[] = [
       { id: "ep-holdings", label: "Holdings", method: "GET" },
       { id: "ep-reach", label: "Reach", method: "GET" },
       { id: "ep-jwks", label: "Signing keys", method: "GET" },
+      { id: "ep-draft", label: "Draft a perk", method: "POST" },
+      { id: "ep-draft-status", label: "Draft status", method: "GET" },
       { id: "errors", label: "Errors" },
     ],
   },
@@ -132,6 +135,39 @@ const tokenPayload = `// Header
   "heldDays": 41,
   "iat": 1796915635,
   "exp": 1796916535
+}`;
+
+const draftCurl = `curl -X POST ${BASE}/api/v1/drafts \\
+  -H "content-type: application/json" \\
+  -d '{
+    "issuerName": "Corner Roasters",
+    "symbol": "NVDAc",
+    "kind": "discount",
+    "title": "A free refill for NVDA owners",
+    "summary": "Show your pass and the second cup is on us.",
+    "value": "FREE",
+    "valueLabel": "refill",
+    "minShares": 0.05,
+    "minHoldDays": 7,
+    "supply": 50,
+    "benefit": { "type": "code", "code": "REFILL" }
+  }'`;
+
+const draftResponse = `{
+  "id": "draft_BlgGgmhfbgzFQGPEXvwpibZa",
+  "status": "pending",
+  "approveUrl": "${BASE}/studio/approve/draft_BlgGgmhfbgzFQGPEXvwpibZa",
+  "statusUrl": "${BASE}/api/v1/drafts/draft_BlgGgmhfbgzFQGPEXvwpibZa",
+  "expiresAt": "2026-12-18T10:00:00.000Z"
+}`;
+
+const draftStatusResponse = `{
+  "id": "draft_BlgGgmhfbgzFQGPEXvwpibZa",
+  "status": "published",
+  "perk": { "issuerName": "Corner Roasters", "title": "A free refill for NVDA owners", "symbol": "NVDAc", "minShares": 0.05, "minHoldDays": 7 },
+  "perkUrl": "${BASE}/perks/corner-roasters-a-free-refill-for-nvda-owners-1f64",
+  "onchainId": null,
+  "live": true
 }`;
 
 const solidity = `interface IPerkzRegistry {
@@ -382,6 +418,39 @@ export default function DevelopersPage() {
             </p>
           </div>
 
+          <DocSection id="agents" eyebrow="Guide" title="For AI agents">
+            <p>
+              An assistant can set up a perk for someone without ever holding a wallet. The agent drafts; the person
+              approves. Nothing is published, and nothing goes onchain, until a person opens the link and signs with
+              their own wallet.
+            </p>
+            <ol className="list-decimal space-y-2 pl-5">
+              <li>
+                Pick a stock from <Inline>GET /api/stocks</Inline> and, if useful, size the audience with{" "}
+                <Inline>GET /api/reach</Inline>.
+              </li>
+              <li>
+                Send the perk to <Inline>POST /api/v1/drafts</Inline>. You get back an <Inline>approveUrl</Inline>.
+              </li>
+              <li>
+                Give that link to the person. They see the whole perk, including what holders will receive, and publish
+                it with one free signature. They become its issuer.
+              </li>
+              <li>
+                On the perk page they can register it in PerkzRegistry with one transaction. Poll{" "}
+                <Inline>statusUrl</Inline> to see <Inline>published</Inline>, and later an <Inline>onchainId</Inline>.
+              </li>
+            </ol>
+            <Callout>
+              The approval link is the only key to a draft. Send it only to the person who will issue the perk. A
+              plain-text version of this guide for agents is at{" "}
+              <a href="/llms.txt" className="underline underline-offset-2">
+                /llms.txt
+              </a>
+              .
+            </Callout>
+          </DocSection>
+
           <Endpoint
             id="ep-verify"
             method="POST"
@@ -564,6 +633,53 @@ export default function DevelopersPage() {
     { "kty": "OKP", "crv": "Ed25519", "x": "...", "kid": "perkz-1", "use": "sig", "alg": "EdDSA" }
   ]
 }`}
+          />
+
+          <Endpoint
+            id="ep-draft"
+            method="POST"
+            path="/api/v1/drafts"
+            summary="Prepare a perk for a person to approve. Creates nothing public. Drafts expire after seven days; at most 20 an hour per caller."
+            params={{
+              title: "Body",
+              rows: [
+                { name: "issuerName", type: "string", required: true, description: "Who offers the perk. 2 to 40 characters." },
+                { name: "symbol", type: "string", required: true, description: "A symbol from /api/stocks, for example NVDAc." },
+                { name: "kind", type: "string", required: true, description: "discount, access, content, role, event or allowlist." },
+                { name: "title", type: "string", required: true, description: "4 to 80 characters." },
+                { name: "summary", type: "string", required: true, description: "One line. 4 to 120 characters." },
+                { name: "value", type: "string", required: true, description: "The big text on the ticket stub, up to 6 characters. For example 10% or FREE." },
+                { name: "valueLabel", type: "string", description: "Small text under it, up to 12 characters. For example off." },
+                { name: "minShares", type: "number", required: true, description: "Minimum share-equivalents a holder needs." },
+                { name: "minHoldDays", type: "integer", required: true, description: "Minimum days held at that level. 0 for none." },
+                { name: "supply", type: "integer", description: "Limit on total redemptions." },
+                { name: "benefit", type: "object", required: true, description: "What verified holders receive: { type: \"code\", code } or { type: \"link\", url, label } or { type: \"note\", text }." },
+                { name: "issuerTagline, description", type: "string", description: "Optional extra copy." },
+              ],
+            }}
+            returns={[
+              { name: "id", type: "string", description: "The draft's id." },
+              { name: "approveUrl", type: "string", description: "Give this to the person who will issue the perk." },
+              { name: "statusUrl", type: "string", description: "Poll this to learn when it is published." },
+              { name: "expiresAt", type: "string", description: "When an unapproved draft is discarded." },
+            ]}
+            samples={[{ label: "cURL", code: draftCurl }]}
+            response={draftResponse}
+          />
+
+          <Endpoint
+            id="ep-draft-status"
+            method="GET"
+            path="/api/v1/drafts/{id}"
+            summary="Where a draft stands. The benefit itself is never returned."
+            returns={[
+              { name: "status", type: "pending | published", description: "Whether a person has approved it." },
+              { name: "perkUrl", type: "string", description: "The live perk, once published." },
+              { name: "onchainId", type: "number | null", description: "Its id in PerkzRegistry, once the issuer has registered it on Base." },
+              { name: "live", type: "boolean", description: "False if the issuer has paused or ended it." },
+            ]}
+            samples={[{ label: "cURL", code: `curl ${BASE}/api/v1/drafts/draft_BlgGgmhfbgzFQGPEXvwpibZa` }]}
+            response={draftStatusResponse}
           />
 
           <DocSection id="errors" eyebrow="Reference" title="Errors">
