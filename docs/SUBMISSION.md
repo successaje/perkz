@@ -111,6 +111,7 @@ Holders of tokenized stocks, and the shops, creators and communities who want th
 - A holder index over every transfer of ten tokenized stocks (about 22.6 million transfers), reconciled against reported supply.
 - First real perk, published from Studio on 10 Dec 2026: "10% off at Turkey Republic, for as long as you hold", for holders of 0.1+ NVDAc (1,943 wallets qualified at publication). https://perkz.fun/perks/turkey-republic-10-off-at-turkey-republic-for-as-2a-7
 - First holder claim onchain, 10 Dec 2026: "Founding Holder", open to the first hundred holders of 0.01+ NVDAc, claimed by our own wallet holding 0.023 NVDAc. isMember() now returns true for it and will turn false if the shares are sold. https://perkz.fun/perks/perkz-founding-holder-one-of-the-first-1d50
+- Agent-drafted perks, 11 Dec 2026: an AI agent can draft a perk through one endpoint; a person reviews it and publishes from their own wallet. The agent never holds a key. https://perkz.fun/llms.txt
 - The other eight perks shown are samples from fictional issuers, labelled as such.
 
 (iv) How tokenized stocks are used

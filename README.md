@@ -42,6 +42,7 @@ only the company on the certificate.
 | **Holders** | A pass showing every stock they hold, how long they've held it, and what it unlocks. One signature to redeem. No gas, no transaction, nothing moves. |
 | **Shops, creators, communities** | A three-minute builder: pick a stock, set a minimum holding and holding time, attach a benefit. A live count of how many wallets qualify before they publish. |
 | **Developers** | One script tag for an "I'm a shareholder" button, one endpoint to verify the proof, and an onchain view any contract can read. |
+| **AI agents** | One endpoint to draft a perk for someone. The person reviews it and publishes from their own wallet; the agent never holds a key. See [/llms.txt](https://perkz.fun/llms.txt). |
 
 Three things make it more than a token gate:
 
@@ -152,6 +153,7 @@ Known limits, also stated plainly:
 | QR "show to staff" mode and counter check | Shopify and Discord integrations, wallet passes, alerts |
 | Perk builder with templates, optional logo and a live "who qualifies" count | Legal review of the terms, privacy policy and disclosures |
 | Studio: publish, pause, cap, end, register onchain | |
+| Agent-drafted perks: draft by API, approve and publish from your wallet | |
 | A real onchain claim: [first stamp on Base](https://basescan.org/tx/0x703b59487fbadc735bb46b9dafaf95b59a7d1d2fe5fdb32ad21dfe0ad733f1f0), 10 Dec 2026 | |
 | Postgres storage, deployed on Vercel | |
 
