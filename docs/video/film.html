@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Perkz launch film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Martian+Mono:wght@400;500&display=block"
+  rel="stylesheet"
+/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #0a0b0d; --paper: #fafaf8; --lime: #c6f24e; --mute: #8a909c; --ink2: #5b616e; --line: #e6e6e1; }
+  html, body { background: #000; overflow: hidden; height: 100%; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+    font-family: "Bricolage Grotesque", sans-serif; -webkit-font-smoothing: antialiased; background: var(--ink); }
+  .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .ink { background: var(--ink); color: var(--paper); } .paper { background: var(--paper); color: var(--ink); }
+  .abs { position: absolute; }
+  .d { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  .i { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+  .m { font-family: "Martian Mono", monospace; letter-spacing: 0.02em; }
+  .eb { font-family: "Martian Mono", monospace; font-size: 19px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .g { position: absolute; left: -10%; top: 0; width: 120%; height: 100%; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.06em 0.2em; margin: -0.08em -0.06em -0.2em; }
+  .wi { display: inline-block; will-change: transform; }
+  .wipe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 50; display: none; }
+
+  /* The ticket */
+  .ticket { position: relative; display: flex; background: #fff; color: var(--ink); border-radius: 26px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+  .ticket .l { padding: 34px 36px; flex: 1; }
+  .ticket .r { width: 210px; background: var(--lime); border-radius: 0 26px 26px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 3px dashed rgba(10,11,13,.25); }
+  .ticket .n { position: absolute; width: 34px; height: 34px; border-radius: 50%; right: 193px; background: var(--ink); }
+  .pill { display: inline-flex; align-items: center; border: 1.5px solid rgba(10,11,13,.18); border-radius: 99px; padding: 6px 14px; font-family: "Martian Mono", monospace; font-size: 15px; }
+  .av { width: 44px; height: 44px; border-radius: 28%; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+  .stamp { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--ink); display: flex; align-items: center; justify-content: center; background: var(--lime); }
+  .stamp:before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1.5px dashed var(--ink); }
+
+  /* The Mac */
+  #mac { position: absolute; left: 0; top: 0; width: 1340px; height: 912px; transform-origin: 0 0; will-change: transform; }
+  #mac .lid { position: absolute; left: 18px; top: 0; width: 1304px; height: 888px; background: #0c0c0e; border-radius: 26px 26px 6px 6px; padding: 12px; box-shadow: 0 0 0 2px #2b2c30, 0 60px 120px -40px rgba(0,0,0,.55); }
+  #mac .notch { position: absolute; left: 50%; top: 0; width: 150px; height: 14px; margin-left: -75px; background: #0c0c0e; border-radius: 0 0 10px 10px; z-index: 3; }
+  #mac .base { position: absolute; left: 0; top: 888px; width: 1340px; height: 22px; background: linear-gradient(#d9dadd, #a9abb0 70%, #7d7f85); border-radius: 3px 3px 18px 18px; }
+  #mac .base:after { content: ""; position: absolute; left: 50%; top: 0; width: 190px; height: 9px; margin-left: -95px; background: #9a9ca2; border-radius: 0 0 10px 10px; }
+  .chrome { position: relative; width: 1280px; height: 864px; border-radius: 14px 14px 2px 2px; overflow: hidden; background: #fff; }
+  .tabs { height: 30px; background: #dfe1e5; display: flex; align-items: flex-end; padding-left: 14px; gap: 7px; }
+  .tabs i { width: 11px; height: 11px; border-radius: 50%; margin-bottom: 9px; display: block; }
+  .tab span { white-space: nowrap; overflow: hidden; }
+  .tab { margin-left: 12px; height: 24px; background: #fff; border-radius: 8px 8px 0 0; padding: 0 12px; display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #333; width: 220px; }
+  .bar { height: 34px; background: #fff; border-bottom: 1px solid #e4e4e0; display: flex; align-items: center; gap: 12px; padding: 0 14px; color: #777; font-size: 15px; }
+  .url { flex: 1; height: 24px; border-radius: 12px; background: #f0f1f3; display: flex; align-items: center; padding: 0 12px; font-size: 12.5px; color: #222; gap: 7px; }
+  .vp { position: absolute; left: 0; top: 64px; width: 1440px; height: 900px; transform: scale(0.88889); transform-origin: 0 0; overflow: hidden; background: var(--paper); }
+  .vp img, .ph img { position: absolute; left: 0; top: 0; display: block; will-change: transform, opacity; }
+  .vp img { width: 1440px; } .ph img { width: 390px; }
+  .cursor { position: absolute; left: 0; top: 0; z-index: 9; width: 30px; height: 30px; }
+  .ring { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid var(--ink); z-index: 8; opacity: 0; }
+
+  /* Captions */
+  #cap { position: absolute; left: 0; right: 0; top: 944px; text-align: center; z-index: 20; }
+  #capIn { display: inline-flex; align-items: center; gap: 22px; background: var(--ink); color: var(--paper); border-radius: 99px; padding: 20px 38px 20px 30px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5), 0 0 0 1.5px rgba(255,255,255,.08); white-space: nowrap; }
+  #cap .eb { font-size: 14px; color: var(--ink); background: var(--lime); border-radius: 99px; padding: 9px 16px; letter-spacing: 0.14em; }
+  #cap .t { font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+  #cap .t b { font-weight: 500; color: var(--lime); }
+
+  /* The phones */
+  .phone { position: absolute; left: 0; top: 0; width: 375px; height: 784px; border-radius: 58px; background: #0c0c0e; padding: 12px; box-shadow: 0 0 0 2px #3a3b40, 0 0 0 5px #17181b, 0 60px 110px -40px rgba(0,0,0,.6); transform-origin: 50% 50%; will-change: transform; }
+  .ph { position: relative; width: 390px; height: 844px; transform: scale(0.9); transform-origin: 0 0; overflow: hidden; border-radius: 51px; background: var(--paper); }
+  .island { position: absolute; left: 50%; top: 22px; width: 104px; height: 30px; margin-left: -52px; border-radius: 16px; background: #0c0c0e; z-index: 6; }
+  .touch { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(10,11,13,.28); border: 2px solid rgba(255,255,255,.7); z-index: 7; opacity: 0; }
+  .cam { position: absolute; inset: 0; background: #111; overflow: hidden; opacity: 0; }
+  .cam .qr { position: absolute; left: 39px; top: 222px; width: 312px; height: 312px; border-radius: 26px; overflow: hidden; background: #fff; }
+  .cam .qr img { position: absolute; width: 390px; left: -39px; top: -279px; }
+  .cam .br { position: absolute; width: 46px; height: 46px; border: 5px solid var(--lime); }
+  .cam .beam { position: absolute; left: 24px; width: 342px; height: 4px; border-radius: 2px; background: var(--lime); box-shadow: 0 0 24px 6px rgba(198,242,78,.6); }
+
+  .term { position: absolute; width: 700px; border-radius: 20px; background: #101114; color: #e9e9e4; box-shadow: 0 50px 100px -40px rgba(0,0,0,.7), 0 0 0 1.5px #2a2c31; overflow: hidden; }
+  .term .hd { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: #17181c; font-size: 14px; color: #8a909c; }
+  .term .hd i { width: 12px; height: 12px; border-radius: 50%; background: #34363c; display: block; }
+  .term pre { font-family: "Martian Mono", monospace; font-size: 17px; line-height: 1.75; padding: 24px 26px 30px; white-space: pre-wrap; min-height: 330px; }
+  .fact { display: flex; align-items: baseline; gap: 22px; font-size: 34px; letter-spacing: -0.015em; padding: 22px 0; border-top: 1.5px solid var(--line); }
+  .fact .eb { width: 170px; color: var(--mute); font-size: 15px; flex: none; }
+</style>
+
+<div id="stage">
+  <!-- 1 · Logo -->
+  <section class="scene ink" id="s1">
+    <div class="g" data-g="perkz-open" data-n="34" style="color: var(--lime); opacity: 0.16"></div>
+    <div class="abs" style="inset: 0; background: radial-gradient(70% 70% at 50% 50%, rgba(10,11,13,.2), rgba(10,11,13,.95))"></div>
+    <div class="abs" id="lockup" style="left: 0; top: 400px; width: 1920px; height: 240px">
+      <div class="abs" id="markBox" style="top: 10px; width: 220px; height: 220px">
+        <svg viewBox="0 0 32 32" width="220" height="220" style="overflow: visible">
+          <path id="markBody" fill="#C6F24E" d="M8 2h16a6 6 0 0 1 6 6v3.2a4.8 4.8 0 0 0 0 9.6V24a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-3.2a4.8 4.8 0 0 0 0-9.6V8a6 6 0 0 1 6-6Z" />
+          <path class="dash" d="M16 9v2.2" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" />
+          <path class="dash" d="M16 14.9v2.2" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" />
+          <path class="dash" d="M16 20.8V23" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="abs" id="wordClip" style="top: 0; height: 240px; overflow: hidden">
+        <div id="word" style="font-weight: 700; font-size: 212px; letter-spacing: -0.055em; line-height: 232px; white-space: nowrap">perkz</div>
+      </div>
+    </div>
+    <div class="abs d" id="s1tag" data-w style="left: 0; right: 0; top: 690px; text-align: center; font-size: 50px; font-weight: 500">Shareholder perks for tokenized stocks</div>
+    <div class="abs eb" id="s1eb" style="left: 0; right: 0; top: 786px; text-align: center; color: #9a9da3">Live on Base &nbsp;·&nbsp; perkz.fun</div>
+  </section>
+
+  <!-- 2 · Why -->
+  <section class="scene paper" id="s2">
+    <div class="g" data-g="perkz-why" data-n="30" style="color: var(--ink); opacity: 0.055"></div>
+    <div class="abs" id="s2a" style="left: 150px; top: 330px">
+      <div class="d" id="s2l1" data-w style="font-size: 104px">You can own a piece</div>
+      <div class="d" id="s2l2" data-w style="font-size: 104px; margin-top: 6px">of a company for years.</div>
+      <div class="i" id="s2l3" data-w style="font-size: 104px; margin-top: 26px; color: var(--ink2)">It will never learn your name.</div>
+    </div>
+    <div class="abs" id="s2b" style="left: 150px; right: 150px; top: 190px">
+      <div class="eb" id="s2eb" style="color: var(--ink2)">Onchain, a shop can finally check &nbsp;·&nbsp; read from Base, 10 Dec 2026</div>
+      <div style="display: flex; gap: 60px; margin-top: 70px">
+        <div class="num" style="flex: 0.8"><div class="d" style="font-size: 190px" data-count="236">0</div><div style="font-size: 31px; color: var(--ink2); margin-top: 18px; line-height: 1.3">tokenized stocks<br />Perkz reads on Base</div></div>
+        <div class="num" style="flex: 1.3"><div class="d" style="font-size: 190px" data-count="18635">0</div><div style="font-size: 31px; color: var(--ink2); margin-top: 18px; line-height: 1.3">wallets hold tokenized<br />NVIDIA alone</div></div>
+        <div class="num" style="flex: 1"><div class="d" style="font-size: 190px"><span data-count="4181" style="display: inline-block; line-height: 0.9; background: var(--lime); border-radius: 22px; padding: 4px 18px 16px; margin: -4px 0 -16px -18px">0</span></div><div style="font-size: 31px; color: var(--ink2); margin-top: 18px; line-height: 1.3">of them already qualify<br />for a live perk</div></div>
+      </div>
+      <div class="i" id="s2l4" data-w style="font-size: 68px; margin-top: 100px">Every one of them can be treated like an owner.</div>
+    </div>
+  </section>
+
+  <!-- 3 · The line -->
+  <section class="scene ink" id="s3">
+    <div class="g" data-g="perkz-launch" data-n="34" style="color: var(--lime); opacity: 0.17"></div>
+    <div class="abs" style="inset: 0; background: radial-gradient(120% 90% at 20% 30%, rgba(10,11,13,.9), rgba(10,11,13,.35))"></div>
+    <div class="abs" style="left: 130px; top: 270px">
+      <div class="d" id="s3l1" data-w style="font-size: 142px">Own the stock.</div>
+      <div class="i" id="s3l2" data-w style="font-size: 142px; color: var(--lime); margin-top: 8px">Get the perks.</div>
+      <div id="s3sub" style="font-size: 36px; line-height: 1.4; color: #c9ccd1; margin-top: 54px; max-width: 760px">Perkz turns the shares in your wallet into a membership card that shops and communities honour.</div>
+    </div>
+    <div class="abs" id="s3ticket" style="left: 1090px; top: 400px; width: 660px">
+      <div class="ticket" style="width: 660px">
+        <div class="l">
+          <div style="display: flex; align-items: center; gap: 12px"><span class="av">GN</span><span style="font-size: 20px; font-weight: 500; white-space: nowrap">Garage Nine</span><span class="pill" style="margin-left: auto; white-space: nowrap">TSLA holders</span></div>
+          <div class="d" style="font-size: 38px; margin-top: 22px; line-height: 1.06">10% off everything,<br />for as long as you hold</div>
+          <div class="m" style="font-size: 15px; color: #6b6e75; margin-top: 18px; white-space: nowrap">0.1+ shares · held 30 days &nbsp;<span style="color: #2f7d32">✓ Unlocked</span></div>
+        </div>
+        <div class="r"><div class="d" style="font-size: 76px">10%</div><div class="m" style="font-size: 16px; letter-spacing: 0.2em; margin-top: 6px">OFF</div></div>
+        <span class="n" style="top: -17px"></span><span class="n" style="bottom: -17px"></span>
+      </div>
+      <div class="stamp" id="s3stamp" style="right: -54px; bottom: -66px"><svg viewBox="0 0 16 16" width="70" height="70"><path d="M3.2 8.4l3.1 3.1 6.4-6.8" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+    </div>
+    <div class="abs m" style="left: 130px; bottom: 70px; font-size: 18px; color: #7d8088">Garage Nine is a sample issuer.</div>
+  </section>
+
+  <!-- 4 + 6 · The Mac -->
+  <section class="scene paper" id="s4" style="perspective: 2400px">
+    <div class="g" data-g="perkz-mac" data-n="28" style="color: var(--ink); opacity: 0.05"></div>
+    <div id="mac">
+      <div class="lid">
+        <div class="notch"></div>
+        <div class="chrome">
+          <div class="tabs"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i>
+            <div class="tab"><svg viewBox="0 0 32 32" width="13" height="13"><path fill="#0A0B0D" d="M8 2h16a6 6 0 0 1 6 6v3.2a4.8 4.8 0 0 0 0 9.6V24a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-3.2a4.8 4.8 0 0 0 0-9.6V8a6 6 0 0 1 6-6Z" /></svg><span>Perkz · Own the stock. Get the perks.</span></div></div>
+          <div class="bar"><span>‹</span><span style="opacity: 0.4">›</span><span style="font-size: 13px">↻</span>
+            <div class="url"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" fill="none" stroke="#555" stroke-width="1.6" /></svg><span id="url">perkz.fun</span></div><span style="font-size: 13px">⋮</span></div>
+          <div class="vp" id="vp">
+            <img data-p="home" src="shots/d-home-top.jpg" />
+            <img data-p="pass" src="shots/d-pass.jpg" />
+            <img data-p="perks" src="shots/d-perks-full.jpg" />
+            <img data-p="perk" src="shots/d-perk.jpg" />
+            <img data-p="checking" src="shots/d-perk-checking.jpg" />
+            <img data-p="done" src="shots/d-perk-done.jpg" />
+            <img data-p="issuer" src="shots/d-perk-issuer-sees.jpg" />
+            <img data-p="studio" src="shots/d-studio.jpg" />
+            <img data-p="approve" src="shots/d-approve.jpg" />
+            <div class="ring" id="ring"></div>
+            <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.9 3.7 7-2.6 1.3-3.6-7L5 20.5z" fill="#0A0B0D" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" /></svg>
+          </div>
+        </div>
+      </div>
+      <div class="base"></div>
+    </div>
+    <div class="term" id="term" style="left: 90px; top: 250px">
+      <div class="hd"><i></i><i></i><i></i><span style="margin-left: 10px">your AI agent</span></div>
+      <pre id="termText"></pre>
+    </div>
+    <div id="cap"><div id="capIn"><div class="eb" id="capEb"></div><div class="t" id="capT"></div></div></div>
+  </section>
+
+  <!-- 5 · The phones -->
+  <section class="scene ink" id="s5">
+    <div class="g" data-g="perkz-phone" data-n="34" style="color: var(--lime); opacity: 0.14"></div>
+    <div class="abs" style="inset: 0; background: radial-gradient(90% 90% at 75% 50%, rgba(10,11,13,.25), rgba(10,11,13,.92))"></div>
+    <div class="abs" style="left: 130px; top: 300px; width: 760px">
+      <div class="eb" id="s5eb" style="color: #9a9da3">At the counter</div>
+      <div id="s5h1" class="abs" style="top: 60px"><div class="d" data-w id="s5a1" style="font-size: 108px">In a shop,</div><div class="i" data-w id="s5a2" style="font-size: 108px; color: var(--lime); margin-top: 6px">show the code.</div></div>
+      <div id="s5h2" class="abs" style="top: 60px"><div class="d" data-w id="s5b1" style="font-size: 96px">Staff scan it with</div><div class="i" data-w id="s5b2" style="font-size: 96px; color: var(--lime); margin-top: 6px">any phone camera.</div></div>
+      <div id="s5h3" class="abs" style="top: 60px"><div class="d" data-w id="s5c1" style="font-size: 150px">Valid.</div><div id="s5c2" style="font-size: 36px; line-height: 1.4; color: #c9ccd1; margin-top: 30px; width: 700px">No app to install. No account. The shop never sees a wallet address or a balance.</div></div>
+    </div>
+    <div class="phone" id="ph1">
+      <div class="island"></div>
+      <div class="ph">
+        <img data-p="mdone" src="shots/m-perk-done-full.jpg" />
+        <img data-p="mstaff" src="shots/m-staff.jpg" />
+        <div class="touch" id="touch"></div>
+      </div>
+    </div>
+    <div class="phone" id="ph2">
+      <div class="island"></div>
+      <div class="ph">
+        <img data-p="midle" src="shots/m-scan-idle.jpg" />
+        <div class="cam" id="cam">
+          <div class="qr"><img src="shots/m-staff.jpg" /></div>
+          <div class="br" style="left: 22px; top: 205px; border-right: 0; border-bottom: 0; border-radius: 20px 0 0 0"></div>
+          <div class="br" style="right: 22px; top: 205px; border-left: 0; border-bottom: 0; border-radius: 0 20px 0 0"></div>
+          <div class="br" style="left: 22px; top: 505px; border-right: 0; border-top: 0; border-radius: 0 0 0 20px"></div>
+          <div class="br" style="right: 22px; top: 505px; border-left: 0; border-top: 0; border-radius: 0 0 20px 0"></div>
+          <div class="beam" id="beam"></div>
+          <div class="abs m" style="left: 0; right: 0; top: 610px; text-align: center; color: #cfd2d8; font-size: 13px; letter-spacing: 0.14em">CHECKING THE PROOF</div>
+        </div>
+        <img data-p="mvalid" src="shots/m-scan-valid.jpg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Base -->
+  <section class="scene" id="s7" style="background: #fff; color: var(--ink)">
+    <div class="abs eb" id="s7eb" style="left: 0; right: 0; top: 250px; text-align: center; color: var(--ink2)">Built on</div>
+    <img class="abs" id="baseLogo" src="shots/basemark-blue.svg" style="left: 0; top: 0; width: 620px; transform-origin: 0 0" />
+    <div class="abs" id="s7facts" style="left: 900px; top: 225px; width: 880px">
+      <div class="d" data-w id="s7h" style="font-size: 92px">Stamped onchain.</div>
+      <div class="i" data-w id="s7h2" style="font-size: 92px; color: #0000ff; margin-top: 4px; margin-bottom: 44px">Checked by the contract.</div>
+      <div class="fact"><span class="eb">Registry</span><span>PerkzRegistry, verified on Base mainnet<br /><span class="m" style="font-size: 19px; color: var(--ink2)">0xD471AE011F565a28Cfa29c63f6F36727ac47602E</span></span></div>
+      <div class="fact"><span class="eb">Claims</span><span>The contract reads your shares itself</span></div>
+      <div class="fact" style="border-bottom: 1.5px solid var(--line)"><span class="eb">Selling</span><span>Sell, and the perk is gone. Nobody polices it.</span></div>
+    </div>
+  </section>
+
+  <!-- 8 · Close -->
+  <section class="scene ink" id="s8">
+    <div class="g" data-g="perkz-close" data-n="34" style="color: var(--lime); opacity: 0.16"></div>
+    <div class="abs" style="inset: 0; background: radial-gradient(70% 70% at 50% 45%, rgba(10,11,13,.3), rgba(10,11,13,.95))"></div>
+    <div class="abs" id="s8mark" style="left: 900px; top: 190px; width: 120px; height: 120px">
+      <svg viewBox="0 0 32 32" width="120" height="120"><path fill="#C6F24E" d="M8 2h16a6 6 0 0 1 6 6v3.2a4.8 4.8 0 0 0 0 9.6V24a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-3.2a4.8 4.8 0 0 0 0-9.6V8a6 6 0 0 1 6-6Z" /><path d="M16 9v2.2M16 14.9v2.2M16 20.8V23" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" /></svg>
+    </div>
+    <div class="abs" style="left: 0; right: 0; top: 370px; text-align: center">
+      <div class="d" data-w id="s8l1" style="font-size: 128px">Own the stock.</div>
+      <div class="i" data-w id="s8l2" style="font-size: 128px; color: var(--lime); margin-top: 6px">Get the perks.</div>
+    </div>
+    <div class="abs" id="s8url" style="left: 0; right: 0; top: 720px; text-align: center">
+      <span style="display: inline-block; background: var(--lime); color: var(--ink); border-radius: 99px; padding: 18px 46px; font-size: 44px; font-weight: 700; letter-spacing: -0.03em">perkz.fun</span>
+      <div class="eb" style="margin-top: 34px; color: #9a9da3; font-size: 17px">Live on Base &nbsp;·&nbsp; @perkzonbase</div>
+    </div>
+    <div class="abs" id="s8fine" style="left: 0; right: 0; bottom: 54px; text-align: center; font-size: 19px; color: #6f7581; line-height: 1.5">Perks are offered by their issuers, not by the companies whose stock is named. Sample perks and a sample pass are shown. Not investment advice.</div>
+  </section>
+
+  <div class="wipe" id="wipe"></div>
+</div>
+
+<script>
+  const DUR = 91, FPS = 30;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const E = {
+    lin: (t) => t,
+    io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+    out: (t) => 1 - Math.pow(1 - t, 3),
+    in: (t) => t * t * t,
+    expo: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+    back: (t) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2),
+  };
+  /** Piecewise keyframes: [[time, value, ease?], ...] */
+  function k(t, pts, ease = E.io) {
+    if (t <= pts[0][0]) return pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [a, va] = pts[i], [b, vb, e] = pts[i + 1];
+      if (t <= b) return va + (vb - va) * (e || ease)((t - a) / (b - a));
+    }
+    return pts[pts.length - 1][1];
+  }
+  const p = (t, a, d, e = E.out) => e(clamp((t - a) / d));
+
+  // Background line work, the same pattern the site draws.
+  function guilloche(seed, lines, W = 400, H = 240) {
+    let h = 2166136261; for (const c of seed) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h >>>= 0;
+    const f1 = 2 + (h % 4), f2 = 5 + ((h >> 4) % 5), amp = 18 + ((h >> 8) % 14); let out = "";
+    for (let l = 0; l < lines; l++) { const ph = (l / lines) * Math.PI * 2; let d = "";
+      for (let x = 0; x <= W; x += 3) { const a = (x / W) * Math.PI * 2; const y = H / 2 + Math.sin(a * f1 + ph) * amp * 1.6 + Math.sin(a * f2 - ph * 2) * amp * 0.55 + (l - lines / 2) * 3.2; d += `${x ? "L" : "M"}${x} ${y.toFixed(1)}`; }
+      out += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="0.8" vector-effect="non-scaling-stroke"/>`; }
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="100%">${out}</svg>`;
+  }
+  document.querySelectorAll("[data-g]").forEach((el) => (el.innerHTML = guilloche(el.dataset.g, +el.dataset.n)));
+
+  // Split marked lines into words that rise out of a mask.
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w"><span class="wi">${w}</span></span>`).join(" ");
+  });
+  /** Words rise in from `a`; the whole line leaves at `b` if given. */
+  function W(id, t, a, b, stag = 0.07, dur = 0.75) {
+    const el = $(id);
+    [...el.querySelectorAll(".wi")].forEach((w, i) => {
+      const q = E.expo(clamp((t - a - i * stag) / dur));
+      w.style.transform = `translateY(${(1 - q) * 112}%)`;
+    });
+    const o = b == null ? 0 : p(t, b, 0.4, E.in);
+    el.style.opacity = t < a ? 0 : 1 - o;
+    el.style.transform = `translateY(${-o * 40}px)`;
+  }
+  /** A block fades and rises in at `a`, leaves at `b`. */
+  function F(el, t, a, b, y = 34, dur = 0.7) {
+    if (typeof el === "string") el = $(el);
+    const q = p(t, a, dur, E.expo), o = b == null ? 0 : p(t, b, 0.4, E.in);
+    el.style.opacity = q * (1 - o);
+    el.style.transform = `translateY(${(1 - q) * y - o * 30}px)`;
+  }
+  function wipe(t, at, color) {
+    const d = 0.55, a = at - d, b = at + d;
+    if (t < a || t > b) return false;
+    const w = $("wipe");
+    w.style.display = "block"; w.style.background = color;
+    const y = t < at ? (1 - E.io((t - a) / d)) * 100 : -E.io((t - at) / d) * 100;
+    w.style.transform = `translateY(${y}%)`;
+    return true;
+  }
+
+  const scenes = [["s1", 0, 6.2], ["s2", 6.2, 18.2], ["s3", 18.2, 25], ["s4", 25, 53], ["s5", 53, 66], ["s4", 66, 78.5], ["s7", 78.5, 85.5], ["s8", 85.5, DUR + 1]];
+  const wipes = [[6.2, "#C6F24E"], [18.2, "#0A0B0D"], [25, "#C6F24E"], [53, "#0A0B0D"], [66, "#C6F24E"], [78.5, "#0000FF"], [85.5, "#C6F24E"]];
+
+  const pages = {}; document.querySelectorAll("[data-p]").forEach((im) => (pages[im.dataset.p] = im));
+  /** Show one page in a frame, at a scroll offset, with an opacity. */
+  function page(name, o = 1, y = 0) { const im = pages[name]; im.style.opacity = o; im.style.transform = `translateY(${-y}px)`; }
+
+  // Mac scene: what is on screen, where the camera is, where the cursor is. Times are absolute.
+  const macPages = [
+    [25, "home", "perkz.fun"], [34.6, "pass", "perkz.fun/pass"], [38.4, "perks", "perkz.fun/perks"], [41.6, "perk", "perkz.fun/perks/garage-nine"],
+    [43.9, "checking", "perkz.fun/perks/garage-nine"], [45.3, "done", "perkz.fun/perks/garage-nine"], [48.9, "issuer", "perkz.fun/perks/garage-nine"],
+    [66, "studio", "perkz.fun/studio/new"], [72.2, "approve", "perkz.fun/studio/approve"],
+  ];
+  const caps = [
+    [26.4, 28.6, "Live today", "This is Perkz, live at <b>perkz.fun</b>"],
+    [28.9, 31.9, "Read from Base", "Real holders. <b>4,181</b> NVIDIA wallets already qualify for a perk"],
+    [32.2, 34.5, "Two dials", "How much you own, and how long you have held it"],
+    [34.9, 38.3, "Your pass", "Every stock you hold, how many shares, and since when"],
+    [38.7, 41.5, "The perks", "Shops and communities decide what owners get"],
+    [41.9, 45.2, "Prove it", "One free signature. <b>No gas.</b> Nothing moves"],
+    [45.5, 48.8, "Verified", "Checked against the chain, and the ticket is stamped"],
+    [49.1, 52.3, "Private", "The shop learns you qualify. <b>Never your address</b>, never your balance"],
+    [67.2, 71.9, "For shops", "Publish a perk in minutes, and see <b>who qualifies</b> before you do"],
+    [72.9, 77.9, "For AI agents", "Your agent drafts it. <b>You approve</b> from your own wallet"],
+  ];
+  const VP = (x, y) => [30 + x * 0.88889, 76 + y * 0.88889]; // a point on the page, in Mac coordinates
+  const C0 = [670, 456];
+  const clicks = [38.2, 41.4, 43.8];
+  const TERM = `$ curl -X POST perkz.fun/api/v1/drafts \\
+   -d '{ "issuerName": "Perkz",
+         "symbol": "TSLAc",
+         "title": "Founding Holder",
+         "minShares": 0.01 }'
+
+→ { "status": "pending",
+    "approveUrl": "perkz.fun/studio/approve/…" }`;
+
+  function macScene(t) {
+    // Which page is up, with a short cross-fade.
+    Object.keys(pages).forEach((n) => pages[n].closest("#vp") && (pages[n].style.opacity = 0));
+    let cur = 0; macPages.forEach((m, i) => { if (t >= m[0]) cur = i; });
+    const [at, name, url] = macPages[cur];
+    const scrolls = {
+      home: k(t, [[28.2, 0], [29.6, 560], [31.9, 560], [33.3, 1250]]),
+      perks: k(t, [[38.9, 0], [40.3, 250]]),
+    };
+    const fade = p(t, at, 0.3, E.io);
+    if (cur > 0 && fade < 1 && macPages[cur - 1][0] > 24 && Math.abs(at - 66) > 0.1) { const prev = macPages[cur - 1][1]; page(prev, 1, scrolls[prev] || 0); }
+    page(name, cur === 0 || Math.abs(at - 66) < 0.1 ? 1 : fade, scrolls[name] || 0);
+    $("url").textContent = url;
+
+    // Camera.
+    const f = (x, y) => VP(x, y);
+    const n1 = f(720, 464), n2 = f(720, 470), ps = f(720, 470), ck = f(1040, 300), dn = f(1020, 420), is = f(1050, 500), st = f(1010, 520), ap = f(1010, 420);
+    const key = (i) => [
+      [25, C0[i]], [28.2, C0[i]], [29.6, n1[i]], [31.9, n1[i]], [33.3, n2[i]], [34.6, C0[i]], [35, ps[i]], [38.2, ps[i]], [38.7, C0[i]],
+      [43.6, C0[i]], [44.4, ck[i]], [45.4, ck[i]], [46.3, dn[i]], [48.8, dn[i]], [49.6, is[i]], [52, is[i]], [53, C0[i]],
+      [66, C0[i]], [68, C0[i]], [69.2, st[i]], [71.6, st[i]], [72.6, C0[i]], [73.4, C0[i]],
+    ];
+    const fx = k(t, key(0)), fy = k(t, key(1));
+    const z = k(t, [[25, 0.93], [28.2, 0.93], [29.6, 1.42], [31.9, 1.42], [33.3, 1.0], [34.6, 0.93], [35, 0.93], [38.2, 1.02], [38.7, 0.93],
+      [43.6, 0.93], [44.4, 1.3], [45.4, 1.3], [46.3, 1.38], [48.8, 1.44], [49.6, 1.7], [52, 1.76], [53, 0.93],
+      [66, 0.93], [68, 0.93], [69.2, 1.5], [71.6, 1.56], [72.6, 0.93], [73.4, 0.8]]);
+    const cx = k(t, [[72.6, 960], [73.4, 1290]]);
+    const cy = k(t, [[72.6, 478], [73.4, 470]]);
+    // Entrances and exits: tilt up from below, drop away at the end.
+    const inA = t < 60 ? p(t, 25.2, 1.5, E.expo) : p(t, 66.2, 1.3, E.expo);
+    const outA = t < 60 ? p(t, 52.5, 0.6, E.in) : p(t, 78, 0.6, E.in);
+    const tilt = (1 - inA) * 38, rise = (1 - inA) * 520 + outA * 80;
+    const mac = $("mac");
+    mac.style.transformOrigin = `${fx}px ${fy}px`;
+    mac.style.transform = `translate(${cx - fx}px, ${cy - fy + rise}px) scale(${z}) rotateX(${tilt}deg)`;
+    mac.style.opacity = Math.min(1, inA * 1.6) * (1 - outA);
+
+    // Cursor, in page coordinates.
+    const cur_ = (i) => k(t, [[35.6, [900, 620][i]], [38.0, [291, 33][i]], [39.2, [520, 420][i]], [41.2, [1100, 520][i]], [42.2, [1000, 600][i]], [43.6, [1053, 402][i]], [45.6, [1090, 470][i]]]);
+    const co = k(t, [[35.6, 0], [36, 1], [45.6, 1], [46.1, 0]]);
+    $("cursor").style.transform = `translate(${cur_(0)}px, ${cur_(1)}px)`;
+    $("cursor").style.opacity = co;
+    let rs = 0, ro = 0;
+    for (const c of clicks) if (t >= c && t < c + 0.5) { const q = (t - c) / 0.5; rs = 0.3 + E.out(q) * 1.1; ro = 1 - q; }
+    $("ring").style.transform = `translate(${cur_(0) + 5}px, ${cur_(1) + 4}px) scale(${rs})`;
+    $("ring").style.opacity = ro;
+
+    // Captions.
+    const c = caps.find((c) => t >= c[0] - 0.05 && t <= c[1] + 0.45);
+    if (c) { $("capEb").innerHTML = c[2]; $("capT").innerHTML = c[3]; F("capIn", t, c[0], c[1], 40, 0.6); }
+    else $("capIn").style.opacity = 0;
+
+    // The agent's terminal.
+    const tm = $("term"), ti = p(t, 73.0, 0.9, E.expo), to = p(t, 78, 0.5, E.in);
+    tm.style.opacity = ti * (1 - to);
+    tm.style.transform = `translate(${(1 - ti) * -220}px, ${to * 60}px) rotate(${(1 - ti) * -4 - 1.5}deg)`;
+    const req = TERM.indexOf("→"), typed = Math.floor(clamp((t - 73.6) / 2.0) * req);
+    $("termText").innerHTML = (t > 76.1 ? TERM.replace(/→[\s\S]*/, (m) => `<span style="color:#C6F24E">${m}</span>`) : TERM.slice(0, typed) + (Math.floor(t * 3) % 2 ? "▍" : ""));
+  }
+
+  function phoneScene(t) {
+    const L = t - 53;
+    $("s5eb").style.opacity = p(t, 53.6, 0.5);
+    W("s5a1", t, 53.7, 57.6); W("s5a2", t, 54.0, 57.6);
+    W("s5b1", t, 58.0, 61.6); W("s5b2", t, 58.3, 61.6);
+    W("s5c1", t, 62.0); F("s5c2", t, 62.5, null);
+    // Holder's phone
+    const a = p(t, 53.5, 1.4, E.expo), out = p(t, 65.4, 0.6, E.in);
+    const x1 = k(t, [[57.4, 1180], [58.6, 1420]]), r1 = k(t, [[57.4, -4], [58.6, 5]]);
+    $("ph1").style.transform = `translate(${x1}px, ${148 + (1 - a) * 900 + out * 900}px) rotate(${r1 + (1 - a) * 14}deg)`;
+    const tap = 56.3;
+    page("mdone", 1, k(t, [[54.6, 0], [55.9, 1050]]));
+    page("mstaff", p(t, tap + 0.15, 0.3, E.io));
+    const th = $("touch"), tq = clamp((t - (tap - 0.35)) / 0.7);
+    th.style.left = "201px"; th.style.top = "421px";
+    th.style.opacity = tq > 0 && tq < 1 ? Math.sin(tq * Math.PI) : 0;
+    th.style.transform = `scale(${1.25 - Math.sin(tq * Math.PI) * 0.35})`;
+    // Staff phone
+    const b = p(t, 57.6, 1.3, E.expo);
+    const x2 = k(t, [[57.6, 940], [59.4, 940], [60.2, 985], [62.0, 985], [62.8, 940]]);
+    const r2 = k(t, [[59.4, -6], [60.2, 2], [62.0, 2], [62.8, -5]]);
+    $("ph2").style.transform = `translate(${x2}px, ${148 + (1 - b) * 900 + out * 900}px) rotate(${r2 - (1 - b) * 14}deg) scale(${k(t, [[59.4, 1], [60.2, 1.04], [62.0, 1.04], [62.8, 1]])})`;
+    $("ph2").style.opacity = b > 0 ? 1 : 0;
+    page("midle", 1);
+    $("cam").style.opacity = p(t, 59.5, 0.3, E.io);
+    const sweep = (Math.sin((t - 59.6) * 3.6 - Math.PI / 2) + 1) / 2;
+    $("beam").style.top = `${215 + sweep * 325}px`;
+    page("mvalid", p(t, 62.0, 0.25, E.io));
+  }
+
+  function seek(t) {
+    t = clamp(t, 0, DUR);
+    const active = scenes.find((s) => t >= s[1] && t < s[2])[0];
+    document.querySelectorAll(".scene").forEach((s) => (s.style.display = s.id === active ? "block" : "none"));
+    $("wipe").style.display = "none";
+    for (const [at, col] of wipes) if (wipe(t, at, col)) break;
+    document.querySelectorAll(".g").forEach((g, i) => (g.style.transform = `translateX(${Math.sin(t * 0.16 + i) * 3.5}%) scaleY(${1 + Math.sin(t * 0.22 + i * 2) * 0.07})`));
+
+    if (active === "s1") {
+      const body = E.back(clamp((t - 0.35) / 0.9));
+      const slide = p(t, 2.0, 1.0, E.io);
+      const lockW = 220 + 44 + 560; // mark, gap, word
+      const mx = 960 - 110 + slide * (960 - lockW / 2 - (960 - 110));
+      $("markBox").style.left = `${mx}px`;
+      $("markBox").style.transform = `scale(${t < 0.35 ? 0 : body}) rotate(${(1 - body) * -120}deg)`;
+      document.querySelectorAll("#s1 .dash").forEach((dsh, i) => { const q = p(t, 1.25 + i * 0.16, 0.25, E.back); dsh.style.opacity = q > 0 ? 1 : 0; dsh.style.transform = `scale(${q})`; dsh.style.transformOrigin = `16px ${[10.1, 16, 21.9][i]}px`; });
+      $("wordClip").style.left = `${mx + 264}px`;
+      $("wordClip").style.width = `${slide * 620}px`;
+      $("word").style.transform = `translateX(${(1 - slide) * -80}px)`;
+      W("s1tag", t, 3.0); $("s1eb").style.opacity = p(t, 3.9, 0.6);
+      const pulse = 1 + Math.sin(clamp((t - 1.25) / 0.5) * Math.PI) * 0.06;
+      $("lockup").style.transform = `scale(${pulse * (1 + p(t, 5.4, 0.8, E.in) * 0.06)})`;
+    }
+    if (active === "s2") {
+      W("s2l1", t, 6.7, 10.4); W("s2l2", t, 6.95, 10.4); W("s2l3", t, 8.0, 10.4);
+      $("s2b").style.opacity = t < 10.6 ? 0 : 1;
+      F("s2eb", t, 10.8, null, 16);
+      document.querySelectorAll("#s2 .num").forEach((n, i) => {
+        const a = 11.1 + i * 0.55; F(n, t, a, null, 50, 0.8);
+        const c = n.querySelector("[data-count]"); c.textContent = Math.round(+c.dataset.count * p(t, a, 1.5, E.expo)).toLocaleString("en-US");
+      });
+      W("s2l4", t, 14.3, null, 0.06);
+    }
+    if (active === "s3") {
+      W("s3l1", t, 18.7); W("s3l2", t, 19.3); F("s3sub", t, 21.3, null);
+      const q = p(t, 19.7, 1.2, E.expo);
+      $("s3ticket").style.transform = `translate(${(1 - q) * 900}px, ${(1 - q) * -120 + Math.sin(t * 1.3) * 6}px) rotate(${4 + (1 - q) * 16}deg)`;
+      const s = clamp((t - 20.9) / 0.32), hit = E.in(s);
+      $("s3stamp").style.opacity = s > 0 ? 1 : 0;
+      $("s3stamp").style.transform = `scale(${3 - hit * 2 + Math.sin(clamp((t - 21.22) / 0.3) * Math.PI) * 0.08}) rotate(${-14 - (1 - hit) * 30}deg)`;
+    }
+    if (active === "s4") macScene(t);
+    if (active === "s5") phoneScene(t);
+    if (active === "s7") {
+      const a = p(t, 79.1, 1.0, E.expo), mv = p(t, 80.4, 1.0, E.io);
+      const s = (1.55 - a * 0.25) * (1 - mv) + 0.94 * mv, w = 620 * s;
+      const x = (960 - w / 2) * (1 - mv) + 170 * mv, y = (540 - (w * 0.326) / 2 + 20) * (1 - mv) + 430 * mv;
+      $("baseLogo").style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+      $("baseLogo").style.opacity = a;
+      const eb = $("s7eb"); eb.style.opacity = p(t, 79.0, 0.5) ; eb.style.transform = `translate(${-mv * 498}px, ${mv * 126}px)`;
+      W("s7h", t, 80.9); W("s7h2", t, 81.2);
+      document.querySelectorAll("#s7 .fact").forEach((f, i) => F(f, t, 81.9 + i * 0.35, null, 30));
+    }
+    if (active === "s8") {
+      const q = E.back(clamp((t - 86.0) / 0.8));
+      $("s8mark").style.transform = `scale(${t < 86 ? 0 : q}) rotate(${(1 - q) * -90}deg)`;
+      W("s8l1", t, 86.5); W("s8l2", t, 87.0); F("s8url", t, 87.8, null); $("s8fine").style.opacity = p(t, 88.4, 0.8) ;
+    }
+  }
+  window.seek = seek; window.DUR = DUR; window.FPS = FPS;
+
+  const fit = () => { if (!rendering) { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = `scale(${s})`; } };
+  const rendering = location.search.includes("render");
+  const faces = ["500 40px Fraunces", "600 40px Fraunces", "italic 400 40px Fraunces", "italic 500 40px Fraunces", "400 40px 'Bricolage Grotesque'", "500 40px 'Bricolage Grotesque'", "700 40px 'Bricolage Grotesque'", "400 40px 'Martian Mono'", "500 40px 'Martian Mono'"];
+  window.ready = Promise.all([...faces.map((f) => document.fonts.load(f, "Own the stock 0123 →▍✓")), ...[...document.images].map((im) => im.decode().catch(() => {}))]).then(() => { seek(0); return true; });
+  if (!rendering) {
+    // Preview: plays in real time. Space pauses, arrow keys step, ?t=30 starts at 30 seconds.
+    fit(); addEventListener("resize", fit);
+    let t0 = performance.now() - (+new URLSearchParams(location.search).get("t") || 0) * 1000, paused = false, at = 0;
+    const loop = () => { if (!paused) { at = ((performance.now() - t0) / 1000) % DUR; seek(at); } requestAnimationFrame(loop); };
+    addEventListener("keydown", (e) => { if (e.key === " ") { paused = !paused; t0 = performance.now() - at * 1000; }
+      if (e.key.startsWith("Arrow")) { at = clamp(at + (e.key === "ArrowRight" ? 1 : -1), 0, DUR); t0 = performance.now() - at * 1000; seek(at); } });
+    window.ready.then(loop);
+  }
+</script>
+</html>
