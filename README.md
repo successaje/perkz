@@ -2,7 +2,7 @@
 
 **Own the stock. Get the perks.**
 
-Live: **[perkz.fun](https://perkz.fun)** · [Explore perks](https://perkz.fun/perks) · [Demo checkout](https://perkz.fun/demo/shop) · [Counter check](https://perkz.fun/scan) · [@perkzonbase on X](https://x.com/perkzonbase)
+Live: **[perkz.fun](https://perkz.fun)** · [Explore perks](https://perkz.fun/perks) · [Demo checkout](https://perkz.fun/demo/shop) · [Counter check](https://perkz.fun/scan) · [@perkzonbase on X](https://x.com/perkzonbase) · [Launch film, 90 seconds](https://x.com/perkzonbase/status/2131306147328188854)
 
 ---
 
@@ -163,6 +163,7 @@ Known limits, also stated plainly:
 apps/web     The product. Next.js 16, React 19, Tailwind 4, wagmi + viem
 contracts    PerkzRegistry and its tests (Foundry)
 docs         SPEC.md (product, design, engineering) · CREDENTIALS.md (environment)
+             video/ (the launch film: source, site captures, renderer) · social/ (X kit)
 ```
 
 ## Run it

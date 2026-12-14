@@ -86,8 +86,8 @@ The profile details, banner, profile picture, post text and an image for each po
 | Token launch date | Leave blank |
 | Live product URL | https://perkz.fun |
 | GitHub / technical docs | https://github.com/successaje/perkz |
-| Public X submission post URL | `[paste after posting]` |
-| Top 3 build-in-public tweets | `[paste the three URLs]` |
+| Public X submission post URL | https://x.com/perkzonbase/status/2131306147328188854 (posted 11 Dec 2026, with the launch film, tagging @buildonbase) |
+| Top 3 build-in-public tweets | https://x.com/perkzonbase/status/2131167365882655165 · https://x.com/perkzonbase/status/2131207341227839790 · https://x.com/perkzonbase/status/2131237546860360031 |
 | Collect and use contact details | Yes |
 | Read the Official Rules | Yes |
 | Conditions | Yes, I have read and accept |
