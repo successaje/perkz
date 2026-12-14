@@ -11,11 +11,14 @@ export const registryAbi = parseAbi([
   "function createPerk(address token, uint128 minShares, uint32 minHoldSeconds, string metadataURI) returns (uint256 perkId)",
   "function getPerk(uint256 perkId) view returns ((address issuer, address token, uint128 minShares, uint32 minHoldSeconds, bool active, string metadataURI))",
   "event PerkCreated(uint256 indexed perkId, address indexed issuer, address indexed token, uint128 minShares, uint32 minHoldSeconds, string metadataURI)",
+  "function setActive(uint256 perkId, bool active)",
+  "event PerkStatusChanged(uint256 indexed perkId, bool active)",
   "function claimedAt(uint256 perkId, address account) view returns (uint64)",
   "function isMember(uint256 perkId, address account) view returns (bool)",
   "function isEligible(uint256 perkId, address account) view returns (bool)",
   "error AlreadyClaimed()",
   "error PerkInactive()",
+  "error NotIssuer()",
   "error NotEnoughShares(uint256 held, uint256 required)",
   "error HeldTooBriefly(uint256 heldFor, uint256 required)",
   "error AttestationExpired()",
@@ -83,3 +86,9 @@ export async function matchesOnchainPerk(
   }
   return { ok: true };
 }
+
+/**
+ * What the registry should say for a perk in a given Studio status. Only a live
+ * perk is claimable onchain; paused and ended both switch it off there.
+ */
+export const onchainActiveFor = (status: "draft" | "live" | "paused" | "ended") => status === "live";

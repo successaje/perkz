@@ -1,11 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, CircleSlash, Pause, Play } from "lucide-react";
+import { ArrowUpRight, CircleSlash, Pause, Play, RefreshCw } from "lucide-react";
+import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWriteContract } from "wagmi";
+import { base } from "wagmi/chains";
+import { Spinner } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { useSession } from "@/hooks/use-session";
 import { cn } from "@/lib/cn";
+import { DATA_SUFFIX, onchainActiveFor, REGISTRY_ADDRESS, registryAbi } from "@/lib/onchain";
 import type { Perk, Stock } from "@/lib/types";
 import { PutOnchain } from "./put-onchain";
 
@@ -31,11 +36,67 @@ export function OwnerControls({
   const qc = useQueryClient();
   const router = useRouter();
   const session = useSession();
+  const { chainId } = useAccount();
+  const client = usePublicClient({ chainId: base.id });
+  const { switchChainAsync } = useSwitchChain();
+  const { writeContractAsync } = useWriteContract();
+  const [chainStep, setChainStep] = useState<null | "wallet" | "confirming">(null);
+
+  // A perk that was put onchain has a second switch, in the registry. Read it
+  // so the two can be kept in step, and so a mismatch is visible to the owner.
+  const registered = Boolean(REGISTRY_ADDRESS && perk.onchainId);
+  const onchain = useReadContract({
+    address: REGISTRY_ADDRESS,
+    abi: registryAbi,
+    functionName: "getPerk",
+    args: [BigInt(perk.onchainId ?? 0)],
+    chainId: base.id,
+    query: { enabled: registered },
+  });
+  const chainActive = onchain.data?.active;
+  const outOfStep = registered && chainActive !== undefined && chainActive !== onchainActiveFor(perk.status);
+
+  /**
+   * Makes the registry agree with a Studio status. Sends nothing when it
+   * already does. Throws if the wallet refuses or the transaction fails, so
+   * the caller never records a change the chain did not accept.
+   */
+  async function syncOnchain(status: Perk["status"]) {
+    if (!registered || !client) return;
+    const want = onchainActiveFor(status);
+    const now = await client.readContract({
+      address: REGISTRY_ADDRESS!,
+      abi: registryAbi,
+      functionName: "getPerk",
+      args: [BigInt(perk.onchainId!)],
+    });
+    if (now.active === want) return;
+    try {
+      if (chainId !== base.id) await switchChainAsync({ chainId: base.id });
+      setChainStep("wallet");
+      const hash = await writeContractAsync({
+        address: REGISTRY_ADDRESS!,
+        abi: registryAbi,
+        functionName: "setActive",
+        args: [BigInt(perk.onchainId!), want],
+        chainId: base.id,
+        dataSuffix: DATA_SUFFIX,
+      });
+      setChainStep("confirming");
+      const receipt = await client.waitForTransactionReceipt({ hash });
+      if (receipt.status !== "success") throw new Error("onchain_reverted");
+      void onchain.refetch();
+    } finally {
+      setChainStep(null);
+    }
+  }
 
   async function change(patch: { status?: Perk["status"]; supply?: number | null; removeLogo?: true; summary?: string }, done: string) {
     try {
       // Changes need a signed-in session; ask for the signature only when it's missing.
       if (!session.signedIn) await session.signIn();
+      // The chain goes first: if the wallet says no, the site must not claim otherwise.
+      if (patch.status) await syncOnchain(patch.status);
       const res = await fetch(`/api/studio/perks/${perk.id}`, {
         method: "PATCH",
         headers: { "content-type": "application/json" },
@@ -48,23 +109,68 @@ export function OwnerControls({
       if (patch.status === "ended") onEnded?.();
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
-      toast(/reject|denied|cancel/i.test(msg) ? "Signature cancelled. Nothing changed." : "Couldn't update the perk", "error");
+      toast(
+        /reject|denied|cancel/i.test(msg)
+          ? "Cancelled in your wallet. Nothing changed."
+          : /NotIssuer/.test(msg)
+            ? "Only the wallet that put this perk onchain can change it there. Switch to that wallet."
+            : /onchain_reverted|connector|not connected/i.test(msg)
+              ? "Couldn't change it onchain, so nothing changed. Connect the wallet that published this perk and try again."
+              : "Couldn't update the perk",
+        "error",
+      );
     }
   }
 
   const live = perk.status === "live";
+  const waiting = chainStep === "wallet" ? "Confirm in wallet" : chainStep === "confirming" ? "Waiting for Base" : null;
+  const onchainNote = registered ? " One transaction from your wallet switches it onchain too." : "";
 
   return (
     <span className={cn("flex flex-wrap items-center gap-1", className)}>
       <PutOnchain perk={perk} stock={stock} />
-      <button
-        type="button"
-        className={action}
-        onClick={() => void change({ status: live ? "paused" : "live" }, live ? "Perk paused" : "Perk is live again")}
-      >
-        {live ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-        {live ? "Pause" : "Resume"}
-      </button>
+      {outOfStep ? (
+        <button
+          type="button"
+          disabled={chainStep !== null}
+          className={cn(action, "bg-warn/10 text-warn hover:bg-warn/15 hover:text-warn")}
+          title={
+            chainActive
+              ? "This perk is switched off here but holders can still claim it onchain. One transaction switches it off there too."
+              : "This perk is live here but switched off onchain, so holders cannot stamp it. One transaction switches it back on."
+          }
+          onClick={() =>
+            void syncOnchain(perk.status)
+              .then(() => toast("Onchain now matches"))
+              .catch((err: unknown) => {
+                const msg = err instanceof Error ? err.message : "";
+                toast(
+                  /reject|denied|cancel/i.test(msg)
+                    ? "Cancelled in your wallet. Nothing changed."
+                    : /NotIssuer/.test(msg)
+                      ? "Only the wallet that put this perk onchain can change it there."
+                      : "Couldn't change it onchain. Connect the wallet that published this perk and try again.",
+                  "error",
+                );
+              })
+          }
+        >
+          {chainStep ? <Spinner className="size-3.5" /> : <RefreshCw className="size-3.5" />}
+          {waiting ?? (chainActive ? "Still claimable onchain · Fix" : "Off onchain · Fix")}
+        </button>
+      ) : null}
+      {perk.status === "ended" ? null : (
+        <button
+          type="button"
+          disabled={chainStep !== null}
+          className={action}
+          title={(live ? "Hide this perk and stop new redemptions." : "Make this perk available again.") + onchainNote}
+          onClick={() => void change({ status: live ? "paused" : "live" }, live ? "Perk paused" : "Perk is live again")}
+        >
+          {chainStep && !outOfStep ? <Spinner className="size-3.5" /> : live ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          {(!outOfStep && waiting) || (live ? "Pause" : "Resume")}
+        </button>
+      )}
       <button
         type="button"
         className={action}
@@ -101,7 +207,7 @@ export function OwnerControls({
         type="button"
         className={cn(action, "hover:bg-negative/10 hover:text-negative")}
         onClick={() => {
-          if (window.confirm(`End "${perk.title}"? It disappears for everyone and can't be reopened.`)) {
+          if (window.confirm(`End "${perk.title}"? It disappears for everyone and can't be reopened.${registered ? " Your wallet will ask you to confirm one transaction to switch it off onchain." : ""}`)) {
             void change({ status: "ended" }, "Perk ended");
           }
         }}
