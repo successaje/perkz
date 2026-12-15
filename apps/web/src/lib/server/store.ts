@@ -163,7 +163,7 @@ export async function createPerk(perk: Perk, benefit: Benefit, logo?: string) {
 export async function updatePerk(
   id: string,
   owner: string,
-  patch: { status?: Perk["status"]; supply?: number | null; onchainId?: number; removeLogo?: boolean; summary?: string },
+  patch: { status?: Perk["status"]; supply?: number | null; onchainId?: number; removeLogo?: boolean; logo?: string; summary?: string },
 ): Promise<Perk | undefined> {
   const apply = (perk: Perk): Perk => ({
     ...perk,
@@ -172,6 +172,8 @@ export async function updatePerk(
     ...(patch.onchainId !== undefined ? { onchainId: patch.onchainId } : {}),
     ...(patch.summary ? { summary: patch.summary } : {}),
     ...(patch.removeLogo ? { issuer: { ...perk.issuer, logoUrl: undefined } } : {}),
+    // The version in the address makes browsers fetch a replaced logo instead of the cached one.
+    ...(patch.logo ? { issuer: { ...perk.issuer, logoUrl: `/api/perks/logo/${perk.id}?v=${Date.now().toString(36)}` } } : {}),
   });
   if (pgEnabled()) {
     const q = await db();
@@ -180,6 +182,7 @@ export async function updatePerk(
     const next = apply(row.data);
     await q`update perks set data = ${q.json(next as never)}, status = ${next.status} where id = ${id}`;
     if (patch.removeLogo) await q`update perks set logo = null where id = ${id}`;
+    if (patch.logo) await q`update perks set logo = ${patch.logo} where id = ${id}`;
     return next;
   }
   const data = await read();
@@ -187,6 +190,7 @@ export async function updatePerk(
   if (i === -1) return undefined;
   data.perks[i] = apply(data.perks[i]);
   if (patch.removeLogo) delete data.logos[id];
+  if (patch.logo) data.logos[id] = patch.logo;
   await write(data);
   return data.perks[i];
 }

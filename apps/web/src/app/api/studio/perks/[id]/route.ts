@@ -11,6 +11,12 @@ const input = z.object({
   supply: z.number().int().min(1).max(1_000_000).nullable().optional(),
   onchainId: z.number().int().min(1).optional(),
   removeLogo: z.literal(true).optional(),
+  // Same rule as at publishing: a small raster image, resized in the browser. Never SVG.
+  logo: z
+    .string()
+    .max(140_000)
+    .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/)
+    .optional(),
   // The one-line summary can be corrected after publishing. The rule cannot: it may be onchain.
   summary: z
     .string()
@@ -19,7 +25,7 @@ const input = z.object({
     .optional(),
 });
 
-/** Pause, resume, end or cap a perk, or link it to its onchain registration. Only its publisher may change it. */
+/** Pause, resume, end, cap or re-brand a perk, or link it to its onchain registration. Only its publisher may change it. */
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "not_signed_in" }, { status: 401 });

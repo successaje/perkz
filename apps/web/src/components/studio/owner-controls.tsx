@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, CircleSlash, Pause, Play, RefreshCw } from "lucide-react";
+import { ArrowUpRight, CircleSlash, ImagePlus, Pause, Play, RefreshCw } from "lucide-react";
 import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWriteContract } from "wagmi";
 import { base } from "wagmi/chains";
 import { Spinner } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { useSession } from "@/hooks/use-session";
 import { cn } from "@/lib/cn";
+import { fileToLogo, LOGO_TYPES } from "@/lib/logo-image";
 import { DATA_SUFFIX, onchainActiveFor, REGISTRY_ADDRESS, registryAbi } from "@/lib/onchain";
 import type { Perk, Stock } from "@/lib/types";
 import { PutOnchain } from "./put-onchain";
@@ -41,6 +42,20 @@ export function OwnerControls({
   const { switchChainAsync } = useSwitchChain();
   const { writeContractAsync } = useWriteContract();
   const [chainStep, setChainStep] = useState<null | "wallet" | "confirming">(null);
+  const logoInput = useRef<HTMLInputElement>(null);
+
+  async function pickLogo(file: File | undefined) {
+    if (!file) return;
+    try {
+      const logo = await fileToLogo(file);
+      const mine = window.confirm(
+        "Use this image as the issuer's logo?\n\nOnly upload a logo you have the right to use. Never the logo of the company whose stock you are rewarding.",
+      );
+      if (mine) await change({ logo }, perk.issuer.logoUrl ? "Logo replaced" : "Logo added");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "That image couldn't be used", "error");
+    }
+  }
 
   // A perk that was put onchain has a second switch, in the registry. Read it
   // so the two can be kept in step, and so a mismatch is visible to the owner.
@@ -91,7 +106,7 @@ export function OwnerControls({
     }
   }
 
-  async function change(patch: { status?: Perk["status"]; supply?: number | null; removeLogo?: true; summary?: string }, done: string) {
+  async function change(patch: { status?: Perk["status"]; supply?: number | null; removeLogo?: true; logo?: string; summary?: string }, done: string) {
     try {
       // Changes need a signed-in session; ask for the signature only when it's missing.
       if (!session.signedIn) await session.signIn();
@@ -197,6 +212,24 @@ export function OwnerControls({
         }}
       >
         Edit summary
+      </button>
+      <input
+        ref={logoInput}
+        type="file"
+        accept={LOGO_TYPES.join(",")}
+        className="hidden"
+        onChange={(e) => {
+          void pickLogo(e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
+      <button
+        type="button"
+        className={action}
+        title="PNG, JPEG or WebP. It is cropped to a square."
+        onClick={() => logoInput.current?.click()}
+      >
+        <ImagePlus className="size-3.5" /> {perk.issuer.logoUrl ? "Replace logo" : "Add logo"}
       </button>
       {perk.issuer.logoUrl ? (
         <button type="button" className={action} onClick={() => void change({ removeLogo: true }, "Logo removed")}>
