@@ -2,6 +2,8 @@
 
 **Own the stock. Get the perks.**
 
+[![CI](https://github.com/successaje/perkz/actions/workflows/ci.yml/badge.svg)](https://github.com/successaje/perkz/actions/workflows/ci.yml)
+
 Live: **[perkz.fun](https://perkz.fun)** · [Explore perks](https://perkz.fun/perks) · [Demo checkout](https://perkz.fun/demo/shop) · [Counter check](https://perkz.fun/scan) · [@perkzonbase on X](https://x.com/perkzonbase) · [Launch film, 90 seconds](https://x.com/perkzonbase/status/2131306147328188854)
 
 ---
@@ -152,7 +154,8 @@ Known limits, also stated plainly:
 | Embeddable button, popup, demo checkout with server-side verify | Webhooks and automatic revocation of standing memberships |
 | QR "show to staff" mode and counter check | Shopify and Discord integrations, wallet passes, alerts |
 | Perk builder with templates, optional logo and a live "who qualifies" count | Legal review of the terms, privacy policy and disclosures |
-| Studio: publish, pause, cap, end, register onchain | |
+| Studio: publish, pause, cap, end, register onchain. Pausing or ending also switches the perk off in the registry, from the issuer's wallet | |
+| Add, replace or remove an issuer logo after publishing | |
 | Agent-drafted perks: draft by API, approve and publish from your wallet | |
 | A real onchain claim: [first stamp on Base](https://basescan.org/tx/0x703b59487fbadc735bb46b9dafaf95b59a7d1d2fe5fdb32ad21dfe0ad733f1f0), 10 Dec 2026 | |
 | Postgres storage, deployed on Vercel | |
@@ -176,6 +179,14 @@ pnpm dev
 It runs with no configuration: sessions and signing keys are generated per process, balances come
 from the public Base RPC, and the sample pass needs no wallet. Holding periods and the qualifying
 count need `ALCHEMY_API_KEY`. See [docs/CREDENTIALS.md](docs/CREDENTIALS.md).
+
+```bash
+pnpm --filter web test        # unit tests, no extra dependencies
+pnpm --filter web lint
+pnpm --filter web typecheck
+```
+
+The same three run on every push ([CI](https://github.com/successaje/perkz/actions/workflows/ci.yml)).
 
 ```bash
 cd contracts && forge install foundry-rs/forge-std --no-git && forge test
