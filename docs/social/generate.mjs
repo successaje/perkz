@@ -107,6 +107,69 @@ const files = {
   <div class="abs" style="left:100px;top:590px;max-width:900px"><div class="d" style="font-size:76px;line-height:1.03">Sell the shares and it turns <span class="i">false</span> on its own.</div></div>
   <div class="abs" style="right:100px;top:612px;width:420px;font-size:26px;line-height:1.4">No keeper. No revocation transaction. The contract reads the live share balance.</div>
   <div class="abs m" style="left:100px;bottom:66px;font-size:20px">First holder claim · 10 Dec 2026 · perkz.fun</div>`)],
+"post-pause": [1600, 900, page("ink", `
+  <div style="color:var(--lime);opacity:.12">${guilloche("perkz-pause", 28)}</div>
+  <div class="abs brand" style="left:100px;top:84px">${mark("#C6F24E", "#0A0B0D", 46)} perkz</div>
+  <div class="abs" style="left:100px;top:230px;max-width:720px">
+    <div class="d" style="font-size:92px;line-height:1.02">Pause it here.<br><span class="i" style="color:var(--lime)">It pauses onchain.</span></div>
+    <div style="font-size:30px;line-height:1.42;color:#c9ccd1;margin-top:36px">One transaction from the issuer's wallet switches the perk off in the registry. If the wallet says no, nothing changes anywhere.</div>
+  </div>
+  <div class="abs" style="right:100px;top:170px;width:560px;background:#fff;color:var(--ink);border-radius:30px;padding:44px">
+    <div class="m" style="font-size:16px;letter-spacing:.14em;color:#6b6e75">YOUR PERK · STUDIO</div>
+    <div class="d" style="font-size:40px;line-height:1.08;margin-top:22px">10% off everything, for as long as you hold</div>
+    <div style="display:flex;gap:14px;margin-top:32px">
+      <div style="background:var(--ink);color:#fff;border-radius:99px;padding:16px 30px;font-size:24px;font-weight:500">Pause</div>
+      <div style="border:1.5px solid rgba(10,11,13,.18);border-radius:99px;padding:16px 30px;font-size:24px;font-weight:500;color:#6b6e75">End</div>
+    </div>
+    <div style="margin-top:34px;background:#f3f3ef;border-radius:18px;padding:24px 26px" class="m">
+      <div style="display:flex;justify-content:space-between;font-size:20px"><span style="color:#6b6e75">On the site</span><span>Paused</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:16px"><span style="color:#6b6e75">In the registry</span><span>active: false</span></div>
+    </div>
+    <div class="m" style="margin-top:22px;font-size:17px;color:#2f7d32">✓ The two agree</div>
+  </div>
+  <div class="abs m" style="left:100px;bottom:76px;font-size:22px;color:#9a9da3">setActive(perkId, false) &nbsp;·&nbsp; issuer only &nbsp;·&nbsp; perkz.fun</div>`)],
+"post-logo": [1600, 900, page("paper", `
+  <div style="color:var(--ink);opacity:.06">${guilloche("perkz-logo", 30)}</div>
+  <div class="abs brand" style="left:100px;top:84px">${mark("#0A0B0D", "#FAFAF8", 46)} perkz</div>
+  <div class="abs" style="left:100px;top:230px;max-width:700px">
+    <div class="d" style="font-size:92px;line-height:1.02">Your perk.<br><span class="i">Your logo.</span></div>
+    <div style="font-size:30px;line-height:1.42;color:#4a4d54;margin-top:36px">Issuers can now add or replace their logo after a perk is published.</div>
+    <div style="margin-top:40px;background:var(--lime);border-radius:24px;padding:28px 34px;font-size:27px;line-height:1.38;max-width:640px"><b style="font-weight:700">One rule:</b> never the logo of the company whose stock you reward. The perk is yours, not theirs.</div>
+  </div>
+  <div class="abs" style="right:100px;top:200px;width:560px">
+    <div style="background:#fff;border:1.5px solid rgba(10,11,13,.12);border-radius:30px;padding:40px;box-shadow:0 40px 80px -40px rgba(10,11,13,.3)">
+      <div class="m" style="font-size:16px;letter-spacing:.14em;color:#6b6e75">BEFORE</div>
+      <div style="display:flex;align-items:center;gap:20px;margin-top:18px"><span class="mono-av" style="width:76px;height:76px;font-size:28px;background:#e9e9e4;color:#6b6e75">GN</span><span style="font-size:32px;font-weight:500">Garage Nine</span></div>
+    </div>
+    <div class="i" style="font-size:56px;text-align:center;margin:14px 0 10px;color:#8a8d93">↓</div>
+    <div style="background:#fff;border:1.5px solid rgba(10,11,13,.12);border-radius:30px;padding:40px;box-shadow:0 40px 80px -40px rgba(10,11,13,.3)">
+      <div class="m" style="font-size:16px;letter-spacing:.14em;color:#6b6e75">AFTER</div>
+      <div style="display:flex;align-items:center;gap:20px;margin-top:18px">
+        <span style="width:76px;height:76px;border-radius:28%;background:var(--ink);display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 40 40" width="46" height="46"><circle cx="20" cy="20" r="13" fill="none" stroke="#C6F24E" stroke-width="4"/><circle cx="20" cy="20" r="4" fill="#C6F24E"/><path d="M20 3v8M20 29v8M3 20h8M29 20h8" stroke="#C6F24E" stroke-width="4" stroke-linecap="round"/></svg></span>
+        <span style="font-size:32px;font-weight:500">Garage Nine</span><span class="pill" style="margin-left:auto">Logo replaced</span></div>
+    </div>
+  </div>
+  <div class="abs m" style="left:100px;bottom:66px;font-size:18px;color:#8a8d93">Garage Nine is a fictional sample shop. &nbsp;·&nbsp; perkz.fun/studio</div>`)],
+"post-tests": [1600, 900, page("lime", `
+  <div style="color:var(--ink);opacity:.10">${guilloche("perkz-tests", 30)}</div>
+  <div class="abs brand" style="left:100px;top:84px">${mark("#0A0B0D", "#C6F24E", 46)} perkz</div>
+  <div class="abs eb" style="right:100px;top:96px">Open source · github.com/successaje/perkz</div>
+  <div class="abs" style="left:100px;top:220px;max-width:680px">
+    <div class="d" style="font-size:92px;line-height:1.02">Checked on <span class="i">every</span> push.</div>
+    <div style="font-size:30px;line-height:1.42;margin-top:36px">Lint, type checks and tests run before anything reaches the live site.</div>
+    <div style="font-size:26px;line-height:1.42;margin-top:26px;opacity:.75">Including the check that stops anyone linking their perk to someone else's onchain registration.</div>
+  </div>
+  <div class="abs m" style="right:100px;top:210px;width:640px;background:var(--ink);color:var(--paper);border-radius:32px;padding:46px 50px;font-size:23px;line-height:2.05">
+    <div style="color:#8a8d93">$ pnpm --filter web test</div>
+    <div><span style="color:var(--lime)">✓</span> rule converts to onchain units</div>
+    <div><span style="color:var(--lime)">✓</span> accepts the issuer's own perk</div>
+    <div><span style="color:var(--lime)">✓</span> refuses another issuer's perk</div>
+    <div><span style="color:var(--lime)">✓</span> refuses a different stock</div>
+    <div><span style="color:var(--lime)">✓</span> refuses a different rule</div>
+    <div style="color:#8a8d93">…</div>
+    <div style="margin-top:10px;border-top:1.5px solid #2a2c31;padding-top:16px">tests <span style="color:var(--lime)">17</span> &nbsp; pass <span style="color:var(--lime)">17</span> &nbsp; fail 0</div>
+  </div>
+  <div class="abs m" style="left:100px;bottom:66px;font-size:20px">17 tests as of 16 Dec 2026 · perkz.fun</div>`)],
 };
 const list = [];
 for (const [name, [w, h, html]] of Object.entries(files)) { writeFileSync(`${out}/${name}.html`, html); list.push(`${name} ${w} ${h}`); }

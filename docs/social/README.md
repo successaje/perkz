@@ -91,6 +91,48 @@ Built for Stocks Maxxing @buildonbase
 perkz.fun
 ```
 
+## Posts after the hackathon
+
+One a day. Each image is 1600×900; attach it to the post. The first post needs no image: its link has its own preview card.
+
+### 5 · agents (no image; the link carries the card)
+
+```
+An AI agent can now draft a perk on Perkz.
+
+It sends the perk to one endpoint and hands you a link. You read it, and publish from your own wallet. The agent never holds a key.
+
+perkz.fun/agents
+```
+
+### 6 · pause (post-pause.png)
+
+```
+Pausing a perk on Perkz now pauses it onchain too.
+
+One transaction from the issuer's wallet switches it off in the registry. If the wallet says no, nothing changes anywhere. The site and the chain can't disagree.
+```
+
+### 7 · logo (post-logo.png)
+
+```
+Issuers can now add or replace their logo after publishing a perk.
+
+One rule we enforce in the product: never the logo of the company whose stock you're rewarding. The perk is yours, not theirs.
+```
+
+### 8 · tests (post-tests.png)
+
+The image says 17 tests as of 16 Dec 2026. Update the number in `generate.mjs` and render again if you post it later.
+
+```
+Perkz now runs its tests on every push.
+
+17 so far, including the check that stops anyone linking their perk to someone else's onchain registration.
+
+github.com/successaje/perkz
+```
+
 ## Rules for anything else you post
 
 - No prices, returns, or whether to buy a stock.
