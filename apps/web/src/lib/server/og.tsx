@@ -140,6 +140,61 @@ export function HomeCard() {
   );
 }
 
+/** Preview card for agent-drafted perks: the request an agent sends, and the ticket a person approves. */
+export function AgentsCard() {
+  const line = { display: "flex", fontFamily: "Bricolage", fontSize: 21, lineHeight: 1.55 } as const;
+  return (
+    <div style={{ display: "flex", width: "100%", height: "100%", background: PAPER, padding: 64 }}>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
+        <Wordmark />
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", alignSelf: "flex-start", fontFamily: "Bricolage", fontSize: 22, color: LIME_INK, background: LIME, borderRadius: 999, padding: "8px 20px", marginBottom: 26 }}>
+            For AI agents
+          </div>
+          <div style={{ fontFamily: "Fraunces", fontWeight: 600, fontSize: 66, lineHeight: 1, letterSpacing: -3, color: INK }}>
+            Your agent drafts it.
+          </div>
+          <div style={{ fontFamily: "Fraunces", fontStyle: "italic", fontWeight: 400, fontSize: 66, lineHeight: 1.06, letterSpacing: -3, color: INK }}>
+            You approve it.
+          </div>
+        </div>
+        <div style={{ fontFamily: "Bricolage", fontSize: 26, color: MUTED }}>The agent never holds a key · perkz.fun/agents</div>
+      </div>
+      <div style={{ display: "flex", position: "relative", width: 450, alignItems: "center", justifyContent: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            position: "absolute",
+            top: 54,
+            right: 0,
+            width: 420,
+            borderRadius: 26,
+            background: INK,
+            color: PAPER,
+            padding: "22px 28px 28px",
+            transform: "rotate(3deg)",
+          }}
+        >
+          <div style={{ display: "flex", gap: 8, marginBottom: 18 }}>
+            {[0, 1, 2].map((i) => (
+              <div key={i} style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: "#34363c" }} />
+            ))}
+          </div>
+          <div style={{ ...line, color: LIME }}>POST /api/v1/drafts</div>
+          <div style={{ ...line, opacity: 0.75 }}>symbol: TSLAc</div>
+          <div style={{ ...line, opacity: 0.75 }}>minShares: 0.1</div>
+          <div style={{ ...line, opacity: 0.75 }}>minHoldDays: 30</div>
+          <div style={{ ...line, color: LIME, marginTop: 10 }}>→ approveUrl</div>
+        </div>
+        <div style={{ display: "flex", position: "absolute", bottom: 40, right: 0, transform: "rotate(-3deg)" }}>
+          <Ticket issuer="Waiting for you" title="10% off, for as long as you hold" value="Sign" label="to publish" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Preview card for one perk. */
 export function PerkCardImage({
   issuer,
