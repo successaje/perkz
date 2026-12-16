@@ -27,6 +27,7 @@ const columns = [
       { href: "/developers", label: "Quickstart" },
       { href: "/developers#verify", label: "Verify API" },
       { href: "/developers#contract", label: "Contract" },
+      { href: "/agents", label: "For AI agents" },
       { href: "https://github.com/successaje/perkz", label: "GitHub" },
       { href: "https://x.com/perkzonbase", label: "X (@perkzonbase)" },
     ],
