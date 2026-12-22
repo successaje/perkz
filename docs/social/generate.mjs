@@ -167,9 +167,9 @@ const files = {
     <div><span style="color:var(--lime)">✓</span> refuses a different stock</div>
     <div><span style="color:var(--lime)">✓</span> refuses a different rule</div>
     <div style="color:#8a8d93">…</div>
-    <div style="margin-top:10px;border-top:1.5px solid #2a2c31;padding-top:16px">tests <span style="color:var(--lime)">17</span> &nbsp; pass <span style="color:var(--lime)">17</span> &nbsp; fail 0</div>
+    <div style="margin-top:10px;border-top:1.5px solid #2a2c31;padding-top:16px">tests <span style="color:var(--lime)">25</span> &nbsp; pass <span style="color:var(--lime)">25</span> &nbsp; fail 0</div>
   </div>
-  <div class="abs m" style="left:100px;bottom:66px;font-size:20px">17 tests as of 16 Dec 2026 · perkz.fun</div>`)],
+  <div class="abs m" style="left:100px;bottom:66px;font-size:20px">25 tests as of 22 Dec 2026 · perkz.fun</div>`)],
 };
 const list = [];
 for (const [name, [w, h, html]] of Object.entries(files)) { writeFileSync(`${out}/${name}.html`, html); list.push(`${name} ${w} ${h}`); }

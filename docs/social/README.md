@@ -123,12 +123,12 @@ One rule we enforce in the product: never the logo of the company whose stock yo
 
 ### 8 · tests (post-tests.png)
 
-The image says 17 tests as of 16 Dec 2026. Update the number in `generate.mjs` and render again if you post it later.
+The image says 25 tests as of 22 Dec 2026. Update the number in `generate.mjs` and render again if you post it later.
 
 ```
 Perkz now runs its tests on every push.
 
-17 so far, including the check that stops anyone linking their perk to someone else's onchain registration.
+25 so far, including the check that stops anyone linking their perk to someone else's onchain registration.
 
 github.com/successaje/perkz
 ```
