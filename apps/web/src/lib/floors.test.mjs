@@ -65,3 +65,22 @@ test("works on raw bigint units too", () => {
   // 7M has been held since the top-up on day 2, not since the sale on day 3.
   assert.deepEqual(floors, [{ since: 1, amount: 5_000_000n }, { since: 2, amount: 7_000_000n }]);
 });
+
+test("a transfer that leaves the balance unchanged adds no floor and moves no clock", () => {
+  const f = replay([[0, 1], [20, 1]]);
+  assert.deepEqual(f, [{ since: 0, amount: 1 }]);
+  assert.equal(day(f, 1), 0);
+});
+
+test("no floors at all means no qualifying stretch", () => {
+  assert.equal(sinceAtLeast(undefined, 0.1), undefined);
+  assert.equal(sinceAtLeast([], 0.1), undefined);
+});
+
+test("a sale to a lower level, then a smaller top-up, never lifts the clock above the old level", () => {
+  // 1 share from day 0, down to 0.5 on day 10, back up to 0.8 on day 20.
+  const f = replay([[0, 1], [10, 0.5], [20, 0.8]]);
+  assert.equal(day(f, 0.5), 0);   // never dipped below 0.5
+  assert.equal(day(f, 0.8), 20);  // 0.8 was only reached on day 20
+  assert.equal(day(f, 1), undefined);
+});
