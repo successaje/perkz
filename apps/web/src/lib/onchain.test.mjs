@@ -1,7 +1,8 @@
 // Run with: pnpm test   (node --test, no extra dependencies)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { matchesOnchainPerk, onchainActiveFor, onchainRule } from "./onchain.ts";
+import { keccak256, toHex } from "viem";
+import { matchesOnchainPerk, onchainActiveFor, onchainRule, tenureDomain, tenureTypes } from "./onchain.ts";
 
 const ISSUER = "0x93847647d7eb72a69E162117df6a8697dF53EDda";
 const TOKEN = "0x1111111111111111111111111111111111111111";
@@ -54,4 +55,23 @@ test("an id the registry does not have is refused", async () => {
 test("only a live perk is claimable onchain", () => {
   assert.equal(onchainActiveFor("live"), true);
   for (const status of ["draft", "paused", "ended"]) assert.equal(onchainActiveFor(status), false);
+});
+
+// The app signs what the contract verifies; if these drift apart every claim
+// reverts. The strings below are copied from PerkzRegistry.sol.
+test("the signed Tenure type hashes to the contract's TENURE_TYPEHASH", () => {
+  const solidity = "Tenure(address account,address token,uint256 heldSince,uint256 deadline)";
+  const fromApp = `Tenure(${tenureTypes.Tenure.map((f) => `${f.type} ${f.name}`).join(",")})`;
+  assert.equal(fromApp, solidity);
+  assert.equal(keccak256(toHex(fromApp)), keccak256(toHex(solidity)));
+});
+
+test("the signing domain matches the registry's EIP-712 domain", () => {
+  const registry = "0xD471AE011F565a28Cfa29c63f6F36727ac47602E";
+  assert.deepEqual(tenureDomain(8453, registry), {
+    name: "PerkzRegistry",
+    version: "1",
+    chainId: 8453,
+    verifyingContract: registry,
+  });
 });
