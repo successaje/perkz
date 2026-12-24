@@ -16,7 +16,8 @@ through every bad quarter, and the company will never learn your name.
 
 It doesn't have to be that way. In Japan, shareholder gifts (*kabunushi yutai*) are a national habit:
 meal vouchers, rice, theme-park tickets. People pick stocks for them and keep those stocks for years.
-A few Western companies do the same. To claim it, you mail in a brokerage statement and wait.
+A few Western companies do the same. To claim it, you prove your holding through a third-party
+app or a brokerage statement, weeks ahead.
 
 **Perkz makes owning a stock feel like belonging to something again.** If you hold tokenized shares
 on Base, your wallet becomes a membership card. Shops, writers and communities decide what owners
@@ -36,6 +37,65 @@ Tokenized stocks quietly fix the first two. A Coinbase tokenized stock on Base i
 you control. The register is public and live. Anyone can ask "does this wallet hold at least 0.1
 TSLA, and since when?" and get a true answer in under a second. **So anyone can reward owners**, not
 only the company on the certificate.
+
+## This already exists off chain
+
+Shareholder perks are an old practice. What follows is from public sources, linked inline and read
+in December 2026. Perkz has no connection to any company named here.
+
+**Where it thrives: Japan.** About 1,600 listed companies, roughly 40% of the market, run a perk
+programme: 1,580 by Nomura Investor Relations' count and 1,649 by Nikkei's, both as of March 2025
+([Japan Market Notes](https://japanmarketnotesjp.substack.com/p/shareholder-benefits-in-japan-creation),
+[Nikkei via Alo Japan](https://www.alojapan.com/1568036/japanese-firms-hand-out-rice-and-ramen-to-shareholders-korea-follows/)).
+It is still growing: in 2025, 175 listed companies announced a new or returning programme and 68
+announced the end of one, by Tokyo Shoko Research's count (same first source).
+
+**What it does for those companies.** The research is on Japan and it is fairly consistent:
+
+- Companies that start a programme gain individual shareholders
+  ([Suzuki, Kobe University, 2015](https://www.b.kobe-u.ac.jp/papers_files/2015_20.pdf)).
+- Perks that reward *long-term* holding widened the shareholder base and lifted the share price when
+  the change favoured holders, with no loss of liquidity
+  ([Gao and Nose, PLOS ONE, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11025909)).
+- Ending a programme is met with a significantly negative price reaction
+  ([Matsuura, Journal of Capital Market Studies, 2025](https://journals.lib.unb.ca/index.php/JCIM/article/view/34400)).
+
+These are findings about listed Japanese companies running their own programmes. They are not a
+forecast for Perkz, for any perk on it, or for any stock.
+
+**Where it faded, and why.** In the UK, perks were common when people held paper certificates in
+their own name. Most shares now sit in a broker's nominee account, where the company cannot see the
+holder. When Marks & Spencer cut back its shareholder discount in 2020, it said the structure of
+broker-managed accounts left it unable to communicate directly with nominee holders
+([Mail on Sunday, Feb 2020](https://www.pressreader.com/uk/the-mail-on-sunday/20200209/283570927486541)).
+A UK government taskforce reported in 2025 that retail investors holding through intermediaries face
+barriers to taking part as owners, because they are not the legal owner of their shares
+([Digitisation Taskforce final report, July 2025](https://www.gov.uk/government/publications/digitisation-taskforce-july-2025/digitisation-taskforce-final-report-july-2025-accessible)).
+The perk did not stop being worth giving. The company lost sight of who to give it to.
+
+**How the survivors verify.** Carnival gives onboard credit of US$50 to US$250 per stateroom to
+holders of 100 or more shares. To claim it, a shareholder validates their portfolio in a third-party
+app at least three weeks before sailing
+([Carnival Corporation](https://www.carnivalcorp.com/investors/shareholder-information/shareholder-benefit/)).
+That is the state of the art: a middleman, an account link and a three-week lead time, for one
+company's own customers.
+
+**What we could not find.** A reliable total for what these programmes are worth each year. We have
+left the number out instead of guessing.
+
+**What changes onchain.** The thing that broke the practice was verification, and for a tokenized
+stock verification is one free signature that takes a second.
+
+| | Off chain | With Perkz |
+|---|---|---|
+| Who can reward holders | Only the company, which has the register | Anyone: a shop, a writer, a community |
+| Proving you hold | A statement, or linking a brokerage account to a third party | One signature. No account, no documents |
+| What the giver learns | Often your name, address and account | A share range and how long you've held. Never your address |
+| Lead time | Days to weeks | Seconds |
+| Buying just before the cut-off date | A known problem in Japan, answered there with long-term holding rules | Built in: a holding period, and the perk ends when the shares are sold |
+
+Whether cheap verification brings the practice back outside Japan is not proven. That is the bet
+Perkz is making.
 
 ## What Perkz does
 
