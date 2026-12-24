@@ -133,6 +133,20 @@ Perkz now runs its tests on every push.
 github.com/successaje/perkz
 ```
 
+### 9 · the old idea (post-offchain.png)
+
+Sources for every figure are in the main README, under "This already exists off chain".
+
+```
+Shareholder perks aren't new. About 1,600 listed companies in Japan run them, roughly 40% of the market.
+
+Elsewhere they faded once shares moved into brokers' accounts and companies lost sight of their holders.
+
+Onchain, proving you hold is one free signature.
+
+perkz.fun
+```
+
 ## Rules for anything else you post
 
 - No prices, returns, or whether to buy a stock.

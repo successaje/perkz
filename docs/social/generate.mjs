@@ -170,6 +170,18 @@ const files = {
     <div style="margin-top:10px;border-top:1.5px solid #2a2c31;padding-top:16px">tests <span style="color:var(--lime)">25</span> &nbsp; pass <span style="color:var(--lime)">25</span> &nbsp; fail 0</div>
   </div>
   <div class="abs m" style="left:100px;bottom:66px;font-size:20px">25 tests as of 22 Dec 2026 · perkz.fun</div>`)],
+"post-offchain": [1600, 900, page("paper", `
+  <div style="color:var(--ink);opacity:.06">${guilloche("perkz-offchain", 30)}</div>
+  <div class="abs brand" style="left:100px;top:84px">${mark("#0A0B0D", "#FAFAF8", 46)} perkz</div>
+  <div class="abs eb" style="right:100px;top:96px;color:#6b6e75">Shareholder perks are an old idea</div>
+  <div class="abs" style="left:100px;top:180px"><div style="font-size:30px;color:#6b6e75;margin-bottom:2px">About</div><div class="d" style="font-size:190px">1,600</div>
+    <div style="font-size:38px;margin-top:10px;max-width:760px;line-height:1.25">listed companies in Japan thank their shareholders with perks. About 40% of the market.</div></div>
+  <div class="abs" style="left:100px;top:590px;display:flex;gap:28px">
+    <div style="background:#fff;border:1.5px solid rgba(10,11,13,.12);border-radius:28px;padding:30px 36px;width:440px"><div class="m" style="font-size:15px;letter-spacing:.14em;color:#6b6e75">ELSEWHERE IT FADED</div><div style="font-size:26px;margin-top:12px;line-height:1.32">Shares moved into brokers' accounts. Companies lost sight of their holders.</div></div>
+    <div style="background:var(--lime);border-radius:28px;padding:30px 36px;width:440px"><div class="m" style="font-size:15px;letter-spacing:.14em;opacity:.65">ONCHAIN</div><div style="font-size:26px;margin-top:12px;line-height:1.32">Proving you hold is one free signature. So anyone can say thanks.</div></div>
+  </div>
+  <div class="abs" style="right:100px;top:250px;width:440px"><div class="i" style="font-size:60px;line-height:1.08">The perk was never the problem. Proof was.</div></div>
+  <div class="abs m" style="left:100px;bottom:56px;font-size:17px;color:#8a8d93">March 2025 counts: 1,580 (Nomura IR), 1,649 (Nikkei). Sources in the README. Not investment advice.</div>`)],
 };
 const list = [];
 for (const [name, [w, h, html]] of Object.entries(files)) { writeFileSync(`${out}/${name}.html`, html); list.push(`${name} ${w} ${h}`); }
