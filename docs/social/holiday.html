@@ -1,0 +1,110 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Perkz holiday card</title>
+<!-- A looping holiday card. Every frame is a pure function of time (seek(t)), so render-gif.mjs can
+     capture it frame by frame. Open it in a browser to watch it play. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Martian+Mono:wght@400;500&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:675px;overflow:hidden;background:#0A0B0D}
+body{position:relative;font-family:'Bricolage Grotesque',sans-serif;color:#FAFAF8;-webkit-font-smoothing:antialiased}
+#glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 52%,rgba(198,242,78,.13),rgba(10,11,13,0) 70%)}
+canvas{position:absolute;inset:0}
+#brand{position:absolute;left:56px;top:44px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:30px;letter-spacing:-0.055em}
+#year{position:absolute;right:56px;top:54px;font-family:'Martian Mono',monospace;font-size:15px;letter-spacing:.16em;color:#9a9da3}
+#wrap{position:absolute;left:50%;top:50%;width:820px;height:300px;margin:-150px 0 0 -410px;will-change:transform}
+#ticket{position:absolute;inset:0;display:flex;background:#fff;color:#0A0B0D;border-radius:30px;box-shadow:0 50px 100px -30px rgba(0,0,0,.7)}
+#l{flex:1;padding:44px 48px;position:relative;overflow:hidden}
+#eb{font-family:'Martian Mono',monospace;font-size:15px;letter-spacing:.16em;color:#6b6e75}
+#h{font-family:'Fraunces',serif;font-weight:600;font-size:92px;letter-spacing:-0.035em;line-height:.98;margin-top:20px;white-space:nowrap}
+#h i{font-weight:400;letter-spacing:-0.03em}
+#h span{display:inline-block;will-change:transform,opacity}
+#sub{font-size:20.5px;color:#4a4d54;margin-top:24px;white-space:nowrap}
+#r{width:230px;background:#C6F24E;border-radius:0 30px 30px 0;border-left:3px dashed rgba(10,11,13,.28);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#r div{font-family:'Martian Mono',monospace;font-size:14px;letter-spacing:.2em;margin-top:16px;opacity:.7}
+.n{position:absolute;width:38px;height:38px;border-radius:50%;background:#0A0B0D;right:211px}
+#stamp{position:absolute;right:-46px;bottom:-56px;width:132px;height:132px;border-radius:50%;border:4px solid #0A0B0D;background:#C6F24E;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:34px;letter-spacing:-0.03em;color:#0A0B0D;will-change:transform,opacity}
+#stamp:before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed #0A0B0D}
+#foot{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:'Martian Mono',monospace;font-size:16px;letter-spacing:.08em;color:#9a9da3}
+</style>
+<div id="glow"></div>
+<canvas id="c" width="1200" height="675"></canvas>
+<div id="brand"><svg viewBox="0 0 32 32" width="40" height="40"><path fill="#C6F24E" d="M8 2h16a6 6 0 0 1 6 6v3.2a4.8 4.8 0 0 0 0 9.6V24a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-3.2a4.8 4.8 0 0 0 0-9.6V8a6 6 0 0 1 6-6Z"/><path d="M16 9v2.2M16 14.9v2.2M16 20.8V23" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round"/></svg> perkz</div>
+<div id="year">2026 → 2027</div>
+<div id="wrap">
+  <div id="ticket">
+    <div id="l"><div id="eb">ADMIT EVERYONE · NO SHARES REQUIRED</div><div id="h"></div><div id="sub">Thank you for a year of building. See you in 2027.</div></div>
+    <div id="r"><svg id="flake" viewBox="-50 -50 100 100" width="124" height="124"><g fill="none" stroke="#1a2600" stroke-width="5" stroke-linecap="round" id="arms"></g></svg><div>FROM PERKZ</div></div>
+    <span class="n" style="top:-19px"></span><span class="n" style="bottom:-19px"></span>
+  </div>
+  <div id="stamp">'26</div>
+</div>
+<div id="foot">perkz.fun</div>
+<script>
+const DUR = 6, FPS = 20, W = 1200, H = 675;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const inCubic = (x) => x * x * x;
+const outBack = (x) => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+
+// Headline, one span per letter so each can rise on its own.
+const words = [["Happy", false], ["holidays.", true]];
+$("h").innerHTML = words.map(([w, it]) => { const s = [...w].map((ch) => `<span>${ch}</span>`).join(""); return it ? `<i>${s}</i>` : s; }).join(" ");
+const letters = [...$("h").querySelectorAll("span")];
+
+// Snowflake: six arms, each with two small branches.
+$("arms").innerHTML = Array.from({ length: 6 }, (_, i) => `<g transform="rotate(${i * 60})"><path d="M0 0V-40M0 -24l-9 -9M0 -24l9 -9M0 -12l-6 -6M0 -12l6 -6"/></g>`).join("");
+
+// Snow: a fixed set of flakes from a seeded generator. Each falls a whole number of screens per
+// loop, so the last frame meets the first.
+let seed = 20261225;
+const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const flakes = Array.from({ length: 150 }, () => ({ x: rnd() * W, y: rnd() * H, r: 1 + rnd() * 3.2, laps: 1 + Math.floor(rnd() * 2), sway: 8 + rnd() * 22, ph: rnd() * 6.283, sw: 1 + Math.floor(rnd() * 3), a: 0.25 + rnd() * 0.6, lime: rnd() < 0.12 }));
+const ctx = $("c").getContext("2d");
+
+function seek(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  const p = t / DUR;
+  ctx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    const y = (f.y + p * f.laps * (H + 20)) % (H + 20) - 10;
+    const x = f.x + Math.sin(p * 6.283 * f.sw + f.ph) * f.sway;
+    ctx.globalAlpha = f.a; ctx.fillStyle = f.lime ? "#C6F24E" : "#FAFAF8";
+    ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.283); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Ticket: rises in, floats, leaves upward at the end.
+  const tin = outCubic(span(t, 0.15, 1.0)), tout = inCubic(span(t, 5.35, 5.95));
+  const float = Math.sin(p * 6.283) * 5;
+  const y = (1 - tin) * 120 - tout * 140 + float * tin;
+  const rot = -2 + (1 - tin) * -6 + Math.sin(p * 6.283 + 1) * 0.5 + tout * 4;
+  $("wrap").style.transform = `translateY(${y}px) rotate(${rot}deg)`;
+  $("wrap").style.opacity = Math.min(span(t, 0.15, 0.6), 1 - span(t, 5.5, 5.95));
+
+  letters.forEach((el, i) => {
+    const k = outBack(span(t, 0.9 + i * 0.055, 1.35 + i * 0.055));
+    el.style.transform = `translateY(${(1 - k) * 46}px)`;
+    el.style.opacity = span(t, 0.9 + i * 0.055, 1.1 + i * 0.055);
+  });
+  $("eb").style.opacity = span(t, 0.7, 1.1);
+  const s = outCubic(span(t, 1.9, 2.4));
+  $("sub").style.opacity = s; $("sub").style.transform = `translateY(${(1 - s) * 14}px)`;
+
+  $("flake").style.transform = `rotate(${p * 120}deg) scale(${0.6 + 0.4 * outBack(span(t, 0.8, 1.5))})`;
+
+  // Stamp: drops in large, lands with a small bounce.
+  const st = span(t, 2.5, 2.95);
+  $("stamp").style.opacity = span(t, 2.5, 2.62);
+  $("stamp").style.transform = `rotate(-14deg) scale(${st < 1 ? 2.4 - 1.4 * outBack(st) : 1 + 0.03 * Math.sin((t - 2.95) * 3)})`;
+
+  const fo = Math.min(span(t, 0.2, 0.8), 1 - span(t, 5.4, 5.9));
+  $("foot").style.opacity = fo; $("year").style.opacity = fo;
+  $("glow").style.opacity = 0.75 + 0.25 * Math.sin(p * 6.283 * 2);
+}
+window.seek = seek; window.DUR = DUR; window.FPS = FPS;
+window.ready = Promise.all(["600 92px Fraunces", "italic 400 92px Fraunces", "500 23px 'Bricolage Grotesque'", "700 30px 'Bricolage Grotesque'", "400 15px 'Martian Mono'"].map((f) => document.fonts.load(f, "Happy holidays 2026 →"))).then(() => { seek(0); return true; });
+if (!location.search.includes("render")) { const t0 = performance.now(); const loop = () => { seek((performance.now() - t0) / 1000); requestAnimationFrame(loop); }; window.ready.then(loop); }
+</script>

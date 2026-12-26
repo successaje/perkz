@@ -147,6 +147,18 @@ Onchain, proving you hold is one free signature.
 perkz.fun
 ```
 
+### Holiday card (happy-holidays.gif)
+
+A six-second loop, 960×540. Made from `holiday.html` with `node render-gif.mjs happy-holidays.gif`.
+
+```
+Happy holidays from Perkz.
+
+Admit everyone. No shares required.
+
+Thank you for a year of building. See you in 2027.
+```
+
 ## Rules for anything else you post
 
 - No prices, returns, or whether to buy a stock.
