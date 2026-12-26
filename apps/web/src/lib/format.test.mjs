@@ -1,7 +1,7 @@
 // Run with: pnpm test (node --test, no extra dependencies)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shortAddress, formatShares, formatCompact, plural, formatDays } from "./format.ts";
+import { shortAddress, formatShares, formatCompact, plural, formatDays, formatDate } from "./format.ts";
 
 const ADDRESS = "0x93847647aBcDeF0123456789aBcDeF012345EDda";
 
@@ -58,4 +58,16 @@ test("formatDays switches to months at 60 days and to years at two years", () =>
   assert.equal(formatDays(719), "23 months");
   assert.equal(formatDays(720), "1 year");
   assert.equal(formatDays(730), "2 years");
+});
+
+test("formatDate prints a short US date and takes a Date, a timestamp or a date string", () => {
+  // Built from local parts so the day is the same in any time zone the tests run in.
+  const date = new Date(2026, 11, 26, 12);
+  assert.equal(formatDate(date), "Dec 26, 2026");
+  assert.equal(formatDate(date.getTime()), "Dec 26, 2026");
+  assert.equal(formatDate(date.toISOString()), "Dec 26, 2026");
+});
+
+test("formatDate does not pad the day", () => {
+  assert.equal(formatDate(new Date(2026, 0, 5, 12)), "Jan 5, 2026");
 });
