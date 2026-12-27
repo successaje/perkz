@@ -235,8 +235,12 @@ reset tenure. Position adapters (Aave, Morpho, Aerodrome) are on the roadmap.
 3. It records the redemption under `holderRef = HMAC(secret, address ‖ issuerId)`.
    The same holder is the same `holderRef` for one issuer and unlinkable across
    issuers.
-4. It returns the benefit and a pass token: `{ perk, holderRef, shares bucket,
-   heldDays bucket, iat, exp }`, signed EdDSA. Default lifetime 15 minutes.
+4. It returns the benefit and a pass token, signed EdDSA, with claims
+   `{ perk, issuer, holder, symbol, shares, heldDays, iss, iat, exp }`. `holder`
+   is the `holderRef` above. `shares` is a range, never the balance: `<0.1`,
+   `0.1+`, `1+`, `10+`, `100+` or `1000+`. `heldDays` is a whole number of days
+   measured against the perk's own minimum shares, or `null` when tenure is not
+   known. Lifetime is 15 minutes.
 5. Issuers verify with `POST /api/v1/verify` or offline with `/.well-known/jwks.json`.
 
 Trust model, stated plainly: v1 trusts the Perkz verifier to read the chain
