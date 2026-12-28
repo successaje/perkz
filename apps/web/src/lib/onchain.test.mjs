@@ -21,6 +21,22 @@ test("small minimums survive the conversion", () => {
   assert.equal(onchainRule(0, 0, 18).minShares, 0n);
 });
 
+test("a fractional holding period is rounded to whole seconds", () => {
+  assert.equal(onchainRule(1, 0.5, 18).minHoldSeconds, 43_200);
+  assert.equal(onchainRule(1, 1 / 3, 18).minHoldSeconds, 28_800);
+});
+
+test("the registry is asked for the id the perk names", async () => {
+  const asked = [];
+  const read = async (id) => { asked.push(id); return stored; };
+  await matchesOnchainPerk(read, 12, expected);
+  assert.deepEqual(asked, [12n]);
+});
+
+test("a switched-off onchain perk still matches; Studio status decides whether it is live", async () => {
+  assert.deepEqual(await matchesOnchainPerk(reads({ ...stored, active: false }), 12, expected), { ok: true });
+});
+
 test("a matching onchain perk is accepted", async () => {
   assert.deepEqual(await matchesOnchainPerk(reads(stored), 12, expected), { ok: true });
 });
