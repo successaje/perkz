@@ -67,8 +67,11 @@ Any issuer can register their own perk: in Studio, press **Put onchain** on the 
 sends `createPerk`, the app reads the new id from the `PerkCreated` event, and the server links it
 only after re-reading the registry and confirming the issuer, stock and rule all match.
 
-Pausing or ending a perk in Studio does not change its onchain state. `isMember` keeps answering
-for it until the issuer calls `setActive(perkId, false)` themselves.
+Pausing or ending a perk in Studio also switches it in the registry. Studio first reads the perk's
+onchain `active` flag and, if it differs from the new status, asks the issuer's wallet to send
+`setActive(perkId, false)` (or `true` on Resume). Only a live perk is active onchain. If the wallet
+declines, the status in Studio is left unchanged. Until that transaction confirms, `isMember` keeps
+answering for the perk.
 
 ## What has been tested
 
