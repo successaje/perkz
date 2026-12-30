@@ -63,6 +63,19 @@ test("a different rule is refused, on shares or on holding period", async () => 
   assert.equal((await matchesOnchainPerk(reads(shorter), 12, expected)).reason, "rule_mismatch");
 });
 
+test("a holding period returned as a bigint still matches", async () => {
+  // The registry's uint64 can arrive as a bigint; the comparison converts it.
+  const asBigint = { ...stored, minHoldSeconds: BigInt(30 * 86400) };
+  assert.deepEqual(await matchesOnchainPerk(reads(asBigint), 12, expected), { ok: true });
+});
+
+test("when several things differ, the issuer is reported first, then the stock, then the rule", async () => {
+  const everything = { ...stored, issuer: "0x000000000000000000000000000000000000dEaD", token: "0x2222222222222222222222222222222222222222", minShares: 1n };
+  assert.equal((await matchesOnchainPerk(reads(everything), 12, expected)).reason, "issuer_mismatch");
+  const stockAndRule = { ...stored, token: "0x2222222222222222222222222222222222222222", minShares: 1n };
+  assert.equal((await matchesOnchainPerk(reads(stockAndRule), 12, expected)).reason, "stock_mismatch");
+});
+
 test("an id the registry does not have is refused", async () => {
   const missing = async () => { throw new Error("PerkNotFound"); };
   assert.deepEqual(await matchesOnchainPerk(missing, 999, expected), { ok: false, reason: "no_such_onchain_perk" });
