@@ -10,13 +10,14 @@ deployment. Put values in `apps/web/.env.local`; never commit them.
 | 1 | `ALCHEMY_API_KEY` | Alchemy API key; the free tier covers Base | dashboard.alchemy.com → create app → Base Mainnet | Holding periods, and a reliable RPC. Without it only "no minimum" perks verify. (`ETHERSCAN_API_KEY` also works, but Base needs a paid Etherscan plan) |
 | 2 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Reown project id | cloud.reown.com | Mobile-wallet QR in the connect dialog |
 | 3 | `BASE_RPC_URL`, `NEXT_PUBLIC_BASE_RPC_URL` | Base mainnet RPC endpoint | Coinbase Developer Platform, Alchemy or QuickNode | Reliable balance reads under load |
-| 4 | `PERKZ_SECRET` | 32 random bytes | `openssl rand -hex 32` | Production sessions and holder pseudonyms |
-| 5 | `PASS_SIGNING_JWK` | Ed25519 private key (JWK) | Command in `.env.example` | Production pass tokens |
-| 6 | `DATABASE_URL` | Postgres connection string | Neon, Supabase or Vercel Postgres | Replacing the local JSON store |
-| 7 | Deployer wallet + Basescan key | A funded Base wallet, used once | Your own wallet | Deploying `PerkzRegistry` |
-| 8 | `PERKZ_VERIFIER_ADDRESS` + its key | A dedicated signing key for tenure attestations | Generate a fresh key; keep it server-side | Onchain claims with a holding period |
-| 9 | Hosting | Vercel project linked to this repo | vercel.com | A public URL |
-| 10 | Domain | e.g. `perkz.xyz` | Any registrar | Production; SIWE binds to the domain |
+| 4 | `MAINNET_RPC_URL` (optional) | Ethereum mainnet RPC endpoint | Alchemy or QuickNode | Reading a wallet's Basename through `/api/name`, which resolves it on Ethereum mainnet. Without it the default public endpoint is used, and a failed lookup shows the short address |
+| 5 | `PERKZ_SECRET` | 32 random bytes | `openssl rand -hex 32` | Production sessions and holder pseudonyms |
+| 6 | `PASS_SIGNING_JWK` | Ed25519 private key (JWK) | Command in `.env.example` | Production pass tokens |
+| 7 | `DATABASE_URL` | Postgres connection string | Neon, Supabase or Vercel Postgres | Replacing the local JSON store |
+| 8 | Deployer wallet + Basescan key | A funded Base wallet, used once | Your own wallet | Deploying `PerkzRegistry` |
+| 9 | `PERKZ_VERIFIER_ADDRESS` + its key | A dedicated signing key for tenure attestations | Generate a fresh key; keep it server-side | Onchain claims with a holding period |
+| 10 | Hosting | Vercel project linked to this repo | vercel.com | A public URL |
+| 11 | Domain | e.g. `perkz.xyz` | Any registrar | Production; SIWE binds to the domain |
 
 Not credentials, but needed before launch:
 
