@@ -84,3 +84,18 @@ test("a sale to a lower level, then a smaller top-up, never lifts the clock abov
   assert.equal(day(f, 0.8), 20);  // 0.8 was only reached on day 20
   assert.equal(day(f, 1), undefined);
 });
+
+test("a sale that knocks out several floors dates the new level from the earliest of them", () => {
+  // 1 from day 0, 2 from day 10, 3 from day 20, then down to 1.5 on day 30.
+  const f = replay([[0, 1], [10, 2], [20, 3], [30, 1.5]]);
+  assert.deepEqual(f, [{ since: 0, amount: 1 }, { since: 10 * DAY, amount: 1.5 }]);
+  // The balance has been at least 1.5 since day 10, not since the sale.
+  assert.equal(day(f, 1.5), 10);
+  assert.equal(day(f, 2), undefined);
+});
+
+test("selling down to exactly an existing level keeps that level's original date", () => {
+  const f = replay([[0, 1], [10, 2], [30, 1]]);
+  assert.deepEqual(f, [{ since: 0, amount: 1 }]);
+  assert.equal(day(f, 1), 0);
+});
